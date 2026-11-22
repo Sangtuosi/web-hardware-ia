@@ -3448,5 +3448,770 @@
       "mejores-modelos-ollama-segun-tu-tarjeta-grafica",
       "que-es-la-vram-cuanta-necesitas-ia"
     ]
+  },
+  {
+    "slug": "rx-9070-xt-para-ia",
+    "tipo": "informativa",
+    "titulo": "RX 9070 XT para IA: qué modelos mueve y si compensa frente a NVIDIA",
+    "seoTitulo": "RX 9070 XT para IA: modelos, velocidad y si compensa",
+    "descripcion": "La RX 9070 XT para inteligencia artificial: qué modelos caben en sus 16 GB, a qué velocidad van en Ollama y LM Studio, qué pasa con ROCm y si te conviene más una RTX 5070 Ti.",
+    "keyword": "rx 9070 xt",
+    "publico": "Persona que se plantea comprar una RX 9070 XT y quiere saber si le servirá para usar modelos de IA en local",
+    "fecha": "2026-11-23",
+    "publicar": "2026-11-23 09:00",
+    "entradilla": "La RX 9070 XT es una de las tarjetas gráficas de AMD más buscadas y vendidas en España. Para jugar tiene muy buena fama, pero si también quieres usar inteligencia artificial en tu ordenador te interesa saber qué puede hacer con modelos de lenguaje, cómo funciona sin CUDA y cuándo compensa frente a una NVIDIA.",
+    "resumen": [
+      "La RX 9070 XT tiene 16 GB de VRAM y 640 GB/s: carga modelos de hasta 14B con holgura y los mueve rápido.",
+      "Con modelos de texto en Ollama y LM Studio funciona bien. Con generación de imágenes da más trabajo que una NVIDIA.",
+      "Frente a la RTX 5070 Ti carga los mismos modelos, pero genera texto algo más despacio y no tiene CUDA.",
+      "Pide una fuente de 750 W y consume hasta 304 W."
+    ],
+    "secciones": [
+      {
+        "h2": "La RX 9070 XT en datos de IA",
+        "bloques": [
+          {
+            "p": "Cuando se compara la **RX 9070 XT** casi siempre se habla de fotogramas por segundo en juegos. Para inteligencia artificial en local lo que importa es otra cosa: cuánta memoria tiene la tarjeta (VRAM), a qué velocidad la lee (ancho de banda) y qué software la aprovecha. Estos son sus datos clave:"
+          },
+          {
+            "stats": [
+              [
+                "{vram:amd-radeon-rx-9070-xt} GB",
+                "de VRAM GDDR6"
+              ],
+              [
+                "{bw:amd-radeon-rx-9070-xt} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:amd-radeon-rx-9070-xt}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:amd-radeon-rx-9070-xt} W",
+                "de consumo máximo"
+              ]
+            ]
+          },
+          {
+            "p": "Con 16 GB está en el mismo escalón que la RTX 5060 Ti, la RX 9060 XT, la RTX 5070 Ti o la RTX 5080: todas cargan los mismos modelos. Donde se diferencia es en la velocidad, gracias a un ancho de banda que duplica el de la RX 9060 XT, y en el software, porque AMD usa ROCm en lugar de CUDA. Nuestra nota IA para ella es de {nota:amd-radeon-rx-9070-xt}. Si te interesa entender por qué la VRAM manda tanto, lo explicamos en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA caben en la RX 9070 XT",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con mucho margen",
+                  "unos {tps:amd-radeon-rx-9070-xt} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí, con holgura",
+                  "unos 66 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto amplio",
+                  "unos 57 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "Muy justo: solo con poco contexto",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No entero",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "El terreno natural de la RX 9070 XT son los **modelos de 8B a 14B**, que caben enteros con sitio para conversaciones largas. A partir de unos 15 tokens por segundo el texto aparece más rápido de lo que se lee, así que con estos modelos las respuestas son prácticamente inmediatas. Los modelos de 24B y 32B ya no caben enteros en 16 GB: Ollama los reparte entre la tarjeta y la RAM, pero la velocidad cae mucho."
+          },
+          {
+            "p": "Si quieres saber qué modelo concreto descargar, tienes recomendaciones por tamaño de memoria en [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "El software: ROCm, Vulkan y lo que debes comprobar",
+        "bloques": [
+          {
+            "p": "Aquí está la gran diferencia con NVIDIA. Las tarjetas NVIDIA usan **CUDA**, el estándar sobre el que se ha construido casi toda la IA. AMD usa **ROCm**, que ha mejorado mucho pero no tiene el mismo soporte en todos los programas ni en todos los sistemas."
+          },
+          {
+            "ul": [
+              "**Modelos de texto con Ollama.** Funciona con las Radeon que aparecen como compatibles en la documentación oficial de Ollama. Antes de comprar, revisa que la RX 9070 XT está en esa lista para tu sistema operativo.",
+              "**LM Studio.** Además de ROCm, puede usar Vulkan, una vía más universal que funciona con la mayoría de tarjetas AMD recientes sin configuración especial.",
+              "**Linux.** Es donde ROCm está más maduro. Si usas Linux y te gusta trastear, la RX 9070 XT es una opción muy interesante.",
+              "**Generar imágenes.** Es posible con ComfyUI y otras herramientas, pero muchos tutoriales, extensiones y nodos están pensados solo para CUDA. Cuenta con dedicarle más tiempo."
+            ]
+          },
+          {
+            "aviso": "El soporte de AMD cambia con cada versión de los programas. Lo que hoy no funciona puede funcionar en unos meses, y al revés. Comprueba siempre la compatibilidad en la web oficial del programa que vas a usar.",
+            "titulo": "Antes de comprar"
+          },
+          {
+            "p": "Lo explicamos con más calma en [NVIDIA o AMD para IA](/guias/nvidia-o-amd-para-ia-cuda-rocm/)."
+          }
+        ]
+      },
+      {
+        "h2": "RX 9070 XT o RTX 5070 Ti para IA",
+        "bloques": [
+          {
+            "p": "Es la comparación más habitual, porque las dos tienen 16 GB y están en una gama parecida. Cargan exactamente los mismos modelos, así que la decisión va de velocidad y de software:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Dato",
+                "RX 9070 XT",
+                "RTX 5070 Ti"
+              ],
+              "filas": [
+                [
+                  "VRAM",
+                  "{vram:amd-radeon-rx-9070-xt} GB",
+                  "{vram:nvidia-rtx-5070-ti} GB"
+                ],
+                [
+                  "Ancho de banda",
+                  "{bw:amd-radeon-rx-9070-xt} GB/s",
+                  "{bw:nvidia-rtx-5070-ti} GB/s"
+                ],
+                [
+                  "Tokens/s con 8B (estimación)",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "Consumo",
+                  "{w:amd-radeon-rx-9070-xt} W",
+                  "{w:nvidia-rtx-5070-ti} W"
+                ],
+                [
+                  "Software",
+                  "ROCm y Vulkan",
+                  "CUDA"
+                ],
+                [
+                  "Nota IA de Inferium",
+                  "{nota:amd-radeon-rx-9070-xt}",
+                  "{nota:nvidia-rtx-5070-ti}"
+                ]
+              ],
+              "nota": "Datos de las fichas de Inferium."
+            }
+          },
+          {
+            "p": "La RTX 5070 Ti genera texto más rápido y, sobre todo, funciona a la primera con todo el software de IA, incluida la generación de imágenes. La RX 9070 XT suele costar menos y es una gran tarjeta para juegos. Si la IA es tu prioridad y vas a generar imágenes, la NVIDIA es la opción tranquila; si usas sobre todo modelos de texto y quieres ajustar el presupuesto, la AMD cumple muy bien. Lo tienes con todo detalle en [RX 9070 XT vs RTX 5070 Ti](/comparador/rx-9070-xt-vs-rtx-5070-ti/)."
+          },
+          {
+            "pick": "amd-radeon-rx-9070-xt",
+            "rol": "16 GB rápidos de AMD",
+            "texto": "Con {bw:amd-radeon-rx-9070-xt} GB/s mueve los modelos de 14B con mucha soltura. Ideal para texto en Ollama y LM Studio."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "La alternativa con CUDA",
+            "texto": "Mismos {vram:nvidia-rtx-5070-ti} GB, más ancho de banda y compatibilidad total con el software de IA."
+          }
+        ]
+      },
+      {
+        "h2": "RX 9070 XT o RX 9070",
+        "bloques": [
+          {
+            "p": "La **RX 9070** sin XT tiene los mismos 16 GB y el mismo ancho de banda, así que para modelos de lenguaje el rendimiento es muy parecido: la velocidad de generación depende sobre todo de la memoria, no de la potencia de cálculo. Lo que cambia es el consumo: {w:amd-radeon-rx-9070} W frente a {w:amd-radeon-rx-9070-xt} W. Si tu fuente es justa o tu caja es pequeña, la RX 9070 es una alternativa muy sensata para IA. Si además juegas, la XT rinde más en juegos."
+          },
+          {
+            "pick": "amd-radeon-rx-9070",
+            "rol": "La opción de menos consumo",
+            "texto": "Los mismos {vram:amd-radeon-rx-9070} GB y {bw:amd-radeon-rx-9070} GB/s con menos vatios."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ol": [
+              "**Una fuente de 750 W.** Es la potencia recomendada para la RX 9070 XT con un procesador de gama media. Tienes opciones en [fuentes de alimentación](/componentes/fuentes-de-alimentacion/).",
+              "**Espacio en la caja.** Muchos modelos son largos y de casi tres ranuras. Comprueba la longitud de la versión que elijas.",
+              "**32 GB de RAM.** Lo recomendable con una tarjeta de 16 GB, sobre todo si vas a usar modelos que no caben enteros.",
+              "**Un SSD con espacio.** Cada modelo ocupa de 5 a 10 GB en este rango. Un SSD NVMe de 1 o 2 TB es cómodo."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RX 9070 XT para IA?",
+        "bloques": [
+          {
+            "p": "Sí, si encajas en este perfil: quieres una tarjeta que sirva para jugar y para usar modelos de texto en local, vas a trabajar sobre todo con Ollama o LM Studio, y no te importa comprobar la compatibilidad antes de instalar cada programa. En ese caso, sus 16 GB y su buen ancho de banda dan una experiencia muy buena con modelos de hasta 14B."
+          },
+          {
+            "p": "Te conviene más otra opción si vas a generar imágenes o vídeo con IA (mejor una NVIDIA como la RTX 5070 Ti), si quieres gastar lo mínimo para tener 16 GB (mira la RX 9060 XT o la RTX 5060 Ti) o si necesitas modelos de 32B (ahí hace falta una tarjeta de 32 GB como la RTX 5090). Tienes todas ordenadas en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres compararla con otras tarjetas?",
+              "boton": "Abrir el comparador",
+              "url": "/comparador/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Es buena la RX 9070 XT para IA?",
+        "Sí, para modelos de texto. Sus 16 GB y 640 GB/s mueven con soltura modelos de hasta 14B en Ollama y LM Studio. Para generar imágenes, una NVIDIA da menos trabajo."
+      ],
+      [
+        "¿Cuánta VRAM tiene la RX 9070 XT?",
+        "16 GB de GDDR6."
+      ],
+      [
+        "¿Funciona Ollama con la RX 9070 XT?",
+        "Sí, si aparece como compatible en la documentación oficial de Ollama para tu sistema. Conviene comprobarlo antes de comprar, porque el soporte de AMD cambia con las versiones."
+      ],
+      [
+        "¿RX 9070 XT o RTX 5070 Ti para IA?",
+        "Cargan los mismos modelos. La RTX 5070 Ti es más rápida generando texto y tiene CUDA, que es más compatible. La RX 9070 XT suele ser más barata y va muy bien con modelos de texto."
+      ],
+      [
+        "¿Qué fuente necesita la RX 9070 XT?",
+        "La recomendada es de 750 W. La tarjeta consume hasta 304 W."
+      ],
+      [
+        "¿Sirve la RX 9070 XT para Stable Diffusion?",
+        "Sí, pero con más configuración que una NVIDIA, porque muchas herramientas y extensiones están pensadas para CUDA."
+      ]
+    ],
+    "relacionadas": [
+      "nvidia-o-amd-para-ia-cuda-rocm",
+      "mejores-modelos-ollama-segun-tu-tarjeta-grafica",
+      "mejor-tarjeta-grafica-calidad-precio-ia"
+    ]
+  },
+  {
+    "slug": "rtx-5060-ti-16gb-para-ia",
+    "tipo": "informativa",
+    "titulo": "RTX 5060 Ti 16 GB para IA: la entrada más sensata a la IA local",
+    "seoTitulo": "RTX 5060 Ti 16 GB para IA: qué modelos mueve y si compensa",
+    "descripcion": "La RTX 5060 Ti de 16 GB para inteligencia artificial: qué modelos de Ollama y LM Studio caben, a qué velocidad van, por qué evitar la versión de 8 GB y cuándo te conviene una tarjeta más rápida.",
+    "keyword": "rtx 5060 ti",
+    "publico": "Persona con presupuesto ajustado que quiere una tarjeta gráfica para empezar con IA local y está mirando la RTX 5060 Ti",
+    "fecha": "2026-11-25",
+    "publicar": "2026-11-25 09:00",
+    "entradilla": "La RTX 5060 Ti es una de las tarjetas gráficas más vendidas de NVIDIA y, en su versión de 16 GB, una de las formas más baratas de tener IA local con CUDA. Te explicamos qué modelos mueve, a qué velocidad, por qué la versión de 8 GB es una trampa para la IA y cuándo te compensa gastar algo más.",
+    "resumen": [
+      "La RTX 5060 Ti de 16 GB carga modelos de hasta 14B con holgura y, al ser NVIDIA, funciona con todo el software de IA.",
+      "Existe una versión de 8 GB con el mismo nombre: para IA, la diferencia es enorme. Compra siempre la de 16 GB.",
+      "Su punto débil es el ancho de banda (448 GB/s): carga los mismos modelos que una RTX 5070 Ti, pero los mueve a la mitad de velocidad.",
+      "Consume solo 180 W y funciona con una fuente de 600 W."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué la RTX 5060 Ti 16 GB es tan popular para IA",
+        "bloques": [
+          {
+            "p": "Para usar inteligencia artificial en tu ordenador, el dato que más manda es la **VRAM**: los modelos tienen que caber enteros en la memoria de la tarjeta para ir rápido. Ahí está la gracia de la **RTX 5060 Ti de 16 GB**: ofrece la misma memoria que tarjetas mucho más caras, como la RTX 5070 Ti o la RTX 5080, así que carga exactamente los mismos modelos."
+          },
+          {
+            "p": "Además es una NVIDIA, lo que significa **CUDA**: Ollama, LM Studio, ComfyUI y prácticamente cualquier programa de IA funcionan a la primera, sin configuraciones especiales. Y consume poco, así que en muchos PC basta con pincharla sin cambiar la fuente."
+          },
+          {
+            "stats": [
+              [
+                "{vram:nvidia-rtx-5060-ti-16gb} GB",
+                "de VRAM GDDR7"
+              ],
+              [
+                "{bw:nvidia-rtx-5060-ti-16gb} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:nvidia-rtx-5060-ti-16gb}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:nvidia-rtx-5060-ti-16gb} W",
+                "de consumo máximo"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Ojo con la versión de 8 GB",
+        "bloques": [
+          {
+            "p": "La RTX 5060 Ti se vende en **dos versiones con el mismo nombre: 8 GB y 16 GB**. Para jugar la diferencia es moderada, pero para IA es enorme. Con 8 GB te quedas en modelos de 7B a 8B y poco más; con 16 GB entran los de 12B a 14B, que son claramente más capaces, y te sobra memoria para conversaciones largas."
+          },
+          {
+            "aviso": "Antes de comprar, comprueba que el título del producto en Amazon dice 16 GB. Es el error más común al comprar una tarjeta para IA, y no tiene arreglo después: la VRAM no se puede ampliar.",
+            "titulo": "El error más común"
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA mueve la RTX 5060 Ti 16 GB",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe en 16 GB?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con mucho margen",
+                  "unos {tps:nvidia-rtx-5060-ti-16gb} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí, con holgura",
+                  "unos 46 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto amplio",
+                  "unos 40 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "Muy justo: solo con poco contexto",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No entero",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "A partir de unos 15 tokens por segundo el texto aparece más rápido de lo que se lee, así que con modelos de hasta 14B la experiencia es muy fluida. Es una tarjeta perfecta para chatear, resumir documentos, redactar o usar un asistente de programación local con modelos como qwen2.5-coder:14b."
+          },
+          {
+            "p": "Si no sabes qué modelo descargar primero, tienes recomendaciones para 16 GB en [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/), y los pasos de instalación en [qué es Ollama y cómo instalarlo](/guias/que-es-ollama-como-instalarlo-requisitos/)."
+          }
+        ]
+      },
+      {
+        "h2": "Generar imágenes con la RTX 5060 Ti",
+        "bloques": [
+          {
+            "p": "Con 16 GB y CUDA, la RTX 5060 Ti es también una buena puerta de entrada a la generación de imágenes. SDXL funciona con soltura y Flux.1 dev, que pide unos 16 GB en su versión FP8, cabe sin recortes. Al ser NVIDIA, todos los tutoriales y extensiones de ComfyUI funcionan a la primera. Lo que notarás frente a tarjetas más caras es el tiempo: cada imagen tarda más en generarse. Si la imagen es tu uso principal, mira también [GPU para Stable Diffusion](/gpu-para-stable-diffusion/)."
+          }
+        ]
+      },
+      {
+        "h2": "RTX 5060 Ti o una tarjeta más rápida",
+        "bloques": [
+          {
+            "p": "La RTX 5060 Ti carga los mismos modelos que tarjetas más caras, pero los mueve más despacio, porque su ancho de banda es menor. Para decidir si compensa subir, compara velocidades:"
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RX 9060 XT 16 GB",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RX 9070 XT",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{tps:amd-radeon-rx-9070-xt}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo). Las cuatro tienen 16 GB y cargan los mismos modelos."
+            }
+          },
+          {
+            "ul": [
+              "**Frente a la RX 9060 XT 16 GB.** La AMD es algo más barata pero más lenta ({bw:amd-radeon-rx-9060-xt-16gb} GB/s) y sin CUDA. Para la mayoría, la RTX 5060 Ti compensa la diferencia. Lo comparamos en [RX 9060 XT vs RTX 5060 Ti](/comparador/rx-9060-xt-vs-rtx-5060-ti/).",
+              "**Frente a la RTX 5070.** La 5070 es más rápida, pero tiene 12 GB: menos memoria para modelos de 14B y para Flux. Para IA, preferimos los 16 GB de la 5060 Ti. Lo tienes en [RTX 5060 Ti vs RTX 5070](/comparador/rtx-5060-ti-vs-rtx-5070/).",
+              "**Frente a la RTX 5070 Ti.** Mismos 16 GB y el doble de ancho de banda: genera texto al doble de velocidad. Compensa si vas a usar la IA a diario muchas horas, por ejemplo para programar."
+            ]
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La entrada con 16 GB y CUDA",
+            "texto": "Con {vram:nvidia-rtx-5060-ti-16gb} GB carga modelos de 14B con holgura y solo consume {w:nvidia-rtx-5060-ti-16gb} W."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "Si quieres el doble de velocidad",
+            "texto": "Mismos {vram:nvidia-rtx-5070-ti} GB y {bw:nvidia-rtx-5070-ti} GB/s de ancho de banda."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ol": [
+              "**Una fuente de 600 W.** Con un procesador de gama media es suficiente. Si tu PC tiene una fuente de esa potencia y de buena calidad, probablemente no tengas que cambiarla. Revisa opciones en [fuentes de alimentación](/componentes/fuentes-de-alimentacion/).",
+              "**Una ranura PCIe x16.** La tiene cualquier placa de sobremesa moderna.",
+              "**32 GB de RAM.** Lo recomendable para acompañar a 16 GB de VRAM. Con 16 GB de RAM funciona, pero vas justo.",
+              "**Espacio en la caja.** Es una tarjeta de tamaño contenido y cabe en la mayoría de cajas, pero revisa la longitud del modelo concreto."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RTX 5060 Ti 16 GB para IA?",
+        "bloques": [
+          {
+            "p": "Para la mayoría de personas que empiezan con la IA local, sí: es la forma más barata de tener 16 GB con CUDA, carga los modelos de 14B que marcan la diferencia frente a los de 8B y funciona con todo. Es nuestra recomendación de entrada en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/)."
+          },
+          {
+            "p": "Te conviene otra opción si vas a usar la IA muchas horas al día y valoras la velocidad (RTX 5070 Ti), si necesitas modelos de 32B (RTX 5090) o si solo vas a usar modelos de texto y quieres gastar lo mínimo (RX 9060 XT). Y si tienes un portátil, puedes conectarla como [tarjeta gráfica externa](/guias/tarjeta-grafica-externa-egpu-portatil/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todas las tarjetas asequibles?",
+              "boton": "Ver GPU baratas para IA",
+              "url": "/gpu-baratas-para-ia/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Es buena la RTX 5060 Ti para IA?",
+        "La versión de 16 GB, sí: carga modelos de hasta 14B con holgura, tiene CUDA y consume poco. La de 8 GB se queda corta para IA."
+      ],
+      [
+        "¿RTX 5060 Ti de 8 GB o de 16 GB para IA?",
+        "Siempre la de 16 GB. Con 8 GB te quedas en modelos de 8B; con 16 GB llegas a los de 14B y te sobra memoria para el contexto."
+      ],
+      [
+        "¿Qué modelos de IA caben en la RTX 5060 Ti 16 GB?",
+        "Modelos de hasta 14B en Q4 con holgura, como Qwen3 14B, Gemma 3 12B o Qwen2.5 Coder 14B. Los de 24B van muy justos y los de 32B no caben."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 5060 Ti?",
+        "Una de 600 W es suficiente con un procesador de gama media. La tarjeta consume hasta 180 W."
+      ],
+      [
+        "¿Sirve la RTX 5060 Ti para Stable Diffusion?",
+        "Sí. Con 16 GB y CUDA, SDXL va con soltura y Flux.1 dev en FP8 cabe sin recortes, aunque cada imagen tarda más que en tarjetas más caras."
+      ],
+      [
+        "¿RTX 5060 Ti o RX 9060 XT para IA?",
+        "Las dos tienen 16 GB. La RTX 5060 Ti es más rápida y tiene CUDA, más compatible; la RX 9060 XT suele ser algo más barata."
+      ]
+    ],
+    "relacionadas": [
+      "mejor-tarjeta-grafica-calidad-precio-ia",
+      "mejores-modelos-ollama-segun-tu-tarjeta-grafica",
+      "que-es-la-vram-cuanta-necesitas-ia"
+    ]
+  },
+  {
+    "slug": "mac-mini-m5-pro-para-ia",
+    "tipo": "informativa",
+    "titulo": "Mac mini M5 Pro para IA: qué modelos mueve y qué memoria elegir",
+    "seoTitulo": "Mac mini M5 Pro para IA: modelos, velocidad y memoria",
+    "descripcion": "El Mac mini M5 Pro para inteligencia artificial: qué modelos mueve con 24, 48 y 64 GB, a qué velocidad, cuándo compensa frente al Mac mini M6 y frente a un PC con tarjeta gráfica.",
+    "keyword": "mac mini m5",
+    "publico": "Persona que busca un Mac mini para usar IA en local con soltura y duda si el M5 Pro compensa",
+    "fecha": "2026-11-27",
+    "publicar": "2026-11-27 09:00",
+    "entradilla": "Si buscas un Mac mini M5, lo que encontrarás es el Mac mini M5 Pro: Apple no vende un Mac mini con el chip M5 normal. Y para inteligencia artificial es una buena noticia, porque el M5 Pro casi duplica el ancho de banda del Mac mini M6. Te contamos qué modelos mueve, a qué velocidad y qué memoria elegir.",
+    "resumen": [
+      "No existe un Mac mini con chip M5 normal: el Mac mini con M5 es el M5 Pro, que parte de 24 GB de memoria unificada.",
+      "Según Apple, ofrece 307 GB/s de ancho de banda, casi el doble que el Mac mini M6. Con el mismo modelo, genera texto casi el doble de rápido.",
+      "Con 24 GB mueve modelos de 14B con holgura y de 24B en Q4. Con 48 o 64 GB llega a los de 32B.",
+      "La memoria se elige al comprarlo y no se amplía después."
+    ],
+    "secciones": [
+      {
+        "h2": "Mac mini M5 o M5 Pro: aclarando el nombre",
+        "bloques": [
+          {
+            "p": "Mucha gente busca «**Mac mini M5**», pero Apple no vende un Mac mini con el chip M5 normal. El Mac mini actual se ofrece con chip M6, el modelo de entrada, o con chip **M5 Pro**, el modelo rápido. Así que si lo que buscas es un Mac mini de la generación M5, es este."
+          },
+          {
+            "p": "Para IA, el M5 Pro tiene dos ventajas claras sobre el M6: parte de más memoria (24 GB frente a 16 GB) y, sobre todo, su memoria es mucho más rápida. Según las especificaciones de Apple, ofrece {bw:apple-mac-mini-m5-pro} GB/s de ancho de banda, frente a los {bw:apple-mac-mini-m6} GB/s del M6 de 16 GB."
+          },
+          {
+            "stats": [
+              [
+                "{vram:apple-mac-mini-m5-pro} GB",
+                "de memoria unificada de serie"
+              ],
+              [
+                "{bw:apple-mac-mini-m5-pro} GB/s",
+                "de ancho de banda, según Apple"
+              ],
+              [
+                "{tps:apple-mac-mini-m5-pro}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:apple-mac-mini-m5-pro} W",
+                "de consumo máximo medido por Apple"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Por qué el ancho de banda importa tanto en un Mac",
+        "bloques": [
+          {
+            "p": "Cuando un modelo de lenguaje escribe, por cada palabra lee todos sus pesos de la memoria. Por eso, cuanto más rápida es la memoria, más palabras por segundo genera. En un Mac, la memoria unificada hace a la vez de RAM y de memoria de vídeo, y su ancho de banda depende del chip: los chips Pro y Max tienen mucho más que los de entrada."
+          },
+          {
+            "p": "En la práctica, con el mismo modelo, el Mac mini M5 Pro responde casi el doble de rápido que un Mac mini M6. Y esa diferencia crece en importancia con los modelos medianos: un modelo de 14B que en el M6 va justo de velocidad, en el M5 Pro se usa con total comodidad. Si quieres entender bien la relación entre memoria y velocidad, lo explicamos en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos mueve el Mac mini M5 Pro",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "Con 24 GB",
+                "Con 48 o 64 GB",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, holgado",
+                  "Sí",
+                  "unos {tps:apple-mac-mini-m5-pro} tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, holgado",
+                  "Sí",
+                  "unos 27 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "Sí, algo justo",
+                  "Sí, holgado",
+                  "unos 16 tokens/s"
+                ],
+                [
+                  "Qwen3 32B / Qwen2.5 Coder 32B",
+                  "unos 21,6 GB",
+                  "No con holgura",
+                  "Sí",
+                  "unos 12 tokens/s"
+                ],
+                [
+                  "Llama 3.3 70B",
+                  "unos 47 GB",
+                  "No",
+                  "Muy justo incluso con 64 GB",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto, dejando memoria para macOS. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos) con 307 GB/s, no una prueba medida."
+            }
+          },
+          {
+            "p": "Como referencia, a partir de unos 15 tokens por segundo el texto aparece a un ritmo cómodo de leer. Con la configuración de serie de 24 GB, el Mac mini M5 Pro va sobrado con modelos de 8B y 14B, y llega a los de 24B a un ritmo todavía usable. Para trabajar a diario con modelos de 32B, que son un salto de calidad en programación y redacción, hace falta la configuración de 48 o 64 GB."
+          },
+          {
+            "p": "Recuerda que macOS se reserva una parte de la memoria para el sistema y las aplicaciones abiertas, así que no toda la memoria unificada está disponible para el modelo. Si quieres saber qué modelos concretos descargar, mira [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/), contando la memoria del Mac como si fuera VRAM."
+          }
+        ]
+      },
+      {
+        "h2": "Qué memoria elegir: 24, 48 o 64 GB",
+        "bloques": [
+          {
+            "ul": [
+              "**24 GB.** La configuración de serie y la que más se vende. Suficiente para usar a diario modelos de 8B a 14B a buena velocidad, y modelos de 24B si no te importa ir algo más justo. Es la opción equilibrada para programar con un asistente local.",
+              "**48 GB.** El salto que abre los modelos de 32B con contexto cómodo. Si la IA es una parte importante de tu trabajo, es la configuración que más recomendamos.",
+              "**64 GB.** Para tener margen con modelos de 32B y contextos muy largos, o varios modelos cargados a la vez. Los de 70B quedan muy justos: para ellos tiene más sentido un Mac Studio."
+            ]
+          },
+          {
+            "aviso": "La memoria va integrada en el chip y no se puede ampliar nunca. Si dudas entre más memoria o más almacenamiento, elige memoria: el almacenamiento se amplía con un SSD externo.",
+            "titulo": "Antes de comprar"
+          },
+          {
+            "p": "En Amazon.es no siempre están disponibles todas las configuraciones. Si la que quieres no aparece, revisa la ficha del Mac mini M5 Pro, donde tenemos el enlace a la versión que sí se vende."
+          }
+        ]
+      },
+      {
+        "h2": "Mac mini M5 Pro o Mac mini M6",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Dato",
+                "Mac mini M6",
+                "Mac mini M5 Pro"
+              ],
+              "filas": [
+                [
+                  "Memoria de serie",
+                  "{vram:apple-mac-mini-m6} GB",
+                  "{vram:apple-mac-mini-m5-pro} GB"
+                ],
+                [
+                  "Ancho de banda",
+                  "{bw:apple-mac-mini-m6} GB/s (170 con 24 o 32 GB)",
+                  "{bw:apple-mac-mini-m5-pro} GB/s"
+                ],
+                [
+                  "Tokens/s con 8B (estimación)",
+                  "{tps:apple-mac-mini-m6}",
+                  "{tps:apple-mac-mini-m5-pro}"
+                ],
+                [
+                  "Consumo máximo",
+                  "{w:apple-mac-mini-m6} W",
+                  "{w:apple-mac-mini-m5-pro} W"
+                ],
+                [
+                  "Nota IA de Inferium",
+                  "{nota:apple-mac-mini-m6}",
+                  "{nota:apple-mac-mini-m5-pro}"
+                ]
+              ],
+              "nota": "Datos de las fichas de Inferium, con la configuración de serie de cada uno."
+            }
+          },
+          {
+            "p": "Si la IA es un extra y el Mac es sobre todo tu ordenador de diario, el Mac mini M6 con 24 GB es una compra muy sensata y te lo contamos en [Mac mini M6 para IA](/guias/mac-mini-m6-para-ia/). Si vas a usar la IA a diario, sobre todo para programar o trabajar con documentos largos, el M5 Pro compensa: cada respuesta llega en casi la mitad de tiempo. Los tienes cara a cara en [Mac mini M6 vs Mac mini M5 Pro](/comparador/mac-mini-m6-vs-mac-mini-m5-pro/)."
+          },
+          {
+            "pick": "apple-mac-mini-m5-pro",
+            "rol": "El Mac mini rápido para IA",
+            "texto": "{vram:apple-mac-mini-m5-pro} GB de serie y {bw:apple-mac-mini-m5-pro} GB/s: modelos de 14B con total comodidad en un equipo diminuto."
+          },
+          {
+            "pick": "apple-mac-mini-m6",
+            "rol": "Si buscas el Mac mini más asequible",
+            "texto": "Más lento, pero suficiente para modelos de 8B y, con 24 GB, de 14B."
+          }
+        ]
+      },
+      {
+        "h2": "Mac mini M5 Pro o PC con tarjeta gráfica",
+        "bloques": [
+          {
+            "p": "Un PC con una tarjeta de 16 GB como la RTX 5070 Ti genera texto más rápido que el Mac mini M5 Pro con los modelos que caben en su VRAM, y además tiene CUDA, el estándar para generar imágenes. Pero el Mac mini tiene ventajas difíciles de igualar: con 48 o 64 GB carga modelos de 32B que no caben en ninguna tarjeta de 16 GB, no hace ruido, consume muy poco y ocupa lo que un libro."
+          },
+          {
+            "p": "Si quieres modelos de 32B en un PC, necesitas una tarjeta de 32 GB como la RTX 5090, mucho más cara, grande y gastona. Por eso, para quien quiere modelos medianos y grandes de texto en un equipo discreto, el Mac mini M5 Pro con buena memoria es una de las opciones más equilibradas. La comparación completa entre Mac y tarjetas gráficas está en [mejor Mac para IA local](/guias/mejor-mac-para-ia-local/)."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo sacarle partido",
+        "bloques": [
+          {
+            "ol": [
+              "**Instala LM Studio u Ollama.** Los dos funcionan en macOS. LM Studio ofrece versiones MLX de muchos modelos, preparadas para los chips de Apple. Si dudas, lee [LM Studio o Ollama](/guias/lm-studio-o-ollama/).",
+              "**Empieza por un modelo de 14B.** Con 24 GB y este ancho de banda es el punto dulce: buena calidad y respuestas rápidas.",
+              "**Conecta tu editor de código.** Si programas, extensiones como Continue para VS Code se conectan al servidor de Ollama o LM Studio y te dan un asistente local.",
+              "**Déjalo como servidor de IA.** Consume tan poco que puedes tenerlo siempre encendido y usar sus modelos desde otros equipos de casa."
+            ]
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todos los Mac con sus datos?",
+              "boton": "Ver Mac para IA",
+              "url": "/mac/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Existe el Mac mini M5?",
+        "No con el chip M5 normal. El Mac mini de esa generación es el Mac mini M5 Pro. El modelo de entrada actual es el Mac mini M6."
+      ],
+      [
+        "¿Es bueno el Mac mini M5 Pro para IA?",
+        "Sí. Con 24 GB de serie y 307 GB/s de ancho de banda, según Apple, mueve modelos de 14B con total comodidad y llega a los de 24B. Con 48 o 64 GB, a los de 32B."
+      ],
+      [
+        "¿Cuánta memoria necesito en un Mac mini M5 Pro para IA?",
+        "24 GB para modelos de hasta 14B o 24B, y 48 o 64 GB si quieres modelos de 32B con contexto cómodo."
+      ],
+      [
+        "¿Mac mini M5 Pro o M6 para IA?",
+        "El M5 Pro es casi el doble de rápido generando texto y parte de 24 GB. El M6 es más asequible y suficiente si la IA no es tu uso principal."
+      ],
+      [
+        "¿Se puede ampliar la memoria del Mac mini M5 Pro?",
+        "No. La memoria va integrada en el chip y se elige al comprarlo."
+      ],
+      [
+        "¿Cuánto consume el Mac mini M5 Pro?",
+        "Apple indica un consumo máximo de 145 W, el equipo completo, y unos pocos vatios en reposo."
+      ]
+    ],
+    "relacionadas": [
+      "mac-mini-m6-para-ia",
+      "mejor-mac-para-ia-local",
+      "mejores-modelos-ollama-segun-tu-tarjeta-grafica"
+    ]
   }
 ]

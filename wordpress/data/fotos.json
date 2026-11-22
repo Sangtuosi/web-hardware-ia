@@ -383,5 +383,38 @@
   "archivo": "que-es-una-tarjeta-grafica-gpu-ia-f2.webp",
   "w": 1200,
   "h": 800
+ },
+ {
+  "clave": "rx-9070-xt-para-ia",
+  "uso": "hero",
+  "autor": "Nana Dua",
+  "alt": "Tarjeta gráfica plateada y negra con ventiladores sobre una superficie oscura",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/8622911/",
+  "archivo": "que-es-una-tarjeta-grafica-gpu-ia-f1.webp",
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "clave": "rtx-5060-ti-16gb-para-ia",
+  "uso": "hero",
+  "autor": "Nana Dua",
+  "alt": "Dos tarjetas gráficas con ventiladores sobre fondo oscuro",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/4581902/",
+  "archivo": "tarjetas-graficas-hero.webp",
+  "w": 1800,
+  "h": 1200
+ },
+ {
+  "clave": "mac-mini-m5-pro-para-ia",
+  "uso": "hero",
+  "autor": "Tranmautritam",
+  "alt": "Escritorio blanco y ordenado con monitor, teclado, ratón y una planta",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/18024488/",
+  "archivo": "mac-hero.webp",
+  "w": 1800,
+  "h": 1200
  }
 ]
