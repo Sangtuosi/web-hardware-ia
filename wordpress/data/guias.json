@@ -4213,5 +4213,927 @@
       "mejor-mac-para-ia-local",
       "mejores-modelos-ollama-segun-tu-tarjeta-grafica"
     ]
+  },
+  {
+    "slug": "mini-pc-gaming-o-para-ia",
+    "tipo": "informativa",
+    "titulo": "Mini PC gaming o mini PC para IA: diferencias y cuál te conviene",
+    "seoTitulo": "Mini PC gaming o para IA: diferencias y cuál elegir",
+    "descripcion": "¿Sirve un mini PC gaming para IA? Diferencias entre un mini PC para jugar y uno para inteligencia artificial: memoria, ancho de banda, gráfica y qué modelos mueve cada uno.",
+    "keyword": "mini pc gaming",
+    "publico": "Persona que busca un mini PC para jugar y se pregunta si también le servirá para usar inteligencia artificial en local, o al revés",
+    "fecha": "2026-11-30",
+    "publicar": "2026-11-30 09:00",
+    "entradilla": "Los mini PC gaming se venden muchísimo: son pequeños, silenciosos y mueven juegos con soltura. Pero un mini PC que va bien en juegos no tiene por qué ir bien con inteligencia artificial, y al revés. Te explicamos qué los diferencia, qué mirar en la ficha y qué modelo te conviene si quieres las dos cosas.",
+    "resumen": [
+      "Para jugar importa la potencia de la gráfica; para IA importa la cantidad de memoria y su ancho de banda.",
+      "Muchos mini PC gaming usan gráfica integrada con poca memoria rápida: juegan bien, pero con modelos de IA medianos se quedan cortos.",
+      "Los mini PC con Ryzen AI Max+ 395 sirven para las dos cosas: juegan con soltura y tienen 64 o 128 GB de memoria unificada para IA.",
+      "Si ya tienes un mini PC con OCuLink o Thunderbolt, una tarjeta gráfica externa le da capacidad de IA sin cambiar de equipo."
+    ],
+    "secciones": [
+      {
+        "h2": "La diferencia en una frase",
+        "bloques": [
+          {
+            "p": "Un **mini PC gaming** está pensado para que la gráfica pinte muchos fotogramas por segundo; un **mini PC para IA** está pensado para cargar modelos grandes en memoria y leerlos muy rápido. Son necesidades distintas: un juego necesita potencia de cálculo y unos pocos GB de memoria de vídeo, mientras que un modelo de lenguaje necesita muchos GB y, sobre todo, mucho ancho de banda, porque por cada palabra que escribe tiene que leer todos sus pesos."
+          },
+          {
+            "p": "Por eso hay mini PC que van de maravilla en juegos y se arrastran con un modelo de 14B, y mini PC de IA que también juegan bien. Saber en qué grupo cae cada uno te ahorra una compra equivocada. Si quieres entender bien la parte de la memoria, lo tienes en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué hay dentro de un mini PC gaming",
+        "bloques": [
+          {
+            "p": "La mayoría de mini PC gaming que se venden en Amazon usan un procesador AMD Ryzen con **gráfica integrada** de la serie Radeon 700M u 800M. Son gráficas sorprendentemente capaces para juegos a 1080p, pero no tienen memoria propia: usan la RAM del sistema, que suele ser DDR5 en dos canales. Eso deja un ancho de banda de unas decenas de GB por segundo hasta unos 90 GB/s en los mejores casos."
+          },
+          {
+            "p": "Algunos modelos más caros llevan una **gráfica dedicada de portátil**, normalmente una NVIDIA RTX con 8 GB de VRAM. Son más potentes en juegos y tienen CUDA, pero 8 GB se quedan en modelos de IA de 7B a 8B."
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Tipo de mini PC",
+                "Memoria para IA",
+                "Ancho de banda",
+                "Juegos",
+                "IA local"
+              ],
+              "filas": [
+                [
+                  "Gaming con gráfica integrada",
+                  "La RAM del sistema (16 a 64 GB)",
+                  "Bajo (hasta unos 90 GB/s)",
+                  "Bien a 1080p",
+                  "Modelos pequeños, despacio"
+                ],
+                [
+                  "Gaming con RTX de portátil",
+                  "8 GB de VRAM",
+                  "Alto",
+                  "Muy bien",
+                  "Modelos de 7B a 8B, rápido"
+                ],
+                [
+                  "IA con Ryzen AI Max+ 395",
+                  "64 o 128 GB unificados",
+                  "{bw:mini-pc-ryzen-ai-max-395} GB/s",
+                  "Muy bien",
+                  "Hasta 70B, a ritmo pausado"
+                ],
+                [
+                  "IA con DGX Spark",
+                  "128 GB unificados",
+                  "{bw:nvidia-dgx-spark} GB/s",
+                  "No está pensado para jugar",
+                  "Hasta 70B, con CUDA"
+                ]
+              ],
+              "nota": "Valoración orientativa de Inferium. Los datos de ancho de banda de los mini PC de IA salen de nuestras fichas."
+            }
+          }
+        ]
+      },
+      {
+        "h2": "¿Sirve un mini PC gaming para IA?",
+        "bloques": [
+          {
+            "p": "Sirve para **empezar y probar**, pero no para trabajar con soltura con modelos medianos. Un buen ejemplo es el MINISFORUM AI X1 Pro, uno de los mini PC con Ryzen AI más vendidos: puede tener mucha memoria, así que modelos grandes caben, pero con unos {bw:minisforum-ai-x1-pro-470} GB/s de ancho de banda los mueve despacio. En nuestra estimación ronda los {tps:minisforum-ai-x1-pro-470} tokens por segundo con un modelo de 8B, y bastante menos con uno de 14B."
+          },
+          {
+            "p": "Como referencia, a partir de unos 15 tokens por segundo el texto aparece a un ritmo cómodo de leer. Con un mini PC gaming de gráfica integrada te mueves en el límite con modelos pequeños, y por debajo con los medianos. Funciona, pero se nota que espera."
+          },
+          {
+            "aviso": "El nombre «AI» en la caja de un procesador no significa que vaya bien con modelos de lenguaje. Muchos procesadores llevan una NPU, un pequeño acelerador de IA, que sirve para funciones concretas de Windows, pero no para ejecutar modelos de lenguaje grandes en Ollama o LM Studio. Lo que manda es la memoria y su ancho de banda.",
+            "titulo": "Ojo con la etiqueta «AI»"
+          },
+          {
+            "pick": "minisforum-ai-x1-pro-470",
+            "rol": "El mini PC gaming más vendido con Ryzen AI",
+            "texto": "Muy versátil y con OCuLink para añadir una gráfica externa, pero con {bw:minisforum-ai-x1-pro-470} GB/s los modelos medianos van lentos."
+          }
+        ]
+      },
+      {
+        "h2": "El mini PC que sirve para las dos cosas: Ryzen AI Max+ 395",
+        "bloques": [
+          {
+            "p": "Si quieres un mini PC para jugar y para IA, la opción más completa hoy son los equipos con **AMD Ryzen AI Max+ 395**. Su gráfica integrada es mucho más potente que la de un mini PC gaming normal, y su memoria unificada tiene un bus mucho más ancho: {bw:mini-pc-ryzen-ai-max-395} GB/s, casi el triple que un mini PC gaming de gráfica integrada. Además se venden con 64 o 128 GB, que la gráfica puede usar en gran parte como si fuera VRAM."
+          },
+          {
+            "p": "En la práctica, eso significa modelos de 32B con soltura y hasta modelos de 70B en la versión de 128 GB, aunque a un ritmo pausado. En nuestra estimación, unos {tps:mini-pc-ryzen-ai-max-395} tokens por segundo con un modelo de 8B, unos 23 con uno de 14B y unos 10 con uno de 32B. Para juegos, rinde muy por encima de cualquier gráfica integrada convencional."
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "MINISFORUM AI X1 Pro",
+                  "{tps:minisforum-ai-x1-pro-470}",
+                  "{tps:minisforum-ai-x1-pro-470}"
+                ],
+                [
+                  "GMKtec EVO-X2 (64 GB)",
+                  "{tps:gmktec-evo-x2-64gb}",
+                  "{tps:gmktec-evo-x2-64gb}"
+                ],
+                [
+                  "Ryzen AI Max+ 395 (128 GB)",
+                  "{tps:mini-pc-ryzen-ai-max-395}",
+                  "{tps:mini-pc-ryzen-ai-max-395}"
+                ],
+                [
+                  "NVIDIA DGX Spark",
+                  "{tps:nvidia-dgx-spark}",
+                  "{tps:nvidia-dgx-spark}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo), no una prueba medida."
+            }
+          },
+          {
+            "pick": "gmktec-evo-x2-64gb",
+            "rol": "Para jugar y para IA",
+            "texto": "Ryzen AI Max+ 395 con {vram:gmktec-evo-x2-64gb} GB y {bw:gmktec-evo-x2-64gb} GB/s: modelos de 32B con soltura y juegos con nota."
+          },
+          {
+            "pick": "mini-pc-ryzen-ai-max-395",
+            "rol": "Si quieres modelos de 70B",
+            "texto": "La versión de {vram:mini-pc-ryzen-ai-max-395} GB, para cargar los modelos más grandes en un equipo compacto."
+          }
+        ]
+      },
+      {
+        "h2": "¿Y el DGX Spark?",
+        "bloques": [
+          {
+            "p": "El **NVIDIA DGX Spark** es otro mini PC de IA con 128 GB, pero con un enfoque muy distinto: usa un procesador ARM, funciona con Linux y está pensado para desarrollar y probar modelos con CUDA. No es un PC para jugar ni un equipo de uso general con Windows. Si tu objetivo es jugar y además usar IA, un Ryzen AI Max+ 395 encaja mucho mejor. Lo comparamos con detalle en [mejor mini PC para IA](/guias/mejor-mini-pc-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Si ya tienes un mini PC gaming",
+        "bloques": [
+          {
+            "p": "Si tu mini PC tiene un puerto **OCuLink**, Thunderbolt o USB4, puedes darle capacidad de IA sin cambiarlo: conectándole una **tarjeta gráfica externa** con un dock. Una tarjeta de 16 GB como la RTX 5060 Ti convierte un mini PC gaming en un equipo que mueve modelos de 14B con soltura, porque una vez el modelo está cargado en la VRAM apenas pasan datos por el cable. Te lo explicamos en [tarjeta gráfica externa para portátil y mini PC](/guias/tarjeta-grafica-externa-egpu-portatil/) y tienes los docks más vendidos en [GPU externas (eGPU)](/componentes/gpu-externas-egpu/)."
+          },
+          {
+            "p": "Antes de nada, prueba lo que ya tienes: instala [Ollama](/guias/que-es-ollama-como-instalarlo-requisitos/), carga un modelo de 8B y mira la velocidad. Si te parece suficiente para tu uso, no necesitas gastar más."
+          }
+        ]
+      },
+      {
+        "h2": "Cuál te conviene",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Si quieres…",
+                "Mejor opción"
+              ],
+              "filas": [
+                [
+                  "Jugar a 1080p en un equipo pequeño y barato",
+                  "Un mini PC gaming con gráfica integrada"
+                ],
+                [
+                  "Jugar y probar la IA de vez en cuando",
+                  "Un mini PC gaming, y una eGPU más adelante si te engancha"
+                ],
+                [
+                  "Jugar y usar IA a diario con modelos medianos o grandes",
+                  "Un mini PC con Ryzen AI Max+ 395 de 64 o 128 GB"
+                ],
+                [
+                  "Desarrollar con CUDA y modelos grandes",
+                  "Un NVIDIA DGX Spark"
+                ],
+                [
+                  "La máxima velocidad en IA y en juegos",
+                  "Un PC de sobremesa con una tarjeta gráfica de 16 GB o más"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Si la velocidad en IA es lo que más te importa y el tamaño no es un problema, un PC de sobremesa con una buena tarjeta gráfica sigue siendo imbatible: la tienes en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/). Y para ver todos los mini PC con sus datos, entra en [mini PC para IA](/mini-pc/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres comparar mini PC?",
+              "boton": "Ver mini PC para IA",
+              "url": "/mini-pc/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Sirve un mini PC gaming para IA?",
+        "Para probar modelos pequeños, sí. Para trabajar con soltura con modelos medianos se queda corto, porque su memoria tiene poco ancho de banda y los modelos van lentos."
+      ],
+      [
+        "¿Qué mini PC sirve para jugar y para IA?",
+        "Los mini PC con AMD Ryzen AI Max+ 395 son los más completos: su gráfica integrada juega muy bien y tienen 64 o 128 GB de memoria unificada para IA."
+      ],
+      [
+        "¿Qué es la NPU de un mini PC?",
+        "Un pequeño acelerador de IA del procesador. Sirve para funciones concretas de Windows y algunas aplicaciones, pero no para ejecutar modelos de lenguaje grandes en Ollama o LM Studio."
+      ],
+      [
+        "¿Puedo añadir una tarjeta gráfica a un mini PC?",
+        "Sí, si tiene OCuLink, Thunderbolt o USB4, conectando una tarjeta gráfica externa con un dock."
+      ],
+      [
+        "¿Cuánta memoria necesita un mini PC para IA?",
+        "Al menos 32 GB para modelos de 14B, 64 GB para modelos de 32B y 128 GB para modelos de 70B, y con buen ancho de banda."
+      ]
+    ],
+    "relacionadas": [
+      "mejor-mini-pc-para-ia",
+      "tarjeta-grafica-externa-egpu-portatil",
+      "que-es-la-vram-cuanta-necesitas-ia"
+    ]
+  },
+  {
+    "slug": "mejor-tarjeta-grafica-nvidia-para-ia",
+    "tipo": "comparativa",
+    "titulo": "Mejor tarjeta gráfica NVIDIA para IA en 2026: cuál elegir según tu uso",
+    "seoTitulo": "Mejor tarjeta gráfica NVIDIA para IA en 2026",
+    "descripcion": "Qué tarjeta gráfica NVIDIA elegir para inteligencia artificial en 2026: de la RTX 5060 a la RTX 5090 y las RTX PRO. VRAM, velocidad, consumo y qué modelos mueve cada una.",
+    "keyword": "tarjeta grafica nvidia",
+    "publico": "Persona que ha decidido comprar una NVIDIA por CUDA y quiere saber qué modelo concreto le conviene para IA local",
+    "fecha": "2026-12-02",
+    "publicar": "2026-12-02 09:00",
+    "entradilla": "Si vas a usar inteligencia artificial en tu ordenador, una tarjeta gráfica NVIDIA es la apuesta más segura: con CUDA, casi todo el software funciona a la primera. Pero dentro de NVIDIA hay tarjetas de 6 a 96 GB y no todas tienen sentido para IA. Te ordenamos las GeForce y las RTX PRO por lo que de verdad importa: memoria, velocidad y qué modelos mueve cada una.",
+    "resumen": [
+      "Para IA, la mejor NVIDIA no es la más potente en juegos, sino la que tiene la VRAM que necesitas al mejor ancho de banda que te puedas permitir.",
+      "La entrada sensata es la RTX 5060 Ti de 16 GB. La mejor relación entre memoria y velocidad, la RTX 5070 Ti. La reina de consumo, la RTX 5090 con 32 GB.",
+      "Las tarjetas de 8 GB, como la RTX 5060, se quedan en modelos de 8B. La RTX 5070 tiene 12 GB, menos que la 5060 Ti.",
+      "Para modelos de 70B hacen falta las RTX PRO de 48 o 96 GB, o dos tarjetas."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué NVIDIA para IA",
+        "bloques": [
+          {
+            "p": "La razón principal se llama **CUDA**. Es la plataforma de software de NVIDIA para hacer cálculos en la tarjeta gráfica, y sobre ella se ha construido la mayoría de herramientas de inteligencia artificial: Ollama, LM Studio, ComfyUI, PyTorch y prácticamente cualquier programa nuevo que salga. Con una **tarjeta gráfica NVIDIA** no tienes que comprobar compatibilidades ni buscar versiones adaptadas: instalas y funciona."
+          },
+          {
+            "p": "Eso no significa que AMD no sirva. Para modelos de texto, una Radeon compatible funciona bien y suele dar más memoria por el mismo dinero. Pero si vas a generar imágenes o vídeo, entrenar modelos o simplemente no quieres complicarte, NVIDIA es la elección tranquila. Lo comparamos a fondo en [NVIDIA o AMD para IA](/guias/nvidia-o-amd-para-ia-cuda-rocm/)."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que de verdad importa al elegir una NVIDIA para IA",
+        "bloques": [
+          {
+            "ol": [
+              "**La VRAM.** Decide qué modelos caben. Con 8 GB, modelos de 8B; con 12 GB, de 12B a 14B con poco contexto; con 16 GB, de 14B con holgura; con 24 a 32 GB, de 24B a 32B; con 48 GB o más, de 70B.",
+              "**El ancho de banda.** Decide la velocidad: cuántas palabras por segundo genera el modelo. Dos tarjetas con la misma VRAM pueden ir una al doble que otra.",
+              "**El consumo.** Una tarjeta que trabaja horas con un modelo de IA gasta electricidad y pide una fuente adecuada. Las RTX PRO consumen bastante menos que una GeForce de memoria similar."
+            ]
+          },
+          {
+            "p": "Lo que **no** importa tanto para IA es la potencia en juegos: una RTX 5080 es mucho más rápida en juegos que una RTX 5060 Ti, pero las dos tienen 16 GB y cargan exactamente los mismos modelos. Lo explicamos en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Todas las NVIDIA del catálogo, ordenadas por memoria",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Tarjeta",
+                "VRAM",
+                "Ancho de banda",
+                "Tokens/s con 8B",
+                "Modelo más grande (Q4)",
+                "Consumo",
+                "Nota IA"
+              ],
+              "filas": [
+                [
+                  "RTX 3050 6 GB",
+                  "{vram:nvidia-rtx-3050-6gb} GB",
+                  "{bw:nvidia-rtx-3050-6gb} GB/s",
+                  "{tps:nvidia-rtx-3050-6gb}",
+                  "{mayor:nvidia-rtx-3050-6gb}",
+                  "{w:nvidia-rtx-3050-6gb} W",
+                  "{nota:nvidia-rtx-3050-6gb}"
+                ],
+                [
+                  "RTX 5060 8 GB",
+                  "{vram:nvidia-rtx-5060} GB",
+                  "{bw:nvidia-rtx-5060} GB/s",
+                  "{tps:nvidia-rtx-5060}",
+                  "{mayor:nvidia-rtx-5060}",
+                  "{w:nvidia-rtx-5060} W",
+                  "{nota:nvidia-rtx-5060}"
+                ],
+                [
+                  "RTX 3060 12 GB",
+                  "{vram:nvidia-rtx-3060-12gb} GB",
+                  "{bw:nvidia-rtx-3060-12gb} GB/s",
+                  "{tps:nvidia-rtx-3060-12gb}",
+                  "{mayor:nvidia-rtx-3060-12gb}",
+                  "{w:nvidia-rtx-3060-12gb} W",
+                  "{nota:nvidia-rtx-3060-12gb}"
+                ],
+                [
+                  "RTX 5070 12 GB",
+                  "{vram:nvidia-rtx-5070} GB",
+                  "{bw:nvidia-rtx-5070} GB/s",
+                  "{tps:nvidia-rtx-5070}",
+                  "{mayor:nvidia-rtx-5070}",
+                  "{w:nvidia-rtx-5070} W",
+                  "{nota:nvidia-rtx-5070}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{vram:nvidia-rtx-5060-ti-16gb} GB",
+                  "{bw:nvidia-rtx-5060-ti-16gb} GB/s",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{mayor:nvidia-rtx-5060-ti-16gb}",
+                  "{w:nvidia-rtx-5060-ti-16gb} W",
+                  "{nota:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RTX 5070 Ti 16 GB",
+                  "{vram:nvidia-rtx-5070-ti} GB",
+                  "{bw:nvidia-rtx-5070-ti} GB/s",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{mayor:nvidia-rtx-5070-ti}",
+                  "{w:nvidia-rtx-5070-ti} W",
+                  "{nota:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "RTX 5080 16 GB",
+                  "{vram:nvidia-rtx-5080} GB",
+                  "{bw:nvidia-rtx-5080} GB/s",
+                  "{tps:nvidia-rtx-5080}",
+                  "{mayor:nvidia-rtx-5080}",
+                  "{w:nvidia-rtx-5080} W",
+                  "{nota:nvidia-rtx-5080}"
+                ],
+                [
+                  "RTX 5090 32 GB",
+                  "{vram:nvidia-rtx-5090} GB",
+                  "{bw:nvidia-rtx-5090} GB/s",
+                  "{tps:nvidia-rtx-5090}",
+                  "{mayor:nvidia-rtx-5090}",
+                  "{w:nvidia-rtx-5090} W",
+                  "{nota:nvidia-rtx-5090}"
+                ],
+                [
+                  "RTX PRO 4000 24 GB",
+                  "{vram:nvidia-rtx-pro-4000-blackwell} GB",
+                  "{bw:nvidia-rtx-pro-4000-blackwell} GB/s",
+                  "{tps:nvidia-rtx-pro-4000-blackwell}",
+                  "{mayor:nvidia-rtx-pro-4000-blackwell}",
+                  "{w:nvidia-rtx-pro-4000-blackwell} W",
+                  "{nota:nvidia-rtx-pro-4000-blackwell}"
+                ],
+                [
+                  "RTX PRO 4500 32 GB",
+                  "{vram:nvidia-rtx-pro-4500-blackwell} GB",
+                  "{bw:nvidia-rtx-pro-4500-blackwell} GB/s",
+                  "{tps:nvidia-rtx-pro-4500-blackwell}",
+                  "{mayor:nvidia-rtx-pro-4500-blackwell}",
+                  "{w:nvidia-rtx-pro-4500-blackwell} W",
+                  "{nota:nvidia-rtx-pro-4500-blackwell}"
+                ],
+                [
+                  "RTX PRO 5000 48 GB",
+                  "{vram:nvidia-rtx-pro-5000-blackwell} GB",
+                  "{bw:nvidia-rtx-pro-5000-blackwell} GB/s",
+                  "{tps:nvidia-rtx-pro-5000-blackwell}",
+                  "{mayor:nvidia-rtx-pro-5000-blackwell}",
+                  "{w:nvidia-rtx-pro-5000-blackwell} W",
+                  "{nota:nvidia-rtx-pro-5000-blackwell}"
+                ],
+                [
+                  "RTX PRO 6000 96 GB",
+                  "{vram:nvidia-rtx-pro-6000-blackwell} GB",
+                  "{bw:nvidia-rtx-pro-6000-blackwell} GB/s",
+                  "{tps:nvidia-rtx-pro-6000-blackwell}",
+                  "{mayor:nvidia-rtx-pro-6000-blackwell}",
+                  "{w:nvidia-rtx-pro-6000-blackwell} W",
+                  "{nota:nvidia-rtx-pro-6000-blackwell}"
+                ]
+              ],
+              "nota": "Datos de las fichas de Inferium. Tokens/s: estimación propia (ancho de banda × 0,7 ÷ tamaño del modelo), no una prueba medida. Modelo más grande: el mayor de nuestra lista de referencia que cabe en Q4 con un 20 % de contexto."
+            }
+          },
+          {
+            "p": "La tabla deja ver el patrón: la memoria sube por escalones (8, 12, 16, 32 GB en las GeForce) y dentro de cada escalón cambia la velocidad. Elegir bien es decidir primero el escalón de memoria según los modelos que quieres usar y, después, cuánta velocidad estás dispuesto a pagar."
+          }
+        ]
+      },
+      {
+        "h2": "1. RTX 5060 Ti 16 GB: la mejor NVIDIA para empezar",
+        "bloques": [
+          {
+            "p": "Es la forma más barata de tener 16 GB con CUDA y, para la mayoría de personas que empiezan, la mejor compra. Carga modelos de 14B con holgura (qwen3:14b, gemma3:12b, qwen2.5-coder:14b), mueve SDXL y Flux.1 dev en FP8 y consume solo {w:nvidia-rtx-5060-ti-16gb} W, así que muchas veces no hace falta cambiar la fuente."
+          },
+          {
+            "p": "Su límite es la velocidad: con {bw:nvidia-rtx-5060-ti-16gb} GB/s genera texto a la mitad de ritmo que una RTX 5070 Ti. Aun así, con un modelo de 8B estimamos unos {tps:nvidia-rtx-5060-ti-16gb} tokens por segundo, muy por encima de lo que se lee cómodamente. Ojo: existe una versión de 8 GB con el mismo nombre; para IA, compra siempre la de 16. Tienes el análisis completo en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/)."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La mejor para empezar",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB con CUDA y solo {w:nvidia-rtx-5060-ti-16gb} W de consumo."
+          }
+        ]
+      },
+      {
+        "h2": "2. RTX 5070 Ti: la mejor relación entre memoria y velocidad",
+        "bloques": [
+          {
+            "p": "Tiene los mismos 16 GB que la 5060 Ti pero el doble de ancho de banda: {bw:nvidia-rtx-5070-ti} GB/s, casi lo mismo que la RTX 5080. En la práctica, genera texto al doble de velocidad y las imágenes salen bastante antes. Si vas a usar la IA a diario muchas horas, por ejemplo con un asistente de programación local, la diferencia se nota en cada respuesta."
+          },
+          {
+            "p": "Para IA es, en nuestra opinión, mejor compra que la RTX 5080: ofrece casi la misma velocidad y la misma memoria por bastante menos. Consume hasta {w:nvidia-rtx-5070-ti} W y pide una fuente de 750 W."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "La mejor relación memoria y velocidad",
+            "texto": "{vram:nvidia-rtx-5070-ti} GB y {bw:nvidia-rtx-5070-ti} GB/s: casi la velocidad de una 5080 con la misma memoria."
+          }
+        ]
+      },
+      {
+        "h2": "3. RTX 5090: la mejor NVIDIA de consumo para IA",
+        "bloques": [
+          {
+            "p": "Es la única GeForce con 32 GB, y eso abre el escalón de los **modelos de 32B** con contexto amplio, como qwen3:32b o qwen2.5-coder:32b, que con 16 GB no se pueden usar enteros. Con {bw:nvidia-rtx-5090} GB/s es además la tarjeta de consumo más rápida: estimamos unos {tps:nvidia-rtx-5090} tokens por segundo con un modelo de 8B y unos 70 con uno de 32B. Para imagen y vídeo con IA, sus 32 GB dan margen de sobra."
+          },
+          {
+            "p": "El precio a pagar no es solo económico: consume hasta {w:nvidia-rtx-5090} W, pide una fuente de 1000 W y una caja amplia. Solo compensa si de verdad vas a usar modelos de 32B o generar imagen y vídeo de forma intensiva. Lo analizamos en [RTX 5090 para IA](/guias/rtx-5090-para-ia/)."
+          },
+          {
+            "pick": "nvidia-rtx-5090",
+            "rol": "La reina de consumo",
+            "texto": "{vram:nvidia-rtx-5090} GB y {bw:nvidia-rtx-5090} GB/s: modelos de 32B a gran velocidad."
+          }
+        ]
+      },
+      {
+        "h2": "Las que no recomendamos para IA (y por qué)",
+        "bloques": [
+          {
+            "ul": [
+              "**RTX 5060 (8 GB) y RTX 3050 (6 GB).** Están entre las más vendidas por precio, pero con 8 o 6 GB te quedas en modelos de 8B o menos. Sirven para probar, no para trabajar con modelos de IA que marquen diferencia.",
+              "**RTX 5070 (12 GB).** Es rápida y muy vendida, pero tiene menos memoria que la RTX 5060 Ti de 16 GB, que suele costar parecido. Para IA, los 16 GB pesan más que la velocidad. Lo vemos en [RTX 5060 Ti vs RTX 5070](/comparador/rtx-5060-ti-vs-rtx-5070/).",
+              "**RTX 5080 (16 GB).** No es mala para IA, pero tiene la misma memoria que la 5070 Ti y casi la misma velocidad, costando bastante más. Solo tiene sentido si además juegas a lo más alto. Comparación en [RTX 5070 Ti vs RTX 5080](/comparador/rtx-5070-ti-vs-rtx-5080/).",
+              "**RTX 3060 12 GB.** Es una generación anterior, pero sus 12 GB siguen siendo útiles. Solo la recomendamos si la encuentras muy barata y aceptas que va más despacio que las nuevas."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Las RTX PRO: cuando 32 GB no bastan",
+        "bloques": [
+          {
+            "p": "Las **RTX PRO Blackwell** son las tarjetas profesionales de NVIDIA. Su gran baza es la memoria: de 24 a 96 GB. Además consumen menos que una GeForce de memoria parecida y algunas usan un formato de dos ranuras que permite montar varias en la misma placa."
+          },
+          {
+            "ul": [
+              "**RTX PRO 4000 (24 GB).** Modelos de 24B y 27B con holgura y un consumo de solo {w:nvidia-rtx-pro-4000-blackwell} W.",
+              "**RTX PRO 4500 (32 GB).** La misma memoria que una RTX 5090 con mucho menos consumo ({w:nvidia-rtx-pro-4500-blackwell} W), aunque con menos ancho de banda.",
+              "**RTX PRO 5000 (48 GB).** Modelos de 32B a máxima calidad y de 70B muy cuantizados.",
+              "**RTX PRO 6000 (96 GB).** El mismo ancho de banda que la RTX 5090 con el triple de memoria: Llama 3.3 70B cabe entero con contexto de sobra."
+            ]
+          },
+          {
+            "p": "Son tarjetas caras que solo compensan si la IA es tu trabajo. Las tienes todas en [GPU profesionales para IA](/gpu-profesionales-para-ia/) y comparamos la más potente con la RTX 5090 en [RTX 5090 vs RTX PRO 6000](/comparador/rtx-5090-vs-rtx-pro-6000/)."
+          },
+          {
+            "pick": "nvidia-rtx-pro-6000-blackwell",
+            "rol": "Para modelos de 70B",
+            "texto": "{vram:nvidia-rtx-pro-6000-blackwell} GB de VRAM con {bw:nvidia-rtx-pro-6000-blackwell} GB/s."
+          }
+        ]
+      },
+      {
+        "h2": "Qué NVIDIA elegir según lo que quieras hacer",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Uso",
+                "Nuestra elección",
+                "Por qué"
+              ],
+              "filas": [
+                [
+                  "Probar la IA local gastando poco",
+                  "RTX 5060 Ti 16 GB",
+                  "16 GB con CUDA al menor precio"
+                ],
+                [
+                  "Chatear y redactar con modelos de 14B a diario",
+                  "RTX 5070 Ti",
+                  "Misma memoria, el doble de rápida"
+                ],
+                [
+                  "Programar con un asistente local",
+                  "RTX 5070 Ti o RTX 5090",
+                  "Velocidad con 14B, o modelos de 32B"
+                ],
+                [
+                  "Generar imágenes con SDXL y Flux",
+                  "RTX 5070 Ti",
+                  "16 GB y mucha velocidad con CUDA"
+                ],
+                [
+                  "Vídeo con IA o imagen sin límites",
+                  "RTX 5090",
+                  "32 GB para resoluciones y flujos grandes"
+                ],
+                [
+                  "Modelos de 70B",
+                  "RTX PRO 5000 o RTX PRO 6000",
+                  "48 o 96 GB de VRAM"
+                ],
+                [
+                  "Jugar y usar IA",
+                  "RTX 5070 Ti o RTX 5090",
+                  "Muy rápidas en las dos cosas"
+                ]
+              ],
+              "nota": "Recomendaciones de Inferium a partir de los datos de las fichas."
+            }
+          }
+        ]
+      },
+      {
+        "h2": "Antes de comprar tu NVIDIA",
+        "bloques": [
+          {
+            "ol": [
+              "**Comprueba la VRAM exacta en el título.** Varias tarjetas existen en dos capacidades con el mismo nombre.",
+              "**Revisa tu fuente de alimentación.** Cada ficha indica la potencia recomendada. Si te quedas corto, mira [fuentes de alimentación](/componentes/fuentes-de-alimentacion/).",
+              "**Mide tu caja.** Las tarjetas de gama alta superan a menudo los 30 cm.",
+              "**Calcula el modelo que quieres usar.** La [calculadora de VRAM](/calculadora-vram/) te dice si cabe.",
+              "**Piensa en dos años vista.** Los modelos buenos tienden a crecer; si dudas entre dos escalones de memoria, el de arriba envejece mejor."
+            ]
+          },
+          {
+            "p": "Y si quieres compararlas con las AMD antes de decidirte, en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/) las ordenamos todas juntas. Para elegir modelos una vez tengas la tarjeta, mira [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todas las tarjetas con sus datos?",
+              "boton": "Ver tarjetas gráficas (GPU) para IA",
+              "url": "/tarjetas-graficas/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Cuál es la mejor tarjeta gráfica NVIDIA para IA?",
+        "Depende de tu presupuesto: la RTX 5060 Ti de 16 GB para empezar, la RTX 5070 Ti por relación entre memoria y velocidad, y la RTX 5090 si quieres modelos de 32B. Para 70B, las RTX PRO de 48 o 96 GB."
+      ],
+      [
+        "¿Qué NVIDIA tiene más VRAM para IA?",
+        "En consumo, la RTX 5090 con 32 GB. En profesional, la RTX PRO 6000 Blackwell con 96 GB."
+      ],
+      [
+        "¿Es mejor la RTX 5080 que la RTX 5070 Ti para IA?",
+        "Para IA apenas: tienen la misma memoria y un ancho de banda muy parecido. La 5070 Ti suele ser mejor compra."
+      ],
+      [
+        "¿Sirve una RTX 5060 de 8 GB para IA?",
+        "Para probar modelos de 8B, sí. Para modelos más capaces, mejor una tarjeta de 16 GB como la RTX 5060 Ti."
+      ],
+      [
+        "¿Por qué NVIDIA y no AMD para IA?",
+        "Por CUDA: casi todo el software de IA está hecho para NVIDIA y funciona a la primera. AMD funciona bien con modelos de texto, pero da más trabajo con imagen y entrenamiento."
+      ],
+      [
+        "¿Qué NVIDIA necesito para Stable Diffusion?",
+        "Con 12 GB funciona SDXL; para Flux.1 dev sin recortes, 16 GB. Una RTX 5060 Ti o una RTX 5070 Ti de 16 GB son buenas opciones."
+      ]
+    ],
+    "relacionadas": [
+      "mejor-tarjeta-grafica-calidad-precio-ia",
+      "nvidia-o-amd-para-ia-cuda-rocm",
+      "rtx-5090-para-ia"
+    ]
+  },
+  {
+    "slug": "tarjeta-grafica-16gb-para-ia",
+    "tipo": "informativa",
+    "titulo": "Tarjeta gráfica de 16 GB para IA: cuáles hay y qué puedes hacer con ellas",
+    "seoTitulo": "Tarjeta gráfica de 16 GB para IA: cuáles hay y para qué",
+    "descripcion": "Las tarjetas gráficas de 16 GB para inteligencia artificial: qué modelos caben en 16 GB de VRAM, todas las opciones de NVIDIA y AMD comparadas por velocidad y consumo, y cuál elegir.",
+    "keyword": "tarjeta grafica 16gb",
+    "publico": "Persona que ha leído que 16 GB de VRAM es el punto dulce para IA local y quiere saber qué tarjetas tienen esa memoria y cuál elegir",
+    "fecha": "2026-12-04",
+    "publicar": "2026-12-04 09:00",
+    "entradilla": "Si preguntas qué tarjeta gráfica comprar para usar IA en casa, la respuesta más repetida es «una de 16 GB». No es casualidad: es la memoria que abre los modelos medianos sin disparar el presupuesto. Te contamos qué puedes hacer con una tarjeta gráfica de 16 GB, todas las opciones de NVIDIA y AMD que hay y en qué se diferencian, porque no todas van igual de rápido.",
+    "resumen": [
+      "Con 16 GB de VRAM caben con holgura los modelos de 12B a 14B, que son claramente mejores que los de 8B, y Flux.1 dev en FP8.",
+      "Todas las tarjetas de 16 GB cargan los mismos modelos. Lo que cambia es la velocidad (el ancho de banda), el consumo y el software.",
+      "Las más baratas son la RX 9060 XT y la RTX 5060 Ti; las más rápidas, la RTX 5070 Ti y la RTX 5080.",
+      "Los modelos de 24B van muy justos y los de 32B no caben: para ellos hacen falta 24 o 32 GB."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué 16 GB es el punto dulce para IA",
+        "bloques": [
+          {
+            "p": "En inteligencia artificial local, la **VRAM** decide qué modelos puedes usar: el modelo tiene que caber entero en la memoria de la tarjeta gráfica para ir rápido. Con 8 GB te quedas en modelos de 7B a 8B, que están bien para empezar pero se notan limitados en redacción, razonamiento y programación. Con **16 GB** entran con holgura los modelos de **12B a 14B**, como Qwen3 14B, Gemma 3 12B o Qwen2.5 Coder 14B, que dan un salto de calidad claro."
+          },
+          {
+            "p": "Además, 16 GB es la memoria que pide Flux.1 dev, uno de los modelos de imagen más populares, en su versión FP8. Y todo esto en tarjetas que no necesitan fuentes enormes ni cajas especiales. Por eso, para la mayoría de personas, una **tarjeta gráfica de 16 GB** es el mejor equilibrio entre lo que puedes hacer y lo que cuesta. Lo explicamos con más detalle en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué puedes hacer con 16 GB de VRAM",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Tarea",
+                "¿Con 16 GB?",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Chatear con modelos de 8B",
+                  "Sí, con mucho margen",
+                  "llama3.1:8b, qwen3:8b"
+                ],
+                [
+                  "Modelos de 12B a 14B",
+                  "Sí, con contexto amplio",
+                  "gemma3:12b, qwen3:14b"
+                ],
+                [
+                  "Asistente de programación local",
+                  "Sí",
+                  "qwen2.5-coder:14b"
+                ],
+                [
+                  "Modelos de 24B",
+                  "Muy justo, con poco contexto",
+                  "mistral-small:24b"
+                ],
+                [
+                  "Modelos de 32B",
+                  "No caben enteros",
+                  "qwen3:32b necesita unos 21,6 GB"
+                ],
+                [
+                  "Imágenes con SDXL",
+                  "Sí, con holgura",
+                  ""
+                ],
+                [
+                  "Imágenes con Flux.1 dev (FP8)",
+                  "Sí",
+                  "Con NVIDIA, sin configuración extra"
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Para imagen, consumo típico de cada modelo."
+            }
+          },
+          {
+            "p": "Si quieres ideas concretas de qué descargar, tienes una selección para 16 GB en [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Todas las tarjetas gráficas de 16 GB del catálogo",
+        "bloques": [
+          {
+            "p": "Hay seis tarjetas de 16 GB entre las más vendidas de Amazon.es, de NVIDIA y de AMD. Todas cargan los mismos modelos, pero no van igual de rápido:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Tarjeta",
+                "Ancho de banda",
+                "Tokens/s con 8B",
+                "Consumo",
+                "Software",
+                "Nota IA"
+              ],
+              "filas": [
+                [
+                  "RX 9060 XT 16 GB",
+                  "{bw:amd-radeon-rx-9060-xt-16gb} GB/s",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}",
+                  "{w:amd-radeon-rx-9060-xt-16gb} W",
+                  "ROCm",
+                  "{nota:amd-radeon-rx-9060-xt-16gb}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{bw:nvidia-rtx-5060-ti-16gb} GB/s",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{w:nvidia-rtx-5060-ti-16gb} W",
+                  "CUDA",
+                  "{nota:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RX 9070",
+                  "{bw:amd-radeon-rx-9070} GB/s",
+                  "{tps:amd-radeon-rx-9070}",
+                  "{w:amd-radeon-rx-9070} W",
+                  "ROCm",
+                  "{nota:amd-radeon-rx-9070}"
+                ],
+                [
+                  "RX 9070 XT",
+                  "{bw:amd-radeon-rx-9070-xt} GB/s",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{w:amd-radeon-rx-9070-xt} W",
+                  "ROCm",
+                  "{nota:amd-radeon-rx-9070-xt}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{bw:nvidia-rtx-5070-ti} GB/s",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{w:nvidia-rtx-5070-ti} W",
+                  "CUDA",
+                  "{nota:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "RTX 5080",
+                  "{bw:nvidia-rtx-5080} GB/s",
+                  "{tps:nvidia-rtx-5080}",
+                  "{w:nvidia-rtx-5080} W",
+                  "CUDA",
+                  "{nota:nvidia-rtx-5080}"
+                ]
+              ],
+              "nota": "Datos de las fichas de Inferium. Tokens/s: estimación propia (ancho de banda × 0,7 ÷ tamaño del modelo), no una prueba medida."
+            }
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RX 9060 XT 16 GB",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RX 9070",
+                  "{tps:amd-radeon-rx-9070}",
+                  "{tps:amd-radeon-rx-9070}"
+                ],
+                [
+                  "RX 9070 XT",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{tps:amd-radeon-rx-9070-xt}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "RTX 5080",
+                  "{tps:nvidia-rtx-5080}",
+                  "{tps:nvidia-rtx-5080}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Las seis tienen 16 GB: cargan los mismos modelos y solo cambia la velocidad."
+            }
+          },
+          {
+            "p": "Entre la más lenta y la más rápida hay unas tres veces de diferencia en velocidad. Con todas, un modelo de 8B o de 14B responde más rápido de lo que se lee, así que la velocidad importa sobre todo si vas a usar la IA muchas horas, generar textos largos o imágenes."
+          }
+        ]
+      },
+      {
+        "h2": "Las más baratas: RX 9060 XT y RTX 5060 Ti",
+        "bloques": [
+          {
+            "p": "Son la forma más económica de tener 16 GB. La **RX 9060 XT** es la más barata y la que menos consume ({w:amd-radeon-rx-9060-xt-16gb} W), pero también la más lenta, y al ser AMD da más trabajo con la generación de imágenes. La **RTX 5060 Ti 16 GB** cuesta algo más, es más rápida ({bw:nvidia-rtx-5060-ti-16gb} frente a {bw:amd-radeon-rx-9060-xt-16gb} GB/s) y tiene CUDA, así que todo funciona a la primera. Para la mayoría, la RTX 5060 Ti compensa la diferencia."
+          },
+          {
+            "aviso": "Las dos se venden también en versión de 8 GB con un nombre casi idéntico. Para IA, comprueba que el título del producto dice 16 GB.",
+            "titulo": "Cuidado con la versión de 8 GB"
+          },
+          {
+            "p": "Las comparamos cara a cara en [RX 9060 XT vs RTX 5060 Ti](/comparador/rx-9060-xt-vs-rtx-5060-ti/) y analizamos la NVIDIA en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/)."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La de 16 GB que más recomendamos para empezar",
+            "texto": "CUDA, {bw:nvidia-rtx-5060-ti-16gb} GB/s y solo {w:nvidia-rtx-5060-ti-16gb} W."
+          },
+          {
+            "pick": "amd-radeon-rx-9060-xt-16gb",
+            "rol": "Los 16 GB más baratos",
+            "texto": "Ideal si vas a usar solo modelos de texto y quieres gastar lo mínimo."
+          }
+        ]
+      },
+      {
+        "h2": "Las intermedias de AMD: RX 9070 y RX 9070 XT",
+        "bloques": [
+          {
+            "p": "Las dos tienen 16 GB y {bw:amd-radeon-rx-9070-xt} GB/s, el doble que la RX 9060 XT. Para modelos de lenguaje rinden prácticamente igual entre sí; la XT consume más ({w:amd-radeon-rx-9070-xt} W frente a {w:amd-radeon-rx-9070} W) y rinde más en juegos. Son una opción muy interesante si usas sobre todo modelos de texto con Ollama o LM Studio, o si trabajas en Linux, donde ROCm está más maduro. Lo contamos en [RX 9070 XT para IA](/guias/rx-9070-xt-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Las más rápidas: RTX 5070 Ti y RTX 5080",
+        "bloques": [
+          {
+            "p": "Con {bw:nvidia-rtx-5070-ti} y {bw:nvidia-rtx-5080} GB/s, son las tarjetas de 16 GB más rápidas generando texto y las mejores para imagen. La **RTX 5070 Ti** es, para IA, la mejor compra de las dos: tiene la misma memoria y casi la misma velocidad que la RTX 5080 costando bastante menos. La **RTX 5080** solo compensa si además juegas a lo más alto y quieres el máximo rendimiento en juegos. Lo comparamos en [RTX 5070 Ti vs RTX 5080](/comparador/rtx-5070-ti-vs-rtx-5080/)."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "La mejor tarjeta de 16 GB para IA",
+            "texto": "{bw:nvidia-rtx-5070-ti} GB/s y CUDA: la misma memoria que la 5080, casi su velocidad y bastante más barata."
+          }
+        ]
+      },
+      {
+        "h2": "¿Y si 16 GB se me quedan cortos?",
+        "bloques": [
+          {
+            "p": "Si sabes que vas a querer modelos de 24B a 32B, que son un salto más en calidad, 16 GB no te bastan. Las opciones son una tarjeta de 32 GB como la [RTX 5090](/guias/rtx-5090-para-ia/), una tarjeta profesional de 24 a 48 GB de las [GPU profesionales para IA](/gpu-profesionales-para-ia/), o un equipo con mucha memoria unificada, como un [mini PC con Ryzen AI Max+ 395](/mini-pc/) o un Mac con 48 GB o más."
+          },
+          {
+            "p": "Si dudas, calcula primero el modelo que quieres usar con la [calculadora de VRAM](/calculadora-vram/). Para la mayoría de usos domésticos, 16 GB dan para mucho."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo elegir tu tarjeta de 16 GB",
+        "bloques": [
+          {
+            "ol": [
+              "**Decide si vas a generar imágenes.** Si sí, elige NVIDIA (RTX 5060 Ti o RTX 5070 Ti).",
+              "**Decide cuánto vas a usar la IA.** Para probar y uso ocasional, una de las baratas. Para uso diario intenso, una de las rápidas.",
+              "**Revisa la fuente de alimentación.** Van de 550 W en la RX 9060 XT a 850 W en la RTX 5080. Mira la ficha de cada una y, si hace falta, [fuentes de alimentación](/componentes/fuentes-de-alimentacion/).",
+              "**Comprueba que el título dice 16 GB.** Varias existen también en 8 GB.",
+              "**Acompáñala de 32 GB de RAM.** Es lo recomendable con 16 GB de VRAM."
+            ]
+          },
+          {
+            "p": "Las tienes todas, junto a las de otras memorias, en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/) y, si te decantas por NVIDIA, en [mejor tarjeta gráfica NVIDIA para IA](/guias/mejor-tarjeta-grafica-nvidia-para-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres compararlas con todos sus datos?",
+              "boton": "Abrir el comparador",
+              "url": "/comparador/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué tarjeta gráfica de 16 GB es mejor para IA?",
+        "La RTX 5070 Ti por velocidad y compatibilidad. Si buscas la más barata con CUDA, la RTX 5060 Ti de 16 GB. Si solo usas modelos de texto, la RX 9060 XT es la más económica."
+      ],
+      [
+        "¿Es suficiente 16 GB de VRAM para IA?",
+        "Para la mayoría de usos domésticos sí: caben con holgura modelos de 12B a 14B y Flux.1 dev en FP8. Para modelos de 32B hacen falta 24 o 32 GB."
+      ],
+      [
+        "¿Qué modelos caben en una tarjeta de 16 GB?",
+        "Modelos de hasta 14B en Q4 con holgura, como Qwen3 14B o Gemma 3 12B. Los de 24B van muy justos y los de 32B no caben."
+      ],
+      [
+        "¿Todas las tarjetas de 16 GB van igual de rápido?",
+        "No. Cargan los mismos modelos, pero la velocidad depende del ancho de banda: la más rápida del catálogo genera texto unas tres veces más rápido que la más lenta."
+      ],
+      [
+        "¿Tarjeta de 16 GB de NVIDIA o de AMD?",
+        "NVIDIA si vas a generar imágenes o quieres que todo funcione a la primera. AMD si usas sobre todo modelos de texto y buscas el menor precio."
+      ]
+    ],
+    "relacionadas": [
+      "mejor-tarjeta-grafica-calidad-precio-ia",
+      "mejor-tarjeta-grafica-nvidia-para-ia",
+      "que-es-la-vram-cuanta-necesitas-ia"
+    ]
   }
 ]

@@ -416,5 +416,38 @@
   "archivo": "mac-hero.webp",
   "w": 1800,
   "h": 1200
+ },
+ {
+  "clave": "mini-pc-gaming-o-para-ia",
+  "uso": "hero",
+  "autor": "Andrey Matveev",
+  "alt": "Mano sosteniendo un mini PC negro con sus puertos USB, HDMI y de red a la vista",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/36065601/",
+  "archivo": "mini-pc-hero.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ {
+  "clave": "mejor-tarjeta-grafica-nvidia-para-ia",
+  "uso": "hero",
+  "autor": "Erik G",
+  "alt": "Interior de un ordenador de sobremesa con ventiladores, tarjeta gráfica y cables",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/6236574/",
+  "archivo": "nvidia-o-amd-para-ia-cuda-rocm-f1.webp",
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "clave": "tarjeta-grafica-16gb-para-ia",
+  "uso": "hero",
+  "autor": "Lara Argento",
+  "alt": "Interior de un PC con refrigeración líquida, memorias y ventiladores iluminados en morado",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/39466026/",
+  "archivo": "nvidia-o-amd-para-ia-cuda-rocm-f2.webp",
+  "w": 1200,
+  "h": 800
  }
 ]
