@@ -5135,5 +5135,705 @@
       "mejor-tarjeta-grafica-nvidia-para-ia",
       "que-es-la-vram-cuanta-necesitas-ia"
     ]
+  },
+  {
+    "slug": "que-es-la-ia-local-que-ordenador-necesitas",
+    "tipo": "informativa",
+    "titulo": "Qué es la IA local y qué ordenador necesitas para usarla",
+    "seoTitulo": "Qué es la IA local y qué ordenador necesitas",
+    "descripcion": "Qué es la IA local, qué ventajas tiene frente a ChatGPT y otros servicios en la nube, qué puedes hacer con ella y qué ordenador, tarjeta gráfica o memoria necesitas para empezar.",
+    "keyword": "ia local",
+    "publico": "Persona que ha oído hablar de usar inteligencia artificial en su propio ordenador y quiere saber qué es, para qué sirve y qué equipo necesita",
+    "fecha": "2026-12-07",
+    "publicar": "2026-12-07 09:00",
+    "entradilla": "La IA local es usar modelos de inteligencia artificial en tu propio ordenador, sin depender de un servicio en la nube. Es gratis una vez tienes el equipo, tus datos no salen de casa y funciona sin internet. Te explicamos qué es, qué puedes hacer con ella, qué límites tiene y qué ordenador necesitas para empezar.",
+    "resumen": [
+      "La IA local ejecuta el modelo de inteligencia artificial en tu ordenador, no en los servidores de una empresa.",
+      "Ventajas: privacidad, sin cuotas ni límites de mensajes y funciona sin conexión. A cambio, los modelos que caben en casa son más pequeños que los de la nube.",
+      "Lo que más importa del ordenador es la memoria: la VRAM de la tarjeta gráfica, o la memoria unificada en un Mac o un mini PC.",
+      "Para empezar basta con una tarjeta de 8 GB; para trabajar con soltura, una de 16 GB o un equipo con 24 GB o más de memoria unificada."
+    ],
+    "secciones": [
+      {
+        "h2": "Qué es la IA local",
+        "bloques": [
+          {
+            "p": "Cuando usas ChatGPT, Gemini o Claude desde el navegador, el modelo de inteligencia artificial se ejecuta en los ordenadores de esas empresas: tú escribes, tu texto viaja por internet, se procesa en sus servidores y te llega la respuesta. La **IA local** es lo contrario: descargas un modelo a tu propio ordenador y es tu equipo el que hace todo el trabajo."
+          },
+          {
+            "p": "Esto es posible porque hay muchos **modelos abiertos** que cualquiera puede descargar y usar: Llama de Meta, Qwen de Alibaba, Gemma de Google, Mistral o DeepSeek, entre otros. Programas gratuitos como Ollama o LM Studio se encargan de descargarlos y ejecutarlos con unos pocos clics o un solo comando, sin necesidad de saber programar."
+          },
+          {
+            "aviso": "La IA local no es un programa concreto, es una forma de usar la IA. Igual que puedes ver una película en streaming o tenerla descargada, puedes usar un modelo en la nube o tenerlo en tu ordenador.",
+            "titulo": "En pocas palabras"
+          }
+        ]
+      },
+      {
+        "h2": "Ventajas de usar IA en tu ordenador",
+        "bloques": [
+          {
+            "ul": [
+              "**Privacidad.** Lo que escribes no sale de tu ordenador. Puedes pasarle documentos del trabajo, notas personales o datos de clientes sin que lleguen a ninguna empresa.",
+              "**Sin cuotas ni límites.** Una vez tienes el equipo, no pagas suscripciones ni te encuentras con un límite de mensajes al día.",
+              "**Funciona sin internet.** En un tren, en un pueblo sin cobertura o si se cae la conexión, tu asistente sigue funcionando.",
+              "**Control total.** Eliges el modelo, lo cambias cuando quieres y no te afectan los cambios de condiciones o de precio de un servicio.",
+              "**Lo puedes conectar a tus programas.** Ollama y LM Studio crean un servidor local que pueden usar editores de código, aplicaciones de notas o automatizaciones, como si fuera un servicio en la nube pero en tu casa."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Sus límites, sin rodeos",
+        "bloques": [
+          {
+            "p": "La IA local no lo hace todo mejor que la nube. Los modelos más potentes de las grandes empresas son enormes y no caben en un ordenador doméstico. Los modelos que puedes usar en casa, de 8B a 32B en la mayoría de equipos, son muy capaces para redactar, resumir, traducir, responder preguntas o ayudar a programar, pero en tareas muy complejas se nota la diferencia."
+          },
+          {
+            "p": "También depende del hardware: con un equipo modesto, los modelos responden más despacio o tienes que conformarte con modelos pequeños. Y requiere algo de interés por tu parte, aunque cada vez menos: instalar Ollama o LM Studio y descargar un modelo es cuestión de minutos."
+          }
+        ]
+      },
+      {
+        "h2": "Qué puedes hacer con la IA local",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Uso",
+                "Qué necesitas",
+                "Ejemplo de modelo"
+              ],
+              "filas": [
+                [
+                  "Chatear, redactar y resumir",
+                  "8 GB de VRAM o más",
+                  "qwen3:8b, llama3.1:8b"
+                ],
+                [
+                  "Respuestas de más calidad en español",
+                  "12 a 16 GB",
+                  "qwen3:14b, gemma3:12b"
+                ],
+                [
+                  "Asistente de programación",
+                  "16 GB o más",
+                  "qwen2.5-coder:14b o 32b"
+                ],
+                [
+                  "Preguntar sobre documentos propios",
+                  "16 GB o más",
+                  "Modelos de 12B a 14B con contexto largo"
+                ],
+                [
+                  "Generar imágenes",
+                  "12 a 16 GB, mejor con NVIDIA",
+                  "SDXL, Flux.1 dev"
+                ],
+                [
+                  "Modelos grandes de 32B a 70B",
+                  "32 GB a 128 GB",
+                  "qwen3:32b, llama3.3:70b"
+                ]
+              ],
+              "nota": "Orientación de Inferium con modelos en cuantización Q4, la habitual en Ollama y LM Studio."
+            }
+          },
+          {
+            "p": "Si quieres saber qué modelo concreto usar con tu equipo, lo tienes en [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué ordenador necesitas para la IA local",
+        "bloques": [
+          {
+            "p": "La pieza clave no es el procesador, sino la **memoria donde se carga el modelo**. Para que un modelo vaya rápido tiene que caber entero en ella. Hay tres caminos:"
+          },
+          {
+            "h3": "1. Un PC con tarjeta gráfica"
+          },
+          {
+            "p": "Es la opción más rápida y la más habitual. El modelo se carga en la **VRAM** de la tarjeta gráfica, que es una memoria muy rápida. Con 8 GB mueves modelos de 8B; con 16 GB, modelos de 14B con holgura; con 32 GB, modelos de 32B. Las tarjetas NVIDIA son las más compatibles gracias a CUDA. La entrada más sensata es una tarjeta de 16 GB como la RTX 5060 Ti, que con un modelo de 8B genera unos {tps:nvidia-rtx-5060-ti-16gb} tokens por segundo según nuestra estimación, mucho más rápido de lo que se lee."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La entrada más sensata",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB de VRAM con CUDA y solo {w:nvidia-rtx-5060-ti-16gb} W de consumo."
+          },
+          {
+            "h3": "2. Un Mac con chip Apple"
+          },
+          {
+            "p": "Los Mac usan **memoria unificada**: el procesador y la gráfica comparten la memoria, así que un Mac con 24 o 48 GB puede cargar modelos que no caben en una tarjeta de 16 GB. Son silenciosos y gastan muy poco, aunque generan texto más despacio que una buena tarjeta gráfica. Un Mac mini M6 es una buena puerta de entrada, y el Mac mini M5 Pro, una opción rápida. Lo explicamos en [mejor Mac para IA local](/guias/mejor-mac-para-ia-local/)."
+          },
+          {
+            "pick": "apple-mac-mini-m6",
+            "rol": "La forma más cómoda de empezar",
+            "texto": "Pequeño, silencioso y con un consumo máximo de {w:apple-mac-mini-m6} W."
+          },
+          {
+            "h3": "3. Un mini PC con mucha memoria"
+          },
+          {
+            "p": "Los mini PC con **AMD Ryzen AI Max+ 395** llevan 64 o 128 GB de memoria unificada, suficiente para modelos de 32B a 70B en un equipo del tamaño de un libro. Van más despacio que una tarjeta gráfica potente, pero cargan modelos que ninguna tarjeta de consumo puede. Los comparamos en [mejor mini PC para IA](/guias/mejor-mini-pc-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "¿Me sirve el ordenador que ya tengo?",
+        "bloques": [
+          {
+            "p": "Es muy probable que sí, al menos para probar. Comprueba esto:"
+          },
+          {
+            "ol": [
+              "**Mira tu tarjeta gráfica.** En Windows, abre el Administrador de tareas, pestaña Rendimiento, apartado GPU, y busca «Memoria dedicada de GPU». Si tienes 6 u 8 GB, ya puedes usar modelos de 7B a 8B.",
+              "**Si tienes un Mac con chip Apple**, cualquier modelo con 16 GB o más sirve para empezar.",
+              "**Si tu ordenador no tiene tarjeta gráfica dedicada**, puedes probar modelos pequeños con el procesador y la RAM. Irán despacio, pero te servirán para hacerte una idea.",
+              "**Instala Ollama o LM Studio** y prueba un modelo pequeño. En [qué es Ollama y cómo instalarlo](/guias/que-es-ollama-como-instalarlo-requisitos/) tienes los pasos."
+            ]
+          },
+          {
+            "p": "Si se te queda corto, la mejora más eficaz casi siempre es una tarjeta gráfica con más VRAM. Para calcular la que necesitas según el modelo que quieras usar, tienes la [calculadora de VRAM](/calculadora-vram/), y para entender bien ese dato, [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo empezar hoy mismo",
+        "bloques": [
+          {
+            "ol": [
+              "**Elige un programa.** Ollama si te manejas con la terminal o quieres conectarlo a otras aplicaciones; LM Studio si prefieres una ventana con botones. Los comparamos en [LM Studio o Ollama](/guias/lm-studio-o-ollama/).",
+              "**Descarga un modelo pequeño.** Uno de 8B es la mejor primera prueba en casi cualquier equipo.",
+              "**Pruébalo con tareas reales.** Resume un documento, pídele un correo, hazle preguntas sobre un tema que domines.",
+              "**Sube de tamaño si tu equipo lo permite.** Notarás el salto de 8B a 14B.",
+              "**Si te engancha, mejora el hardware.** En [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/) ordenamos las opciones por lo que ofrecen."
+            ]
+          },
+          {
+            "cta": {
+              "texto": "¿Qué modelo cabe en tu equipo?",
+              "boton": "Abrir la calculadora de VRAM",
+              "url": "/calculadora-vram/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué es la IA local?",
+        "Usar modelos de inteligencia artificial en tu propio ordenador, sin enviar tus datos a un servicio en la nube."
+      ],
+      [
+        "¿Es gratis la IA local?",
+        "Los modelos abiertos y programas como Ollama o LM Studio son gratuitos. Lo único que necesitas es un ordenador capaz de ejecutarlos."
+      ],
+      [
+        "¿Qué ordenador necesito para usar IA local?",
+        "Para empezar, uno con una tarjeta gráfica de 8 GB o un Mac con 16 GB. Para trabajar con soltura, una tarjeta de 16 GB o un equipo con 24 GB o más de memoria unificada."
+      ],
+      [
+        "¿La IA local es tan buena como ChatGPT?",
+        "Para redactar, resumir, traducir o programar, los modelos locales medianos son muy capaces. En tareas muy complejas, los grandes modelos de la nube siguen por delante."
+      ],
+      [
+        "¿Funciona la IA local sin internet?",
+        "Sí. Solo necesitas internet para descargar el programa y el modelo la primera vez."
+      ],
+      [
+        "¿Puedo usar IA local en un portátil?",
+        "Sí, si tiene una tarjeta gráfica con suficiente VRAM o es un MacBook con chip Apple. También puedes conectarle una tarjeta gráfica externa."
+      ]
+    ],
+    "relacionadas": [
+      "que-es-ollama-como-instalarlo-requisitos",
+      "que-es-la-vram-cuanta-necesitas-ia",
+      "mejor-tarjeta-grafica-calidad-precio-ia"
+    ]
+  },
+  {
+    "slug": "pc-para-ia-componentes",
+    "tipo": "informativa",
+    "titulo": "PC para IA: qué componentes necesitas y cómo repartir el presupuesto",
+    "seoTitulo": "PC para IA: componentes que necesitas y cómo elegirlos",
+    "descripcion": "Cómo montar un PC para IA local: qué tarjeta gráfica, procesador, RAM, SSD, fuente y caja necesitas, cómo repartir el presupuesto y tres configuraciones de ejemplo según los modelos que quieras usar.",
+    "keyword": "pc para ia",
+    "publico": "Persona que quiere montar o comprar un PC de sobremesa para usar inteligencia artificial en local y no sabe en qué piezas invertir",
+    "fecha": "2026-12-09",
+    "publicar": "2026-12-09 09:00",
+    "entradilla": "Un PC para IA no se monta igual que un PC para jugar o para ofimática. Aquí casi todo gira en torno a una pieza: la tarjeta gráfica, y más concretamente su memoria. Te explicamos qué componentes necesitas, en cuáles merece la pena gastar y en cuáles no, y te dejamos tres configuraciones de ejemplo según los modelos de IA que quieras usar.",
+    "resumen": [
+      "En un PC para IA, la tarjeta gráfica es lo más importante: su VRAM decide qué modelos puedes usar y su ancho de banda, a qué velocidad.",
+      "El procesador importa poco si el modelo cabe en la tarjeta: uno de gama media basta.",
+      "Conviene tener al menos el doble de RAM que de VRAM, un SSD NVMe de 2 TB y una fuente con margen.",
+      "Si ya tienes un PC, cambiar solo la tarjeta gráfica (y quizá la fuente) suele ser la mejora más eficaz."
+    ],
+    "secciones": [
+      {
+        "h2": "La regla de oro: todo empieza por la tarjeta gráfica",
+        "bloques": [
+          {
+            "p": "Un modelo de inteligencia artificial tiene que cargarse en memoria para funcionar, y en un **PC para IA** esa memoria es la **VRAM** de la tarjeta gráfica. Si el modelo cabe entero, va rápido; si no cabe, el programa pasa una parte a la RAM y la velocidad cae a unas pocas palabras por segundo. Por eso, en un PC para IA, la mayor parte del presupuesto debe ir a la tarjeta gráfica."
+          },
+          {
+            "p": "Elige primero los modelos que quieres usar y, a partir de ahí, la VRAM: 16 GB para modelos de 14B con holgura, 32 GB para modelos de 32B. Después, dentro de esa memoria, el mayor ancho de banda que te puedas permitir. El resto de piezas se eligen para acompañar a la tarjeta. Lo explicamos en detalle en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Los componentes, uno a uno",
+        "bloques": [
+          {
+            "h3": "Tarjeta gráfica"
+          },
+          {
+            "p": "La pieza clave. Para la mayoría, una tarjeta de 16 GB es el punto dulce: la RTX 5060 Ti 16 GB para empezar o la RTX 5070 Ti si quieres el doble de velocidad. Si necesitas modelos de 32B, la RTX 5090. NVIDIA es la opción más compatible gracias a CUDA, sobre todo si vas a generar imágenes. Tienes todas comparadas en [tarjeta gráfica de 16 GB para IA](/guias/tarjeta-grafica-16gb-para-ia/) y en [mejor tarjeta gráfica NVIDIA para IA](/guias/mejor-tarjeta-grafica-nvidia-para-ia/)."
+          },
+          {
+            "h3": "Procesador"
+          },
+          {
+            "p": "Importa mucho menos de lo que parece. Si el modelo cabe en la tarjeta, casi todo el trabajo lo hace la GPU. Un procesador de gama media con seis u ocho núcleos, como un Ryzen 5 o un Ryzen 7 recientes, es suficiente. Solo merece la pena invertir más si además juegas, editas vídeo o vas a ejecutar modelos que no caben en la VRAM. Opciones en [procesadores](/componentes/procesadores/)."
+          },
+          {
+            "h3": "Memoria RAM"
+          },
+          {
+            "p": "La regla práctica es tener **al menos el doble de RAM que de VRAM**: 32 GB con una tarjeta de 16 GB y 64 GB con una de 32 GB. Los modelos pasan por la RAM al cargarse y, si alguno no cabe en la tarjeta, la parte que sobra se queda en ella. Mejor en kits de dos módulos para aprovechar el doble canal. Opciones en [memoria RAM DDR5](/componentes/memoria-ram-ddr5/)."
+          },
+          {
+            "h3": "Almacenamiento"
+          },
+          {
+            "p": "Cada modelo ocupa de 5 a más de 40 GB, y los de imagen otros tantos. Un **SSD NVMe de 2 TB** es un tamaño cómodo y hace que los modelos carguen en segundos. Un PCIe 4.0 es más que suficiente. Opciones en [SSD NVMe](/componentes/ssd-nvme/)."
+          },
+          {
+            "h3": "Fuente de alimentación"
+          },
+          {
+            "p": "Es la pieza que más se olvida y la que más problemas da. Una tarjeta trabajando durante horas con un modelo de IA pide una fuente de calidad y con margen: 600 W para una RTX 5060 Ti, 750 W para una RTX 5070 Ti y 1000 W o más para una RTX 5090. Te lo explicamos en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/)."
+          },
+          {
+            "h3": "Placa base, caja y refrigeración"
+          },
+          {
+            "p": "La placa necesita una ranura PCIe x16 libre, el zócalo de tu procesador y, a ser posible, dos ranuras M.2. Una de gama media es suficiente para una sola tarjeta. La caja debe admitir la longitud de tu tarjeta y tener buen flujo de aire, mejor con frontal de malla. Para el procesador basta un buen disipador de aire; la refrigeración líquida es opcional. Tienes todo en [componentes para un PC de IA](/componentes/)."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo repartir el presupuesto",
+        "bloques": [
+          {
+            "p": "Como orientación, en un PC pensado sobre todo para IA, la tarjeta gráfica debería llevarse entre la mitad y dos tercios del presupuesto total. El error más común es lo contrario: un procesador muy caro y una tarjeta con poca memoria. Para IA local, eso es tirar el dinero."
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Pieza",
+                "Importancia para IA",
+                "Dónde no recortar",
+                "Dónde puedes ahorrar"
+              ],
+              "filas": [
+                [
+                  "Tarjeta gráfica",
+                  "Máxima",
+                  "La VRAM",
+                  "Potencia en juegos que no vas a usar"
+                ],
+                [
+                  "RAM",
+                  "Media",
+                  "La cantidad (doble que la VRAM)",
+                  "La velocidad y las luces"
+                ],
+                [
+                  "SSD",
+                  "Media",
+                  "El tamaño (2 TB)",
+                  "PCIe 5.0 frente a 4.0"
+                ],
+                [
+                  "Fuente",
+                  "Alta (estabilidad)",
+                  "La calidad y el margen",
+                  "Certificaciones por encima de Gold"
+                ],
+                [
+                  "Procesador",
+                  "Baja",
+                  "",
+                  "Gama alta si no juegas ni editas"
+                ],
+                [
+                  "Placa, caja, refrigeración",
+                  "Baja",
+                  "Flujo de aire de la caja",
+                  "Extras estéticos"
+                ]
+              ],
+              "nota": "Orientación de Inferium para un PC de uso principal en IA local."
+            }
+          }
+        ]
+      },
+      {
+        "h2": "Tres configuraciones de ejemplo",
+        "bloques": [
+          {
+            "h3": "Para empezar: modelos de 8B a 14B"
+          },
+          {
+            "ul": [
+              "Tarjeta gráfica: RTX 5060 Ti 16 GB ({vram:nvidia-rtx-5060-ti-16gb} GB, {bw:nvidia-rtx-5060-ti-16gb} GB/s).",
+              "Procesador de gama media de seis núcleos.",
+              "32 GB de RAM DDR5.",
+              "SSD NVMe de 1 o 2 TB.",
+              "Fuente de 650 W de calidad."
+            ]
+          },
+          {
+            "p": "Mueve modelos de 14B a unos 40 tokens por segundo según nuestra estimación, y SDXL o Flux.1 dev en FP8 para imágenes. Es el PC para IA más sensato para la mayoría."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La base del PC de entrada",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB con CUDA y solo {w:nvidia-rtx-5060-ti-16gb} W."
+          },
+          {
+            "h3": "Para uso diario intenso: velocidad con 14B"
+          },
+          {
+            "ul": [
+              "Tarjeta gráfica: RTX 5070 Ti ({vram:nvidia-rtx-5070-ti} GB, {bw:nvidia-rtx-5070-ti} GB/s).",
+              "Procesador de gama media de ocho núcleos.",
+              "32 o 64 GB de RAM DDR5.",
+              "SSD NVMe de 2 TB.",
+              "Fuente de 750 a 850 W."
+            ]
+          },
+          {
+            "p": "Los mismos modelos que el anterior, pero al doble de velocidad. Ideal para programar con un asistente local o generar imágenes a menudo."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "El corazón del PC equilibrado",
+            "texto": "{bw:nvidia-rtx-5070-ti} GB/s: casi la velocidad de una RTX 5080 con la misma memoria."
+          },
+          {
+            "h3": "Para modelos de 32B"
+          },
+          {
+            "ul": [
+              "Tarjeta gráfica: RTX 5090 ({vram:nvidia-rtx-5090} GB, {bw:nvidia-rtx-5090} GB/s).",
+              "Procesador de gama media alta.",
+              "64 GB de RAM DDR5.",
+              "SSD NVMe de 2 TB o más.",
+              "Fuente de 1000 W o más con conector de 16 pines nativo, y una caja amplia."
+            ]
+          },
+          {
+            "p": "Abre los modelos de 32B con contexto amplio y la generación de imagen y vídeo sin límites. Lo analizamos en [RTX 5090 para IA](/guias/rtx-5090-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Si ya tienes un PC",
+        "bloques": [
+          {
+            "p": "No hace falta empezar de cero. Si tu PC tiene unos pocos años, lo más probable es que la mejora más eficaz sea **cambiar solo la tarjeta gráfica**. Antes de comprar, revisa tres cosas: que tu fuente tiene la potencia y los conectores que pide la nueva tarjeta, que la tarjeta cabe en tu caja y que tienes al menos 32 GB de RAM. Si alguna falla, cámbiala junto con la tarjeta."
+          },
+          {
+            "p": "¿No quieres un PC grande? Hay alternativas compactas: un [mini PC con mucha memoria unificada](/mini-pc/) o un [Mac para IA](/mac/). Son más lentos generando texto, pero silenciosos y con un consumo muy bajo. Y si todavía estás situándote, empieza por [qué es la IA local y qué ordenador necesitas](/guias/que-es-la-ia-local-que-ordenador-necesitas/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todos los componentes?",
+              "boton": "Ver componentes para un PC de IA",
+              "url": "/componentes/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué PC necesito para IA?",
+        "Uno con una tarjeta gráfica con suficiente VRAM (16 GB es el punto dulce), al menos el doble de RAM que de VRAM, un SSD NVMe de 2 TB y una fuente de calidad con margen."
+      ],
+      [
+        "¿Qué es lo más importante en un PC para IA?",
+        "La tarjeta gráfica, y en concreto su VRAM. Decide qué modelos puedes usar."
+      ],
+      [
+        "¿Importa el procesador para IA local?",
+        "Poco, si el modelo cabe en la tarjeta. Un procesador de gama media es suficiente."
+      ],
+      [
+        "¿Cuánta RAM necesita un PC para IA?",
+        "Al menos el doble que la VRAM de la tarjeta: 32 GB con una de 16 GB y 64 GB con una de 32 GB."
+      ],
+      [
+        "¿Puedo usar mi PC actual para IA?",
+        "Probablemente sí, cambiando la tarjeta gráfica por una con más VRAM y revisando que la fuente y la caja la admiten."
+      ],
+      [
+        "¿PC con tarjeta gráfica o mini PC para IA?",
+        "El PC es más rápido y ampliable; el mini PC con memoria unificada carga modelos más grandes en poco espacio, pero va más despacio."
+      ]
+    ],
+    "relacionadas": [
+      "que-es-la-ia-local-que-ordenador-necesitas",
+      "tarjeta-grafica-16gb-para-ia",
+      "mejor-tarjeta-grafica-calidad-precio-ia"
+    ]
+  },
+  {
+    "slug": "que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica",
+    "tipo": "informativa",
+    "titulo": "Qué fuente de alimentación necesita tu tarjeta gráfica (y por qué en IA importa más)",
+    "seoTitulo": "Qué fuente de alimentación necesita tu tarjeta gráfica",
+    "descripcion": "Cómo saber qué fuente de alimentación necesita tu tarjeta gráfica: vatios recomendados para cada GPU, cómo calcularlos, conectores de 16 pines, certificación 80 Plus y por qué en IA conviene ir con margen.",
+    "keyword": "fuente de alimentacion",
+    "publico": "Persona que va a poner una tarjeta gráfica nueva, sobre todo para IA, y no sabe si su fuente de alimentación aguantará",
+    "fecha": "2026-12-11",
+    "publicar": "2026-12-11 09:00",
+    "entradilla": "Cambiar de tarjeta gráfica y descubrir que el PC se reinicia en mitad de una tarea es más habitual de lo que parece. Casi siempre la culpa es de la fuente de alimentación. Te explicamos cómo saber qué fuente necesita tu tarjeta gráfica, qué vatios recomendamos para cada una, qué pasa con el conector de 16 pines y por qué, si vas a usar IA, conviene ir con margen.",
+    "resumen": [
+      "Cada tarjeta gráfica indica una potencia de fuente recomendada: de 550 W en las de gama media baja a 1000 W o más en una RTX 5090.",
+      "Cálculo rápido: consumo de la tarjeta, más 150 a 250 W del resto del equipo, más un 30 % de margen.",
+      "En IA la tarjeta trabaja al máximo durante horas, no a ratos como en un juego: una fuente justa provoca reinicios y ruido.",
+      "Muchas NVIDIA recientes usan el conector de 16 pines (12V-2x6): lo ideal es una fuente ATX 3.0 o 3.1 que lo traiga de serie."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué la fuente importa tanto con una tarjeta gráfica",
+        "bloques": [
+          {
+            "p": "La **fuente de alimentación** convierte la corriente del enchufe en la energía que usan los componentes del ordenador, y la tarjeta gráfica es, con diferencia, la pieza que más consume. Si la fuente se queda corta, el equipo se apaga o se reinicia justo cuando más trabaja. Si es de mala calidad, puede calentarse, hacer ruido o, en el peor caso, dañar componentes."
+          },
+          {
+            "p": "En inteligencia artificial esto importa todavía más. En un juego, la tarjeta sube y baja de consumo según la escena. Cuando un modelo de IA genera un texto largo o una tanda de imágenes, la tarjeta puede trabajar cerca de su máximo durante minutos u horas seguidas. Una fuente con margen trabaja más fresca, hace menos ruido y aguanta mejor los picos de consumo de las tarjetas modernas."
+          }
+        ]
+      },
+      {
+        "h2": "Qué fuente necesita cada tarjeta gráfica",
+        "bloques": [
+          {
+            "p": "Esta es la potencia de fuente recomendada para las tarjetas gráficas de nuestro catálogo, junto con su consumo máximo:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Tarjeta gráfica",
+                "Consumo máximo",
+                "Fuente recomendada"
+              ],
+              "filas": [
+                [
+                  "RTX 5060 8 GB",
+                  "{w:nvidia-rtx-5060} W",
+                  "550 W"
+                ],
+                [
+                  "RX 9060 XT 16 GB",
+                  "{w:amd-radeon-rx-9060-xt-16gb} W",
+                  "550 W"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{w:nvidia-rtx-5060-ti-16gb} W",
+                  "600 W"
+                ],
+                [
+                  "RTX 3060 12 GB",
+                  "{w:nvidia-rtx-3060-12gb} W",
+                  "550 W"
+                ],
+                [
+                  "RTX 5070",
+                  "{w:nvidia-rtx-5070} W",
+                  "650 W"
+                ],
+                [
+                  "RX 9070",
+                  "{w:amd-radeon-rx-9070} W",
+                  "650 W"
+                ],
+                [
+                  "RX 9070 XT",
+                  "{w:amd-radeon-rx-9070-xt} W",
+                  "750 W"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{w:nvidia-rtx-5070-ti} W",
+                  "750 W"
+                ],
+                [
+                  "RTX 5080",
+                  "{w:nvidia-rtx-5080} W",
+                  "850 W"
+                ],
+                [
+                  "RTX 5090",
+                  "{w:nvidia-rtx-5090} W",
+                  "1000 W"
+                ]
+              ],
+              "nota": "Datos de las fichas de Inferium. La fuente recomendada supone un procesador de gama media; con uno de gama alta, súmale unos 100 W."
+            }
+          },
+          {
+            "p": "Puedes ver el dato exacto de cualquier tarjeta en su ficha, dentro de [tarjetas gráficas para IA](/tarjetas-graficas/). Y si la tarjeta que te interesa es la más exigente de todas, en [RTX 5090 para IA](/guias/rtx-5090-para-ia/) tienes todo lo que necesita tu PC."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo calcular la potencia que necesitas",
+        "bloques": [
+          {
+            "p": "Si tu tarjeta no está en la tabla o quieres afinar, este cálculo funciona bien:"
+          },
+          {
+            "ol": [
+              "**Mira el consumo máximo de la tarjeta gráfica** en su ficha o en la web del fabricante.",
+              "**Suma el resto del equipo.** Con un procesador de gama media, entre 150 y 200 W para procesador, placa, memoria, discos y ventiladores. Con uno de gama alta, hasta 250 o 300 W.",
+              "**Añade un 30 % de margen.** Cubre los picos de consumo, el envejecimiento de la fuente y futuras ampliaciones, y hace que la fuente trabaje en su zona más eficiente.",
+              "**Redondea hacia arriba** al tamaño de fuente más cercano: 550, 650, 750, 850, 1000 o 1200 W."
+            ]
+          },
+          {
+            "p": "Un ejemplo: una RTX 5070 Ti consume hasta {w:nvidia-rtx-5070-ti} W. Con un procesador de gama media (unos 180 W más), el total ronda los 480 W; con un 30 % de margen, unos 625 W. Una fuente de 650 W iría justa en picos, así que la recomendación de 750 W es la sensata."
+          },
+          {
+            "aviso": "El consumo que anuncia el fabricante es el máximo continuo. Las tarjetas modernas tienen picos muy cortos por encima de esa cifra. Las fuentes ATX 3.0 y 3.1 están diseñadas para aguantarlos; las antiguas, no siempre.",
+            "titulo": "Ojo con los picos"
+          }
+        ]
+      },
+      {
+        "h2": "El conector de 16 pines (12V-2x6)",
+        "bloques": [
+          {
+            "p": "Muchas tarjetas NVIDIA recientes, de la RTX 5070 hacia arriba, se alimentan con un único conector de 16 pines llamado **12V-2x6** (la versión revisada del 12VHPWR). Las fuentes **ATX 3.0 y 3.1** lo traen de serie con un cable directo, que es la opción más limpia y segura."
+          },
+          {
+            "p": "Si tu fuente es más antigua, la tarjeta suele incluir un adaptador de varios conectores de 8 pines. Funciona, pero es más voluminoso y hay que conectar todos los cables. La alternativa intermedia es un cable modular de la propia marca de tu fuente, si lo fabrica. Sea cual sea la opción, conecta el cable hasta el fondo, hasta que haga clic, y no lo dobles justo a la salida del conector. Tienes cables y soportes en [accesorios para GPU](/componentes/accesorios-para-gpu/)."
+          }
+        ]
+      },
+      {
+        "h2": "Qué más mirar en una fuente",
+        "bloques": [
+          {
+            "ul": [
+              "**Certificación 80 Plus.** Indica cuánta energía del enchufe llega de verdad al ordenador. Una Gold desperdicia menos en forma de calor que una Bronze, algo que se nota en un equipo que pasa horas trabajando con IA. Para uso doméstico, Gold es el punto dulce.",
+              "**Calidad y marca.** Una fuente de 850 W de una marca reconocida es mucho más fiable que una de 1000 W sin nombre. La potencia anunciada en las fuentes baratas no siempre es real.",
+              "**Modular o no.** En las modulares solo conectas los cables que usas: el montaje es más limpio y la caja ventila mejor.",
+              "**Garantía.** Las buenas fuentes tienen garantías largas, de siete a diez años, y es una buena pista de su calidad.",
+              "**Ruido.** Muchas fuentes paran el ventilador con poca carga. En un PC que trabaja con IA durante horas, una fuente con margen gira más despacio y se oye menos."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "¿Tengo que cambiar mi fuente?",
+        "bloques": [
+          {
+            "p": "Para saber qué fuente tienes, mira la etiqueta del lateral de la propia fuente (abriendo la caja) o busca el modelo de tu ordenador si es de marca. Compárala con la recomendación de la tarjeta que quieres:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Situación",
+                "Qué hacer"
+              ],
+              "filas": [
+                [
+                  "Tu fuente tiene la potencia recomendada, es de buena marca y tiene menos de cinco o seis años",
+                  "Puedes usarla"
+                ],
+                [
+                  "Tiene la potencia justa o es de marca desconocida",
+                  "Mejor cámbiala junto con la tarjeta"
+                ],
+                [
+                  "Le faltan vatios o los conectores que pide la tarjeta",
+                  "Cámbiala"
+                ],
+                [
+                  "Tiene muchos años y vas a poner una tarjeta de gama alta",
+                  "Cámbiala: es la pieza que más sufre con el tiempo"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Si tienes que comprar una, las más vendidas de 650 a 1200 W están en [fuentes de alimentación](/componentes/fuentes-de-alimentacion/). Y si estás montando un equipo completo, en [PC para IA: qué componentes necesitas](/guias/pc-para-ia-componentes/) tienes cómo encajan todas las piezas."
+          }
+        ]
+      },
+      {
+        "h2": "Si quieres gastar menos en fuente",
+        "bloques": [
+          {
+            "p": "Hay tarjetas muy capaces para IA que consumen poco. La RTX 5060 Ti 16 GB solo pide {w:nvidia-rtx-5060-ti-16gb} W y funciona con una fuente de 600 W, la que llevan muchos PC de serie. La RX 9070 tiene los mismos 16 GB y ancho de banda que la RX 9070 XT con bastante menos consumo. Y entre las profesionales, la RTX PRO 4000 ofrece 24 GB con solo {w:nvidia-rtx-pro-4000-blackwell} W. Tienes todas las opciones de 16 GB en [tarjeta gráfica de 16 GB para IA](/guias/tarjeta-grafica-16gb-para-ia/)."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "16 GB que no piden fuente nueva",
+            "texto": "Solo {w:nvidia-rtx-5060-ti-16gb} W de consumo: funciona con una fuente de 600 W."
+          },
+          {
+            "pick": "amd-radeon-rx-9070",
+            "rol": "16 GB rápidos con menos consumo",
+            "texto": "{bw:amd-radeon-rx-9070} GB/s con {w:amd-radeon-rx-9070} W."
+          },
+          {
+            "cta": {
+              "texto": "¿Necesitas una fuente nueva?",
+              "boton": "Ver fuentes de alimentación",
+              "url": "/componentes/fuentes-de-alimentacion/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué fuente de alimentación necesito para mi tarjeta gráfica?",
+        "La que indica el fabricante como recomendada, que en nuestras fichas va de 550 W en tarjetas de gama media baja a 1000 W o más en una RTX 5090."
+      ],
+      [
+        "¿Cómo calculo los vatios de la fuente?",
+        "Suma el consumo máximo de la tarjeta, de 150 a 250 W para el resto del equipo, y añade un 30 % de margen."
+      ],
+      [
+        "¿Sirve una fuente de 650 W para una RTX 5070 Ti?",
+        "Va justa en los picos. Recomendamos 750 W."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 5090?",
+        "Una de 1000 W o más, de buena calidad y con conector de 16 pines nativo."
+      ],
+      [
+        "¿Es seguro el adaptador del conector de 16 pines?",
+        "Funciona, pero lo más seguro es el cable nativo de una fuente ATX 3.0 o 3.1. Conéctalo siempre hasta el fondo y sin doblarlo junto al conector."
+      ],
+      [
+        "¿Qué certificación 80 Plus elijo?",
+        "Gold es el mejor equilibrio para un PC doméstico que trabaja muchas horas."
+      ]
+    ],
+    "relacionadas": [
+      "pc-para-ia-componentes",
+      "tarjeta-grafica-16gb-para-ia",
+      "rtx-5090-para-ia"
+    ]
   }
 ]

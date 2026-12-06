@@ -449,5 +449,38 @@
   "archivo": "nvidia-o-amd-para-ia-cuda-rocm-f2.webp",
   "w": 1200,
   "h": 800
+ },
+ {
+  "clave": "que-es-la-ia-local-que-ordenador-necesitas",
+  "uso": "hero",
+  "autor": "Daniil Komov",
+  "alt": "Portátil con un editor de código abierto sobre una mesa de madera junto a una taza",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/34803979/",
+  "archivo": "que-es-ollama-como-instalarlo-requisitos-f1.webp",
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "clave": "pc-para-ia-componentes",
+  "uso": "hero",
+  "autor": "Valentine Tanasovich",
+  "alt": "Placa base de ordenador con módulos de memoria RAM y disipador de cobre",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/2588757/",
+  "archivo": "componentes-hero.webp",
+  "w": 1800,
+  "h": 1200
+ },
+ {
+  "clave": "que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica",
+  "uso": "hero",
+  "autor": "Athena Sandrini",
+  "alt": "Manos instalando un disco duro dentro de la caja de un ordenador",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/2582931/",
+  "archivo": "mejor-tarjeta-grafica-calidad-precio-ia-f1.webp",
+  "w": 1200,
+  "h": 800
  }
 ]
