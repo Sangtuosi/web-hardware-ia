@@ -482,5 +482,38 @@
   "archivo": "mejor-tarjeta-grafica-calidad-precio-ia-f1.webp",
   "w": 1200,
   "h": 800
+ },
+ {
+  "clave": "stable-diffusion-flux-que-tarjeta-grafica-necesitas",
+  "uso": "hero",
+  "autor": "Andrey Matveev",
+  "alt": "Torre de PC con panel de cristal e iluminación RGB en su interior",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/33796979/",
+  "archivo": "nvidia-o-amd-para-ia-cuda-rocm-hero.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ {
+  "clave": "rtx-5070-ti-para-ia",
+  "uso": "hero",
+  "autor": "Sergei Starostin",
+  "alt": "Tarjeta gráfica de tres ventiladores en blanco y negro",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/6704948/",
+  "archivo": "que-es-una-tarjeta-grafica-gpu-ia-hero.webp",
+  "w": 1800,
+  "h": 1200
+ },
+ {
+  "clave": "rtx-3060-12gb-para-ia",
+  "uso": "hero",
+  "autor": "Anete Lusina",
+  "alt": "Hombre limpiando el interior de un ordenador de sobremesa abierto",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/31854238/",
+  "archivo": "mejor-tarjeta-grafica-calidad-precio-ia-f2.webp",
+  "w": 1200,
+  "h": 798
  }
 ]

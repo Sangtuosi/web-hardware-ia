@@ -5835,5 +5835,714 @@
       "tarjeta-grafica-16gb-para-ia",
       "rtx-5090-para-ia"
     ]
+  },
+  {
+    "slug": "stable-diffusion-flux-que-tarjeta-grafica-necesitas",
+    "tipo": "informativa",
+    "titulo": "Stable Diffusion y Flux: qué tarjeta gráfica necesitas para generar imágenes con IA",
+    "seoTitulo": "Stable Diffusion y Flux: requisitos y qué tarjeta gráfica necesitas",
+    "descripcion": "Requisitos de Stable Diffusion y Flux en tu PC: cuánta VRAM pide cada modelo (SD 1.5, SDXL, Flux.1), por qué NVIDIA es la opción más cómoda y qué tarjeta gráfica elegir según cómo vayas a generar imágenes.",
+    "keyword": "stable diffusion",
+    "publico": "Persona que quiere generar imágenes con IA en su propio ordenador con Stable Diffusion o Flux y no sabe si su tarjeta gráfica sirve o cuál comprar",
+    "fecha": "2026-12-14",
+    "publicar": "2026-12-14 09:00",
+    "entradilla": "Generar imágenes con **Stable Diffusion** o Flux en tu propio PC es gratis, privado y sin límites de uso, pero pide una tarjeta gráfica a la altura. Aquí la memoria vuelve a mandar, aunque de otra forma que con los modelos de texto. Te explicamos cuánta VRAM necesita cada modelo, por qué NVIDIA lo pone más fácil y qué tarjeta te conviene según lo que quieras hacer.",
+    "resumen": [
+      "Para generar imágenes con IA lo que más importa es la VRAM: decide qué modelos puedes cargar y a qué resolución.",
+      "Stable Diffusion 1.5 funciona con 6 a 8 GB, SDXL va cómodo con 12 GB y Flux.1 dev pide 16 GB en FP8 para ir sin recortes.",
+      "NVIDIA es la opción más cómoda: ComfyUI, Forge y casi todas las extensiones están pensadas para CUDA.",
+      "La recomendación sensata para la mayoría es una tarjeta NVIDIA de 16 GB, como la RTX 5060 Ti 16 GB o la RTX 5070 Ti."
+    ],
+    "secciones": [
+      {
+        "h2": "Qué son Stable Diffusion y Flux",
+        "bloques": [
+          {
+            "p": "**Stable Diffusion** es la familia de modelos de generación de imágenes de Stability AI que popularizó la IA de imagen en casa: escribes una descripción y el modelo pinta la imagen. Sus versiones más usadas son SD 1.5, SDXL y SD 3.5. **Flux**, de Black Forest Labs, es una familia más reciente que destaca por entender mejor las instrucciones largas, las manos y el texto dentro de la imagen. Flux.1 dev y Flux.1 schnell son las versiones que puedes descargar y usar en tu PC."
+          },
+          {
+            "p": "Para usarlos no hace falta programar. Programas gratuitos como **ComfyUI**, Forge o Fooocus te dan una ventana desde la que eliges el modelo, escribes la descripción y generas. A diferencia de los servicios en la nube, no pagas por imagen, no hay filtros ajenos ni colas, y lo que generas no sale de tu ordenador. El precio es que todo el trabajo lo hace tu tarjeta gráfica."
+          },
+          {
+            "aviso": "En los modelos de texto, el ancho de banda de la tarjeta decide la velocidad. En los de imagen pesa más la potencia de cálculo de la GPU, pero la VRAM sigue siendo el límite: si el modelo no cabe, o no funciona o va muchísimo más lento.",
+            "titulo": "Imagen no es lo mismo que texto"
+          }
+        ]
+      },
+      {
+        "h2": "Cuánta VRAM necesita cada modelo",
+        "bloques": [
+          {
+            "p": "Esta es nuestra orientación para generar a la resolución nativa de cada modelo con ComfyUI. Con menos memoria de la indicada muchos funcionan igualmente, pero recurriendo a trucos que ralentizan la generación o recortan la calidad:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "Modelo",
+                "Mínimo para que funcione",
+                "Para ir cómodo",
+                "Comentario"
+              ],
+              "filas": [
+                [
+                  "Stable Diffusion 1.5",
+                  "4 a 6 GB",
+                  "8 GB",
+                  "Ligero y con miles de estilos creados por la comunidad"
+                ],
+                [
+                  "SDXL y sus derivados",
+                  "8 GB",
+                  "12 GB",
+                  "El estándar actual: mejor calidad a 1024 × 1024"
+                ],
+                [
+                  "SD 3.5 Medium",
+                  "8 GB",
+                  "12 GB",
+                  "Buena comprensión del texto con poca memoria"
+                ],
+                [
+                  "SD 3.5 Large",
+                  "12 GB (versiones reducidas)",
+                  "16 GB o más",
+                  "Más calidad, bastante más pesado"
+                ],
+                [
+                  "Flux.1 schnell",
+                  "8 GB (versiones GGUF)",
+                  "16 GB",
+                  "Muy rápido: buenas imágenes en pocos pasos"
+                ],
+                [
+                  "Flux.1 dev",
+                  "8 a 12 GB (GGUF)",
+                  "16 GB en FP8, 24 GB o más a máxima precisión",
+                  "La mejor calidad de los modelos abiertos"
+                ]
+              ],
+              "nota": "Orientación de Inferium a partir de las recomendaciones habituales de ComfyUI y de la comunidad. Las versiones GGUF y FP8 son modelos comprimidos: ocupan menos memoria a cambio de una pérdida de calidad pequeña."
+            }
+          },
+          {
+            "p": "La conclusión práctica es sencilla: **con 8 GB puedes empezar, con 12 GB vas bien con SDXL y con 16 GB tienes Flux.1 dev sin recortes**. Si además quieres añadir LoRA, ControlNet o generar a más resolución, cada extra pide su trozo de memoria, así que los 16 GB son el punto dulce. Si quieres entender bien qué es la VRAM, lo explicamos en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Por qué NVIDIA es la opción más cómoda para generar imágenes",
+        "bloques": [
+          {
+            "p": "Casi todo el ecosistema de generación de imágenes se ha construido sobre **CUDA**, la plataforma de NVIDIA. ComfyUI, Forge, los nodos de la comunidad y las optimizaciones que aceleran Flux funcionan a la primera con una tarjeta NVIDIA. Las series 40 y 50 además aceleran los formatos comprimidos FP8 (y la serie 50, también FP4), que son justo los que permiten meter Flux en 16 GB."
+          },
+          {
+            "p": "Con una **AMD** también se puede, gracias a ROCm, pero con más trabajo: la instalación es menos directa, algunas extensiones no funcionan y, a igualdad de gama, suele generar más despacio. Para modelos de texto la diferencia es pequeña; para imágenes, se nota. Lo comparamos a fondo en [NVIDIA o AMD para IA](/guias/nvidia-o-amd-para-ia-cuda-rocm/)."
+          },
+          {
+            "p": "¿Y un **Mac**? Los chips de Apple generan imágenes con programas como Draw Things o con ComfyUI, y su memoria unificada permite cargar modelos grandes. Pero son bastante más lentos que una tarjeta NVIDIA de gama media. Si la imagen es tu uso principal, un PC con tarjeta gráfica es la mejor opción."
+          }
+        ]
+      },
+      {
+        "h2": "Qué tarjeta gráfica elegir para Stable Diffusion y Flux",
+        "bloques": [
+          {
+            "h3": "Para empezar con poco dinero"
+          },
+          {
+            "p": "La **RTX 3060 12 GB** sigue siendo la forma más barata de tener 12 GB con CUDA. Mueve SD 1.5 y SDXL sin problemas y puede con Flux en versiones GGUF, aunque despacio, porque es una tarjeta de 2021. Si ya la tienes, es una buena base para aprender."
+          },
+          {
+            "pick": "nvidia-rtx-3060-12gb",
+            "rol": "La entrada más barata con CUDA",
+            "texto": "{vram:nvidia-rtx-3060-12gb} GB para SDXL con solo {w:nvidia-rtx-3060-12gb} W de consumo."
+          },
+          {
+            "h3": "La opción sensata para la mayoría"
+          },
+          {
+            "p": "La **RTX 5060 Ti 16 GB** es la tarjeta con 16 GB y CUDA más asequible. Carga Flux.1 dev en FP8 sin recortes, admite LoRA y ControlNet con margen y consume poco. Cada imagen tarda más que en una tarjeta de gama superior, pero para uso doméstico es más que suficiente. Evita la versión de 8 GB, que se vende con el mismo nombre. La analizamos en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/)."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "16 GB con CUDA para Flux",
+            "texto": "Flux.1 dev en FP8 sin recortes con {vram:nvidia-rtx-5060-ti-16gb} GB y {w:nvidia-rtx-5060-ti-16gb} W."
+          },
+          {
+            "h3": "Si generas a menudo"
+          },
+          {
+            "p": "La **RTX 5070 Ti** tiene los mismos 16 GB pero bastante más potencia: genera cada imagen en mucho menos tiempo, algo que agradecerás si haces tandas o pruebas muchas variantes de una misma idea. Es el equilibrio que recomendamos a quien usa la generación de imágenes en serio. La **RTX 5080** va algo más rápido con la misma memoria."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "Velocidad con 16 GB",
+            "texto": "{vram:nvidia-rtx-5070-ti} GB GDDR7 y la potencia para generar tandas sin esperas largas."
+          },
+          {
+            "h3": "Sin límites: Flux a máxima precisión y vídeo"
+          },
+          {
+            "p": "La **RTX 5090**, con 32 GB, carga Flux.1 dev a máxima precisión, trabaja a altas resoluciones y abre la puerta a los modelos de vídeo, que piden mucha más memoria. Es cara y exigente con la fuente, así que solo compensa si la IA de imagen o vídeo es parte de tu trabajo. Lo explicamos en [RTX 5090 para IA](/guias/rtx-5090-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "¿Y la RTX 5070 de 12 GB?",
+        "bloques": [
+          {
+            "p": "Es una tarjeta potente y genera SDXL muy rápido, pero sus 12 GB se quedan cortos para Flux.1 dev en FP8 con extras. Para imagen preferimos los 16 GB de la RTX 5060 Ti, aunque sea algo más lenta: con la memoria justa acabas usando versiones más comprimidas o renunciando a extras. Lo comparamos en [RTX 5060 Ti vs RTX 5070](/comparador/rtx-5060-ti-vs-rtx-5070/)."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita el resto de tu PC",
+        "bloques": [
+          {
+            "ul": [
+              "**RAM.** 32 GB como mínimo. Los modelos pasan por la RAM al cargarse y Flux, con sus codificadores de texto, ocupa bastante.",
+              "**Almacenamiento.** Cada modelo de imagen ocupa de 2 a más de 20 GB, y los LoRA y estilos se acumulan rápido. Un SSD NVMe de 2 TB es lo cómodo. Opciones en [SSD NVMe](/componentes/ssd-nvme/).",
+              "**Fuente de alimentación.** Generar una tanda de imágenes pone la tarjeta al máximo durante minutos. Una fuente de calidad y con margen evita reinicios. Lo tienes en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/).",
+              "**Refrigeración.** Una caja con buen flujo de aire mantiene la tarjeta más fresca y silenciosa en sesiones largas."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Cómo empezar a generar imágenes",
+        "bloques": [
+          {
+            "ol": [
+              "**Comprueba tu VRAM.** En Windows, Administrador de tareas, pestaña Rendimiento, GPU, «Memoria dedicada de GPU».",
+              "**Instala ComfyUI.** Tiene versión de escritorio para Windows con instalador. Si prefieres algo más sencillo, Fooocus pide muy poca configuración.",
+              "**Empieza por SDXL.** Es ligero, muy probado y tiene miles de estilos de la comunidad.",
+              "**Da el salto a Flux** cuando quieras más fidelidad a lo que escribes. Elige la versión FP8 si tienes 16 GB, o una GGUF si tienes menos.",
+              "**Si se te queda corto, mejora la tarjeta.** Tienes todas las recomendadas para imagen en [GPU para Stable Diffusion](/gpu-para-stable-diffusion/)."
+            ]
+          },
+          {
+            "cta": {
+              "texto": "¿Buscas tarjeta para generar imágenes?",
+              "boton": "Ver GPU para Stable Diffusion",
+              "url": "/gpu-para-stable-diffusion/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Qué tarjeta gráfica necesito para Stable Diffusion?",
+        "Una NVIDIA con al menos 8 GB de VRAM para empezar. Para ir cómodo con SDXL, 12 GB, y para Flux.1 dev sin recortes, 16 GB, como la RTX 5060 Ti 16 GB o la RTX 5070 Ti."
+      ],
+      [
+        "¿Cuánta VRAM necesita Flux?",
+        "Flux.1 dev pide unos 16 GB en FP8 para ir sin recortes y 24 GB o más a máxima precisión. Con versiones GGUF funciona desde 8 a 12 GB, con algo menos de calidad."
+      ],
+      [
+        "¿Puedo usar Stable Diffusion con 8 GB de VRAM?",
+        "Sí. SD 1.5 y SDXL funcionan con 8 GB, y Flux en versiones GGUF comprimidas, aunque más despacio."
+      ],
+      [
+        "¿Sirve una tarjeta AMD para Stable Diffusion?",
+        "Sí, con ROCm, pero la instalación es menos directa, algunas extensiones no funcionan y suele ir más lenta que una NVIDIA equivalente."
+      ],
+      [
+        "¿Se puede usar Stable Diffusion en un Mac?",
+        "Sí, con Draw Things o ComfyUI, pero genera bastante más despacio que una tarjeta NVIDIA de gama media."
+      ],
+      [
+        "¿Es gratis usar Stable Diffusion en tu PC?",
+        "Sí. Los modelos abiertos y programas como ComfyUI son gratuitos. Solo necesitas una tarjeta gráfica capaz."
+      ]
+    ],
+    "relacionadas": [
+      "nvidia-o-amd-para-ia-cuda-rocm",
+      "rtx-5060-ti-16gb-para-ia",
+      "que-es-la-vram-cuanta-necesitas-ia"
+    ]
+  },
+  {
+    "slug": "rtx-5070-ti-para-ia",
+    "tipo": "informativa",
+    "titulo": "RTX 5070 Ti para IA: la tarjeta de 16 GB más equilibrada",
+    "seoTitulo": "RTX 5070 Ti para IA: qué modelos mueve y si merece la pena",
+    "descripcion": "La RTX 5070 Ti para inteligencia artificial: qué modelos de Ollama y LM Studio caben en sus 16 GB, a qué velocidad van, cómo rinde con Stable Diffusion y Flux y cuándo compensa frente a la RTX 5060 Ti o la RTX 5080.",
+    "keyword": "rtx 5070 ti",
+    "publico": "Persona que quiere una tarjeta gráfica rápida para usar IA local a diario y duda entre la RTX 5070 Ti y otras de 16 GB",
+    "fecha": "2026-12-16",
+    "publicar": "2026-12-16 09:00",
+    "entradilla": "La **RTX 5070 Ti** es la tarjeta que más recomendamos a quien va a usar la IA local en serio sin irse a la gama más alta. Tiene los mismos 16 GB que una RTX 5080, casi su misma velocidad con modelos de texto y un consumo razonable. Te contamos qué modelos mueve, a qué velocidad, cómo va generando imágenes y cuándo te conviene otra.",
+    "resumen": [
+      "La RTX 5070 Ti tiene 16 GB de VRAM GDDR7: carga modelos de hasta 14B con holgura, igual que una RTX 5080.",
+      "Su ancho de banda de 896 GB/s la hace unas dos veces más rápida que una RTX 5060 Ti 16 GB generando texto.",
+      "Con CUDA y 16 GB es una de las mejores tarjetas para Stable Diffusion y Flux sin pasar a la gama más alta.",
+      "Consume hasta 300 W y pide una fuente de 750 W."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué la RTX 5070 Ti es tan buena para IA",
+        "bloques": [
+          {
+            "p": "Para usar inteligencia artificial en local, dos datos de la tarjeta mandan: la **VRAM**, que decide qué modelos caben, y el **ancho de banda**, que decide a qué velocidad se generan las respuestas. La **RTX 5070 Ti** acierta en los dos. Tiene 16 GB de VRAM GDDR7, los mismos que una RTX 5080, y un ancho de banda muy cercano al de su hermana mayor."
+          },
+          {
+            "p": "En la práctica, eso significa que carga los mismos modelos que la RTX 5080 y los mueve casi a la misma velocidad, con menos consumo. Y como es una NVIDIA, tiene **CUDA**: Ollama, LM Studio, ComfyUI y casi cualquier programa de IA funcionan a la primera."
+          },
+          {
+            "stats": [
+              [
+                "{vram:nvidia-rtx-5070-ti} GB",
+                "de VRAM GDDR7"
+              ],
+              [
+                "{bw:nvidia-rtx-5070-ti} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:nvidia-rtx-5070-ti}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:nvidia-rtx-5070-ti} W",
+                "de consumo máximo"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA mueve la RTX 5070 Ti",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe en 16 GB?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con mucho margen",
+                  "unos {tps:nvidia-rtx-5070-ti} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí, con holgura",
+                  "unos 93 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto amplio",
+                  "unos 80 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "Muy justo: solo con poco contexto",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No entero",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "Esas velocidades son muy holgadas: a partir de unos 15 tokens por segundo el texto ya sale más rápido de lo que se lee. Donde se nota la diferencia frente a tarjetas más lentas es en el uso intensivo: resumir documentos largos, usar un asistente de programación que relee mucho código o encadenar muchas preguntas seguidas. Con la RTX 5070 Ti, las esperas casi desaparecen."
+          },
+          {
+            "p": "Su límite es el mismo que el de cualquier tarjeta de 16 GB: los modelos de 24B van muy justos y los de 32B no caben enteros. Si los necesitas, tienes que subir a 32 GB. Para elegir modelo, mira [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Generar imágenes con la RTX 5070 Ti",
+        "bloques": [
+          {
+            "p": "Para imagen, la RTX 5070 Ti es probablemente la mejor relación entre memoria y potencia de NVIDIA. Sus 16 GB cargan **Flux.1 dev en FP8** sin recortes, con margen para LoRA y ControlNet, y su potencia de cálculo genera cada imagen en bastante menos tiempo que una RTX 5060 Ti. Además, la serie 50 acelera los formatos comprimidos FP8 y FP4, que son los que permiten meter estos modelos en 16 GB."
+          },
+          {
+            "p": "Si generas imágenes a menudo o haces tandas para escoger la mejor, es una tarjeta que se disfruta. Tienes los requisitos de cada modelo en [Stable Diffusion y Flux: qué tarjeta gráfica necesitas](/guias/stable-diffusion-flux-que-tarjeta-grafica-necesitas/) y todas las opciones para imagen en [GPU para Stable Diffusion](/gpu-para-stable-diffusion/)."
+          }
+        ]
+      },
+      {
+        "h2": "RTX 5070 Ti frente a otras tarjetas de 16 GB",
+        "bloques": [
+          {
+            "p": "Todas estas tarjetas tienen 16 GB y cargan los mismos modelos. Lo que cambia es la velocidad:"
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RX 9070 XT",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{tps:amd-radeon-rx-9070-xt}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "RTX 5080",
+                  "{tps:nvidia-rtx-5080}",
+                  "{tps:nvidia-rtx-5080}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo)."
+            }
+          },
+          {
+            "ul": [
+              "**Frente a la RTX 5060 Ti 16 GB.** Misma memoria, pero la 5070 Ti genera texto al doble de velocidad y las imágenes, bastante más rápido. La 5060 Ti es la entrada barata; la 5070 Ti, la tarjeta para uso diario intenso. La analizamos en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/).",
+              "**Frente a la RX 9070 XT.** La AMD tiene 16 GB y suele ser más barata, pero va más despacio ({bw:amd-radeon-rx-9070-xt} GB/s frente a {bw:nvidia-rtx-5070-ti} GB/s) y no tiene CUDA, algo que se nota sobre todo generando imágenes. Lo comparamos en [RX 9070 XT vs RTX 5070 Ti](/comparador/rx-9070-xt-vs-rtx-5070-ti/).",
+              "**Frente a la RTX 5080.** Mismos 16 GB y solo algo más de velocidad, con más consumo. Para IA, la diferencia rara vez compensa lo que cuesta. Lo tienes en [RTX 5070 Ti vs RTX 5080](/comparador/rtx-5070-ti-vs-rtx-5080/).",
+              "**Frente a la RTX 5090.** Es otra liga: 32 GB para modelos de 32B y vídeo. Solo merece la pena si necesitas esa memoria. Lo explicamos en [RTX 5090 para IA](/guias/rtx-5090-para-ia/)."
+            ]
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "El equilibrio para IA diaria",
+            "texto": "{vram:nvidia-rtx-5070-ti} GB y {bw:nvidia-rtx-5070-ti} GB/s: casi la velocidad de una RTX 5080."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "Si quieres gastar menos",
+            "texto": "Los mismos {vram:nvidia-rtx-5060-ti-16gb} GB con {w:nvidia-rtx-5060-ti-16gb} W de consumo, a la mitad de velocidad."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ol": [
+              "**Una fuente de 750 W de calidad.** La tarjeta consume hasta {w:nvidia-rtx-5070-ti} W, y en IA puede trabajar al máximo durante mucho rato. Muchos modelos usan el conector de 16 pines (12V-2x6): lo ideal es una fuente ATX 3.0 o 3.1 que lo traiga de serie. Lo explicamos en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/).",
+              "**32 GB de RAM.** Lo recomendable para acompañar a 16 GB de VRAM. Opciones en [memoria RAM DDR5](/componentes/memoria-ram-ddr5/).",
+              "**Espacio en la caja.** Muchos modelos son largos y ocupan casi tres ranuras. Revisa la longitud del modelo concreto antes de comprar.",
+              "**Buena ventilación.** Una caja con frontal de malla mantiene la tarjeta más fresca y silenciosa en sesiones largas."
+            ]
+          },
+          {
+            "p": "Si estás montando un equipo completo, en [PC para IA: qué componentes necesitas](/guias/pc-para-ia-componentes/) tienes una configuración de ejemplo construida justo alrededor de esta tarjeta."
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RTX 5070 Ti para IA?",
+        "bloques": [
+          {
+            "p": "Sí, si vas a usar la IA local a diario: para programar con un asistente, trabajar con documentos o generar imágenes con frecuencia. Te da la memoria y casi la velocidad de una RTX 5080 con menos consumo, y funciona con todo gracias a CUDA. Es la tarjeta que elegiríamos para la mayoría de quienes se toman la IA local en serio."
+          },
+          {
+            "p": "Te conviene otra si estás empezando y quieres gastar lo mínimo (RTX 5060 Ti 16 GB), si solo vas a usar modelos de texto y no te importa renunciar a CUDA (RX 9070 XT) o si necesitas modelos de 32B (RTX 5090). Tienes todas las opciones ordenadas en [mejor tarjeta gráfica NVIDIA para IA](/guias/mejor-tarjeta-grafica-nvidia-para-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todas las tarjetas para IA?",
+              "boton": "Ver tarjetas gráficas para IA",
+              "url": "/tarjetas-graficas/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Es buena la RTX 5070 Ti para IA?",
+        "Sí. Con 16 GB carga modelos de hasta 14B con holgura y su ancho de banda la hace casi tan rápida como una RTX 5080 generando texto."
+      ],
+      [
+        "¿Qué modelos de IA caben en la RTX 5070 Ti?",
+        "Modelos de hasta 14B en Q4 con contexto amplio, como Qwen3 14B, Gemma 3 12B o Qwen2.5 Coder 14B. Los de 24B van muy justos y los de 32B no caben."
+      ],
+      [
+        "¿RTX 5070 Ti o RTX 5080 para IA?",
+        "Para IA, la RTX 5070 Ti: tiene la misma memoria y casi la misma velocidad, con menos consumo."
+      ],
+      [
+        "¿RTX 5070 Ti o RTX 5060 Ti para IA?",
+        "Las dos tienen 16 GB. La 5070 Ti genera texto unas dos veces más rápido y compensa si usas la IA a diario; la 5060 Ti es la opción para empezar gastando menos."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 5070 Ti?",
+        "Una de 750 W de calidad, a ser posible ATX 3.0 o 3.1 con conector de 16 pines nativo."
+      ],
+      [
+        "¿Sirve la RTX 5070 Ti para Stable Diffusion y Flux?",
+        "Sí, es de las mejores opciones: carga Flux.1 dev en FP8 sin recortes y genera cada imagen bastante más rápido que las tarjetas de gama media baja."
+      ]
+    ],
+    "relacionadas": [
+      "mejor-tarjeta-grafica-nvidia-para-ia",
+      "tarjeta-grafica-16gb-para-ia",
+      "pc-para-ia-componentes"
+    ]
+  },
+  {
+    "slug": "rtx-3060-12gb-para-ia",
+    "tipo": "informativa",
+    "titulo": "RTX 3060 12 GB para IA: ¿sigue mereciendo la pena?",
+    "seoTitulo": "RTX 3060 12 GB para IA: qué modelos mueve y si compensa hoy",
+    "descripcion": "La RTX 3060 de 12 GB para inteligencia artificial: qué modelos de Ollama y LM Studio caben, a qué velocidad van, cómo rinde con Stable Diffusion y Flux y cuándo te conviene más una tarjeta de la serie 50.",
+    "keyword": "rtx 3060",
+    "publico": "Persona que tiene o está pensando en comprar una RTX 3060 de 12 GB y quiere saber si le sirve para IA local o le conviene otra tarjeta",
+    "fecha": "2026-12-18",
+    "publicar": "2026-12-18 09:00",
+    "entradilla": "La **RTX 3060** salió en 2021 y aun así sigue entre las tarjetas gráficas más vendidas. Para IA tiene un argumento que muchas tarjetas nuevas no tienen: 12 GB de VRAM con CUDA. Te explicamos qué modelos mueve, a qué velocidad, qué tal genera imágenes y cuándo te compensa más una tarjeta de la serie 50, tanto si ya la tienes como si estás pensando en comprarla.",
+    "resumen": [
+      "La RTX 3060 de 12 GB tiene más memoria que una RTX 5060 de 8 GB: carga modelos de hasta 14B con contexto moderado.",
+      "Es lenta para lo que se usa hoy: con 360 GB/s de ancho de banda, una RTX 5070 Ti genera texto más de dos veces más rápido.",
+      "Con CUDA funciona con todo el software de IA, pero para Flux.1 dev necesita versiones comprimidas.",
+      "Si ya la tienes, es una base estupenda para empezar. Si vas a comprar, mira antes la RTX 5060 Ti 16 GB."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué una tarjeta de 2021 sigue siendo popular para IA",
+        "bloques": [
+          {
+            "p": "Para usar inteligencia artificial en local, la **VRAM** es el dato más importante: el modelo tiene que caber entero en la memoria de la tarjeta para ir rápido. Ahí está la clave de la **RTX 3060 de 12 GB**. NVIDIA le puso más memoria de la habitual en su gama, y hoy sigue teniendo más VRAM que la RTX 5060 de 8 GB, una tarjeta varias generaciones más moderna."
+          },
+          {
+            "p": "A eso se suma **CUDA**: como toda NVIDIA, funciona a la primera con Ollama, LM Studio, ComfyUI y casi cualquier programa de IA. Consume poco y cabe en casi cualquier caja. Por eso, para muchas personas, es la forma más barata de tener una tarjeta de IA que lo haga todo, aunque no lo haga deprisa."
+          },
+          {
+            "stats": [
+              [
+                "{vram:nvidia-rtx-3060-12gb} GB",
+                "de VRAM GDDR6"
+              ],
+              [
+                "{bw:nvidia-rtx-3060-12gb} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:nvidia-rtx-3060-12gb}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:nvidia-rtx-3060-12gb} W",
+                "de consumo máximo"
+              ]
+            ]
+          },
+          {
+            "aviso": "Existe una RTX 3060 de 8 GB, más lenta y con menos memoria. Para IA, compra siempre la de 12 GB y comprueba que el título del producto lo dice claramente.",
+            "titulo": "Ojo con la versión de 8 GB"
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA mueve la RTX 3060 12 GB",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe en 12 GB?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con margen",
+                  "unos {tps:nvidia-rtx-3060-12gb} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí",
+                  "unos 37 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto moderado",
+                  "unos 32 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "No entero",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "Son velocidades perfectamente usables: a partir de unos 15 tokens por segundo el texto aparece más rápido de lo que se lee. Con modelos de 8B la experiencia es fluida, y con los de 12B a 14B, que razonan bastante mejor, sigue siendo cómoda para chatear, resumir o redactar."
+          },
+          {
+            "p": "Donde se queda corta es en el contexto: con un modelo de 14B te sobra poca memoria, así que las conversaciones muy largas o los documentos extensos obligan a reducirlo. Y los modelos de 24B en adelante quedan fuera. Tienes los modelos recomendados para cada memoria en [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Generar imágenes con la RTX 3060",
+        "bloques": [
+          {
+            "p": "Con 12 GB y CUDA, la RTX 3060 mueve **Stable Diffusion 1.5 y SDXL** sin problemas y es compatible con todas las extensiones de ComfyUI. Con **Flux.1 dev** la cosa cambia: la versión FP8 que va bien en 16 GB no cabe con holgura, así que hay que recurrir a versiones GGUF más comprimidas, con algo menos de calidad. Además, al ser de la serie 30, no acelera el formato FP8 como las tarjetas modernas."
+          },
+          {
+            "p": "El resultado es que genera bien, pero despacio: cada imagen tarda bastante más que en una tarjeta actual. Para aprender y crear de vez en cuando es suficiente; si la imagen va a ser tu uso principal, conviene más memoria y más potencia. Lo explicamos en [Stable Diffusion y Flux: qué tarjeta gráfica necesitas](/guias/stable-diffusion-flux-que-tarjeta-grafica-necesitas/)."
+          }
+        ]
+      },
+      {
+        "h2": "RTX 3060 frente a las tarjetas actuales",
+        "bloques": [
+          {
+            "p": "Así queda su velocidad con modelos de texto frente a las alternativas que suelen compararse con ella:"
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RTX 3060 12 GB",
+                  "{tps:nvidia-rtx-3060-12gb}",
+                  "{tps:nvidia-rtx-3060-12gb}"
+                ],
+                [
+                  "RX 9060 XT 16 GB",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}",
+                  "{tps:amd-radeon-rx-9060-xt-16gb}"
+                ],
+                [
+                  "RTX 5060 8 GB",
+                  "{tps:nvidia-rtx-5060}",
+                  "{tps:nvidia-rtx-5060}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo)."
+            }
+          },
+          {
+            "ul": [
+              "**Frente a la RTX 5060 de 8 GB.** La 5060 es más rápida y moderna, pero con 8 GB te quedas en modelos de 8B. Para IA, los 12 GB de la 3060 pesan más que la velocidad. Lo comparamos en [RTX 3060 vs RTX 5060](/comparador/rtx-3060-vs-rtx-5060/).",
+              "**Frente a la RTX 5060 Ti 16 GB.** Es la mejora natural: 4 GB más de memoria, algo más de velocidad con texto y mucha más con imágenes, Flux.1 dev en FP8 sin recortes y aceleración de los formatos modernos. Si vas a comprar desde cero, es la que recomendamos. La analizamos en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/).",
+              "**Frente a la RX 9060 XT 16 GB.** La AMD tiene 4 GB más de memoria, aunque un ancho de banda algo menor ({bw:amd-radeon-rx-9060-xt-16gb} GB/s), y no tiene CUDA: para texto va bien, para imagen da más trabajo."
+            ]
+          },
+          {
+            "pick": "nvidia-rtx-3060-12gb",
+            "rol": "La forma más barata de tener 12 GB con CUDA",
+            "texto": "{vram:nvidia-rtx-3060-12gb} GB para modelos de 14B y SDXL con solo {w:nvidia-rtx-3060-12gb} W."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La mejora que recomendamos",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB y {bw:nvidia-rtx-5060-ti-16gb} GB/s: más modelos y más rápido."
+          }
+        ]
+      },
+      {
+        "h2": "Si ya tienes una RTX 3060",
+        "bloques": [
+          {
+            "p": "Buena noticia: no necesitas comprar nada para empezar. Instala Ollama o LM Studio, descarga un modelo de 8B y, cuando te manejes, prueba uno de 12B o 14B. Tienes los pasos en [qué es Ollama y cómo instalarlo](/guias/que-es-ollama-como-instalarlo-requisitos/)."
+          },
+          {
+            "p": "Plantéate cambiarla cuando notes alguna de estas cosas: que quieres modelos de 24B o más, que necesitas conversaciones o documentos muy largos, o que generas imágenes a menudo y las esperas se te hacen eternas. En ese caso, una tarjeta de 16 GB es el siguiente paso lógico; las tienes comparadas en [tarjeta gráfica de 16 GB para IA](/guias/tarjeta-grafica-16gb-para-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ul": [
+              "**Fuente de 550 W.** La tarjeta consume hasta {w:nvidia-rtx-3060-12gb} W, así que cualquier fuente decente de esa potencia sirve.",
+              "**32 GB de RAM** para ir cómodo, aunque con 16 GB puedes empezar con modelos de 8B.",
+              "**Un SSD con espacio.** Cada modelo ocupa de 5 a 10 GB en estos tamaños, y los de imagen, otro tanto.",
+              "**Espacio en la caja.** Es una tarjeta compacta que cabe en casi cualquier PC de sobremesa."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RTX 3060 12 GB para IA?",
+        "bloques": [
+          {
+            "p": "Si ya la tienes, sí: es una base estupenda para aprender y usar modelos de hasta 14B. Si vas a comprar, depende de tu presupuesto. Es la forma más barata de tener 12 GB con CUDA, pero su velocidad y su falta de soporte para los formatos modernos se notan. Si puedes estirarte, la RTX 5060 Ti 16 GB es una compra mucho más duradera para IA."
+          },
+          {
+            "p": "Para ver todas las tarjetas asequibles con las que empezar, tienes [GPU baratas para IA](/gpu-baratas-para-ia/), y para elegir por lo que ofrece cada una, [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Buscas una tarjeta asequible para IA?",
+              "boton": "Ver GPU baratas para IA",
+              "url": "/gpu-baratas-para-ia/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Sirve la RTX 3060 para IA?",
+        "Sí, la versión de 12 GB. Carga modelos de hasta 14B con contexto moderado y, al tener CUDA, funciona con todo el software de IA, aunque más despacio que las tarjetas actuales."
+      ],
+      [
+        "¿Qué modelos de IA caben en la RTX 3060 12 GB?",
+        "Modelos de 8B con margen y de 12B a 14B en Q4, como Gemma 3 12B o Qwen3 14B. Los de 24B o más no caben enteros."
+      ],
+      [
+        "¿RTX 3060 12 GB o RTX 5060 8 GB para IA?",
+        "Para IA, la RTX 3060 de 12 GB: tiene más memoria y carga modelos más grandes, aunque la 5060 sea más rápida."
+      ],
+      [
+        "¿Puedo usar Stable Diffusion con la RTX 3060?",
+        "Sí. SD 1.5 y SDXL van bien. Flux.1 dev funciona en versiones GGUF comprimidas, pero despacio."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 3060?",
+        "Una de 550 W de calidad es suficiente. La tarjeta consume hasta 170 W."
+      ],
+      [
+        "¿Me compensa cambiar mi RTX 3060 para IA?",
+        "Si se te quedan cortos los modelos de 14B, el contexto o la velocidad generando imágenes, una tarjeta de 16 GB como la RTX 5060 Ti es el siguiente paso."
+      ]
+    ],
+    "relacionadas": [
+      "rtx-5060-ti-16gb-para-ia",
+      "mejor-tarjeta-grafica-calidad-precio-ia",
+      "mejores-modelos-ollama-segun-tu-tarjeta-grafica"
+    ]
   }
 ]
