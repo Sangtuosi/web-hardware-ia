@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) { exit; }
 
 const INF_NOMBRE = 'Inferium';
 const INF_AUTOR = 'Ernesto Santos';
-const INF_VERSION = '1.9.5';
+const INF_VERSION = '1.10.0';
 const INF_REL = 'sponsored nofollow noopener';
 
 /* ---------- Datos ---------- */
@@ -114,6 +114,10 @@ function inf_mayor_modelo($p) {
 }
 function inf_gb($n) { return number_format($n, $n < 10 ? 1 : 0, ',', '.') . ' GB'; }
 function inf_fecha($iso) { return date('d/m/Y', strtotime($iso)); }
+/** Fecha corta en español: 16 nov 2026. */
+function inf_fecha_es($iso) { $m = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic']; $t = strtotime($iso); return (int) date('j', $t) . ' ' . $m[(int) date('n', $t) - 1] . ' ' . date('Y', $t); }
+/** Momento de publicación de una guía para ordenar (hora programada o, si no hay, su fecha). */
+function inf_guia_momento($g) { return !empty($g['publicar']) ? $g['publicar'] : $g['fecha'] . ' 00:00'; }
 
 /* ---------- Schema ---------- */
 
@@ -378,7 +382,7 @@ function inf_pag_categoria($slug) {
     $migas = [['/', 'Inicio'], ["/$slug/", $cat['nombre']]];
     $rev = max(array_column($lista, 'revisado'));
     $b = '<main class="wrap"><section class="cabecera">' . inf_migas($migas) . '<h1>' . inf_e($cat['titulo']) . '</h1><p class="intro">' . inf_e($cat['intro']) . '</p>'
-        . '<div class="meta"><span class="badge">' . count($lista) . ' equipos</span><span class="badge">Datos revisados el ' . inf_fecha($rev) . '</span><a class="badge badge-copper" href="' . esc_url(inf_url('/comparador/')) . '">Comparar</a></div></section>' . inf_foto_amb_html(inf_foto_amb($slug, 'hero'), 'sec-portada', false) . '<div class="grid-cards">';
+        . '<div class="meta"><span class="badge">' . count($lista) . ' equipos</span><span class="badge">Datos revisados el ' . inf_fecha($rev) . '</span><a class="badge badge-copper" href="' . esc_url(inf_url('/comparador/')) . '">Comparar</a></div></section>' . inf_foto_amb_html(inf_foto_amb($slug, 'hero'), 'sec-portada', false) . inf_top_amazon($cat) . (($cat['tipo'] ?? '') === 'grafica' ? '<div class="sec-head"><h2>Todas las tarjetas gráficas analizadas para IA</h2><p>Ordenadas por VRAM, que es lo que más pesa en IA.</p></div>' : '') . '<div class="grid-cards">';
     foreach ($lista as $i => $p) $b .= inf_card($p, $i + 1);
     $b .= '</div>' . inf_texto_seo($slug) . '<section class="block">' . inf_faq($cat['faq']) . '</section><section class="otras"><h2>Otras categorías</h2><div class="chips">';
     foreach (inf_categorias() as $c) { if ($c['slug'] !== $slug) $b .= '<a class="chip" href="' . esc_url(inf_url('/' . $c['slug'] . '/')) . '">' . inf_e($c['nombre']) . '</a>'; }
@@ -419,12 +423,13 @@ function inf_analisis($p) {
         . ($tps ? 'Con Llama 3.1 de 8B estimamos unos ' . $tps . ' tokens por segundo' . ($tps >= 40 ? ', una velocidad muy cómoda para chatear y programar.' : ($tps >= 15 ? ', suficiente para leer la respuesta a medida que se escribe.' : ', algo lento para uso diario.')) : '')
         . ' Es una estimación propia a partir del ancho de banda, no una prueba medida, pero sirve para comparar equipos entre sí.</p>';
     if ($p['tipo'] === 'grafica') {
-        $h .= '<h3>Consumo y fuente de alimentación</h3><p>Consume hasta ' . (int) $p['consumo'] . ' W y la fuente recomendada es de ' . (int) $p['fuente'] . ' W. Si tu fuente actual no llega, tienes las más vendidas en <a href="' . esc_url(inf_url('/componentes/fuentes-de-alimentacion/')) . '">fuentes de alimentación</a>. Comprueba también que la tarjeta cabe en tu caja antes de comprar.</p>';
+        $h .= '<h3>Consumo y fuente de alimentación</h3><p>Consume hasta ' . (int) $p['consumo'] . ' W' . ($p['fuente'] > 0 ? ' y la fuente recomendada es de ' . (int) $p['fuente'] . ' W' : (!empty($p['fuenteIncluida']) ? ' y trae su propia fuente dentro de la caja, así que no depende de la de tu equipo' : '')) . '. ' . (!empty($p['fuenteIncluida']) ? 'Al ser externa, no tienes que preocuparte por el tamaño de tu caja: solo por que tu equipo tenga el puerto adecuado.</p>' : 'Si tu fuente actual no llega, tienes las más vendidas en <a href="' . esc_url(inf_url('/componentes/fuentes-de-alimentacion/')) . '">fuentes de alimentación</a>. Comprueba también que la tarjeta cabe en tu caja antes de comprar.</p>');
     } else {
         $h .= '<h3>Consumo</h3><p>El equipo completo consume como máximo unos ' . (int) $p['consumo'] . ' W, muy por debajo de un PC con una tarjeta gráfica potente. Es una buena opción para tener un modelo de IA siempre encendido.</p>';
     }
     $soft = ['CUDA' => 'Funciona con CUDA, el ecosistema de NVIDIA, así que Ollama, LM Studio, ComfyUI y casi cualquier herramienta de IA la reconocen sin configuración extra.',
         'ROCm' => 'Usa ROCm, la plataforma de AMD. Con Ollama y LM Studio los modelos de texto funcionan en las tarjetas compatibles; para generar imágenes hay que configurar algo más. Revisa la lista de compatibles del programa que vayas a usar.',
+        'oneAPI' => 'Usa el software de Intel (oneAPI y SYCL). Ollama y LM Studio funcionan con ella a través de Vulkan o de las versiones para Intel; ComfyUI y el entrenamiento piden más configuración que en NVIDIA.',
         'Metal' => 'Usa Metal, la plataforma de Apple. Ollama y LM Studio funcionan en macOS y aprovechan la memoria unificada del chip.'][$p['ecosistema']] ?? '';
     if ($soft) $h .= '<h3>Software compatible</h3><p>' . $soft . ' Si estás empezando, lee <a href="' . esc_url(inf_url('/guias/que-es-ollama-como-instalarlo-requisitos/')) . '">qué es Ollama y cómo instalarlo</a>.</p>';
     usort($mismos, fn($a, $b) => [$a['vram'], $a['anchoBanda']] <=> [$b['vram'], $b['anchoBanda']]);
@@ -465,9 +470,10 @@ function inf_pag_ficha($slug) {
     $b .= '<section class="surface pad specs-wrap"><h2>Especificaciones</h2><dl class="specs">'
         . '<div><dt>Marca</dt><dd>' . inf_e($p['marca']) . '</dd></div><div><dt>Memoria</dt><dd>' . (int) $p['vram'] . ' GB ' . inf_e($p['memoria']) . '</dd></div>'
         . '<div><dt>Ancho de banda</dt><dd>' . (int) $p['anchoBanda'] . ' GB/s</dd></div><div><dt>Consumo</dt><dd>' . (int) $p['consumo'] . ' W' . ($p['tipo'] !== 'grafica' ? ' (equipo completo)' : '') . '</dd></div>'
-        . ($p['fuente'] > 0 ? '<div><dt>Fuente recomendada</dt><dd>' . (int) $p['fuente'] . ' W</dd></div>' : '')
-        . '<div><dt>Software de IA</dt><dd>' . inf_e($p['ecosistema']) . '</dd></div><div><dt>Lanzamiento</dt><dd>' . (int) $p['lanzamiento'] . '</dd></div><div><dt>Datos revisados</dt><dd>' . inf_fecha($p['revisado']) . '</dd></div></dl></section>';
+        . ($p['fuente'] > 0 ? '<div><dt>Fuente recomendada</dt><dd>' . (int) $p['fuente'] . ' W</dd></div>' : (!empty($p['fuenteIncluida']) ? '<div><dt>Fuente</dt><dd>Incluida en la caja</dd></div>' : ''))
+        . '<div><dt>Software de IA</dt><dd>' . inf_e($p['ecosistema']) . '</dd></div>' . (!empty($p['lanzamiento']) ? '<div><dt>Lanzamiento</dt><dd>' . (int) $p['lanzamiento'] . '</dd></div>' : '') . '<div><dt>Datos revisados</dt><dd>' . inf_fecha($p['revisado']) . '</dd></div></dl></section>';
     $b .= inf_analisis($p);
+    $b .= inf_versiones($p);
     $b .= inf_cruzada($p);
     $vs = array_values(array_filter(inf_versus(), fn($v) => $v['a'] === $slug || $v['b'] === $slug));
     if ($vs) {
@@ -499,7 +505,7 @@ function inf_pag_comparador() {
         $datos[] = ['slug' => $p['slug'], 'nombre' => $p['nombre'], 'url' => inf_amazon_url($p), 'ficha' => inf_url(inf_ficha_path($p)), 'celdas' => [
             ['n' => $p['vram'], 't' => $p['vram'] . ' GB'], ['n' => null, 't' => $p['memoria']], ['n' => $p['anchoBanda'], 't' => $p['anchoBanda'] . ' GB/s'],
             ['n' => $t ?? 0, 't' => $t ? '≈ ' . $t : 'no cabe'], ['n' => $nmod($p), 't' => $may ? $may['nombre'] : 'ninguno'],
-            ['n' => $p['consumo'], 't' => $p['consumo'] . ' W'], ['n' => null, 't' => $p['ecosistema']], ['n' => null, 't' => $p['fuente'] ? $p['fuente'] . ' W' : 'Incluida'], ['n' => inf_nota($p), 't' => (string) inf_nota($p)],
+            ['n' => $p['consumo'], 't' => $p['consumo'] . ' W'], ['n' => null, 't' => $p['ecosistema']], ['n' => null, 't' => $p['fuente'] ? $p['fuente'] . ' W' : ($p['tipo'] !== 'grafica' || !empty($p['fuenteIncluida']) ? 'Incluida' : '-')], ['n' => inf_nota($p), 't' => (string) inf_nota($p)],
         ]];
     }
     $ini = ['nvidia-rtx-5060-ti-16gb', 'amd-radeon-rx-9070-xt', 'nvidia-rtx-5080', 'apple-mac-mini-m6'];
@@ -658,7 +664,8 @@ function inf_versus_extra($a, $b, $na, $nb, $esGpu) {
     // Consumo y montaje
     $h .= '<section class="surface pad prose"><h2>' . ($esGpu ? 'Consumo, fuente y montaje' : 'Consumo y uso diario') . '</h2>';
     if ($esGpu) {
-        $h .= '<p>La ' . inf_e($na) . ' consume hasta ' . (int) $a['consumo'] . ' W y pide una fuente de ' . (int) $a['fuente'] . ' W; la ' . inf_e($nb) . ', hasta ' . (int) $b['consumo'] . ' W con una fuente de ' . (int) $b['fuente'] . ' W. ';
+        $fx = fn($x) => $x['fuente'] > 0 ? ' y pide una fuente de ' . (int) $x['fuente'] . ' W' : (!empty($x['fuenteIncluida']) ? ' y trae su propia fuente en la caja' : '');
+        $h .= '<p>La ' . inf_e($na) . ' consume hasta ' . (int) $a['consumo'] . ' W' . $fx($a) . '; la ' . inf_e($nb) . ', hasta ' . (int) $b['consumo'] . ' W' . $fx($b) . '. ';
         $h .= $a['fuente'] !== $b['fuente'] ? 'Si tu fuente actual se queda por debajo de lo que pide la que elijas, súmala al presupuesto: las tienes en <a href="' . esc_url(inf_url('/componentes/fuentes-de-alimentacion/')) . '">fuentes de alimentación</a>.</p>' : 'Las dos piden la misma fuente, así que en ese punto no hay diferencia.</p>';
         $h .= '<p>En IA la tarjeta puede pasar horas trabajando, no picos cortos como en un juego. Una caja con buena ventilación y una fuente con margen alargan su vida y evitan reinicios. Comprueba también la longitud de la tarjeta en la ficha del fabricante antes de comprar.</p>';
     } else {
@@ -677,6 +684,30 @@ function inf_versus_extra($a, $b, $na, $nb, $esGpu) {
     return $h . '</section>';
 }
 
+/** Más vendidas en Amazon.es para una categoría de tipo (por ahora, tarjetas gráficas). Datos en data/top-amazon.json. */
+function inf_top_amazon($c) {
+    if (($c['tipo'] ?? '') !== 'grafica') return '';
+    $t = inf_datos('top-amazon');
+    if (empty($t['items'])) return '';
+    $h = '<section class="block top-amazon"><div class="sec-head"><h2>Las tarjetas gráficas más vendidas en Amazon.es</h2><p>Las GPU que más se están comprando ahora en Amazon.es, en el orden de su lista de más vendidos (quitamos soportes y gráficas antiguas que no sirven para IA). Cada una enlaza a nuestro análisis para IA.</p></div><ol class="top-lista">';
+    foreach ($t['items'] as $i => $x) {
+        $p = inf_producto($x['ficha']);
+        $ficha = $p ? esc_url(inf_url(inf_ficha_path($p))) : '';
+        $h .= '<li class="surface reveal"><span class="pos copper-text">' . sprintf('%02d', $i + 1) . '</span>' . (inf_foto_prod($x) ?: '<div class="foto-prod"></div>')
+            . '<div class="top-txt"><b>' . inf_e($x['nombre']) . '</b>' . ($p ? '<span class="mini muted">' . (int) $p['vram'] . ' GB ' . inf_e($p['memoria']) . ', ' . inf_e($p['ecosistema']) . ' · <a href="' . $ficha . '">Análisis de la ' . inf_e(inf_corto($p)) . ' para IA</a></span>' : '') . '</div>'
+            . inf_btn_amazon($x, 'Ver en Amazon', true) . '</li>';
+    }
+    return $h . '</ol><p class="mini muted">Lista revisada el ' . inf_fecha($t['fecha']) . '. El orden cambia a diario.</p></section>';
+}
+
+/** Otros modelos (marcas) de la misma GPU que se venden mucho en Amazon.es. */
+function inf_versiones($p) {
+    if (empty($p['versiones'])) return '';
+    $h = '<section class="block"><div class="sec-head"><h2>Otros modelos de la ' . inf_e(inf_corto($p)) . ' más vendidos en Amazon</h2><p>Llevan la misma GPU y la misma memoria: para IA rinden igual. Cambian la refrigeración, el tamaño y el precio, así que elige la que mejor encaje en tu caja y tu bolsillo.</p></div><div class="grid-cards">';
+    foreach ($p['versiones'] as $v) $h .= inf_item_card($v);
+    return $h . '</div></section>';
+}
+
 /** Tarjeta sencilla de un accesorio o componente (sin puntuación de IA). */
 function inf_item_card($i) {
     return '<article class="surface pad item reveal">' . inf_foto_prod($i) . '<h3>' . inf_e($i['nombre']) . '</h3><p class="muted">' . inf_e($i['nota']) . '</p>' . inf_btn_amazon($i, 'Ver precio en Amazon', true) . '</article>';
@@ -687,6 +718,7 @@ function inf_cruzada($p) {
     $ids = [];
     if ($p['tipo'] === 'grafica') {
         $psu = null;
+        if ($p['fuente'] > 0)
         foreach (inf_grupos() as $g) { if ($g['slug'] !== 'fuentes-de-alimentacion') continue; foreach ($g['items'] as $i) { if (($i['w'] ?? 0) >= $p['fuente'] && (!$psu || $i['w'] < $psu['w'])) $psu = $i; } }
         if ($psu) $ids[] = $psu['id'];
         $ids[] = 'sop1'; $ids[] = 'ssd2';
@@ -841,7 +873,7 @@ function inf_pag_guia($slug) {
     $comp = $g['tipo'] === 'comparativa';
     $b = '<main class="wrap guia"><header class="cabecera g-hero">' . inf_migas($migas)
         . '<span class="badge badge-copper">' . ($comp ? 'Comparativa' : 'Guía') . '</span><h1>' . inf_e($g['titulo']) . '</h1><p class="muted intro">' . inf_md($g['entradilla']) . '</p>'
-        . '<p class="g-meta mono">Por ' . INF_AUTOR . ' · ' . inf_fecha($g['fecha']) . ' · ' . $min . ' min de lectura</p></header>'
+        . '<p class="g-meta mono">Por ' . INF_AUTOR . ' · ' . $min . ' min de lectura</p></header>'
         . inf_foto_amb_html($hero, 'g-portada', false)
         . '<div class="g-cuerpo"><aside class="surface g-resumen"><h2>En resumen</h2><ul class="lista">';
     foreach ($g['resumen'] as $x) $b .= '<li>' . inf_md($x) . '</li>';
@@ -872,7 +904,7 @@ function inf_pag_guias() {
     $migas = [['/', 'Inicio'], ['/guias/', 'Guías']];
     $b = '<main class="wrap"><section class="cabecera">' . inf_migas($migas) . '<h1>Guías de hardware para IA local</h1><p class="muted intro">Explicaciones claras y comparativas honestas para elegir tarjeta gráfica, mini PC o Mac si quieres ejecutar inteligencia artificial en tu propio ordenador. Sin jerga innecesaria: cuando hay que ser técnico lo somos, y cuando basta con decirlo fácil, también.</p></section><div class="grid-cards">';
     $gs = inf_guias();
-    usort($gs, fn($x, $y) => [$x['tipo'] === 'comparativa' ? 0 : 1, $y['fecha']] <=> [$y['tipo'] === 'comparativa' ? 0 : 1, $x['fecha']]);
+    usort($gs, fn($x, $y) => inf_guia_momento($y) <=> inf_guia_momento($x));
     foreach ($gs as $g) {
         $u = esc_url(inf_url('/guias/' . $g['slug'] . '/'));
         $f = inf_foto_amb($g['slug'], 'hero');
@@ -1018,7 +1050,7 @@ add_action('template_redirect', function () {
     $pag = inf_pagina($layout, (string) get_post_meta($post->ID, '_inferium_slug', true));
     if (!$pag) return;
     $pag['borrador'] = $post->post_status !== 'publish';
-    if (in_array($layout, ['legal', 'privacidad', 'cookies'], true)) $pag['noindex'] = true;
+    if (in_array($layout, inf_layouts_noindex(), true)) $pag['noindex'] = true;
     if ($layout === 'inicio' && is_front_page()) $pag['path'] = '/';
     if ($pag['borrador']) nocache_headers();
     status_header(200);
@@ -1028,3 +1060,13 @@ add_action('template_redirect', function () {
 }, 1);
 
 /** El <title> del listado de wp-admin y los buscadores usan el título de la página; nada más que enganchar. */
+
+/** Páginas legales y aviso de afiliación: noindex,follow y fuera del sitemap (decisión de Ernesto, 16/11/2026). */
+function inf_layouts_noindex() { return ['legal', 'privacidad', 'cookies', 'aviso']; }
+add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
+    if ($post_type !== 'page') { return $args; }
+    $ids = get_posts(['post_type' => 'page', 'fields' => 'ids', 'numberposts' => -1, 'post_status' => 'any', 'meta_query' => [['key' => '_inferium_layout', 'value' => inf_layouts_noindex(), 'compare' => 'IN']]]);
+    $args['post__not_in'] = array_merge($args['post__not_in'] ?? [], $ids);
+    return $args;
+}, 10, 2);
+

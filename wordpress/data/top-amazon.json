@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-12-20",
+  "fuente": "Más vendidos de Amazon.es, categoría Tarjetas gráficas",
+  "items": [
+    {
+      "asin": "B0972BP9YR",
+      "nombre": "MSI GeForce RTX 5060 8G Ventus 2X OC",
+      "ficha": "nvidia-rtx-5060"
+    },
+    {
+      "asin": "B0DTJFZ4YS",
+      "nombre": "PNY GeForce RTX 5080 16 GB OC Triple Fan",
+      "ficha": "nvidia-rtx-5080"
+    },
+    {
+      "asin": "B0F4DVKSZ4",
+      "nombre": "ASUS Dual GeForce RTX 5060 Ti 16 GB OC",
+      "ficha": "nvidia-rtx-5060-ti-16gb"
+    },
+    {
+      "asin": "B0F4DWKRBQ",
+      "nombre": "ASUS Dual GeForce RTX 5060 Ti 8 GB OC",
+      "ficha": "nvidia-rtx-5060-ti-8gb"
+    },
+    {
+      "asin": "B0DTGP2WMT",
+      "nombre": "GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF 12G",
+      "ficha": "nvidia-rtx-5070"
+    },
+    {
+      "asin": "B0DX7GSX7B",
+      "nombre": "MSI GeForce RTX 5070 12G Gaming Trio OC",
+      "ficha": "nvidia-rtx-5070"
+    },
+    {
+      "asin": "B0BXH2DLZ6",
+      "nombre": "GIGABYTE GeForce RTX 3060 WINDFORCE OC 12 GB",
+      "ficha": "nvidia-rtx-3060-12gb"
+    },
+    {
+      "asin": "B0F2J46135",
+      "nombre": "Palit GeForce RTX 5070 Infinity 3 12 GB",
+      "ficha": "nvidia-rtx-5070"
+    },
+    {
+      "asin": "B0FXRGCMBG",
+      "nombre": "Palit GeForce RTX 5060 Infinity 2 8 GB",
+      "ficha": "nvidia-rtx-5060"
+    },
+    {
+      "asin": "B0DRPRZMK2",
+      "nombre": "Sapphire Pulse Radeon RX 9070 XT 16 GB",
+      "ficha": "amd-radeon-rx-9070-xt"
+    },
+    {
+      "asin": "B09T9H1YNV",
+      "nombre": "ASUS GeForce RTX 3050 LP BRK OC 6 GB",
+      "ficha": "nvidia-rtx-3050-6gb"
+    },
+    {
+      "asin": "B0DSG52H7D",
+      "nombre": "ASUS Prime Radeon RX 9070 XT OC 16 GB",
+      "ficha": "amd-radeon-rx-9070-xt"
+    },
+    {
+      "asin": "B0G2YHW2LT",
+      "nombre": "GIGABYTE Radeon RX 9060 XT Gaming OC Ice 16G",
+      "ficha": "amd-radeon-rx-9060-xt-16gb"
+    },
+    {
+      "asin": "B0FMS9XQF7",
+      "nombre": "ASUS Prime Radeon RX 9070 EVO OC 16 GB",
+      "ficha": "amd-radeon-rx-9070"
+    },
+    {
+      "asin": "B0DTGM4QSD",
+      "nombre": "GIGABYTE GeForce RTX 5070 Eagle OC Ice SFF 12G",
+      "ficha": "nvidia-rtx-5070"
+    },
+    {
+      "asin": "B0F1NJF1K4",
+      "nombre": "MSI GeForce RTX 5070 Ti 16G Gaming Trio OC",
+      "ficha": "nvidia-rtx-5070-ti"
+    },
+    {
+      "asin": "B0DSQ1RCZV",
+      "nombre": "GIGABYTE GeForce RTX 5080 Gaming OC 16G",
+      "ficha": "nvidia-rtx-5080"
+    },
+    {
+      "asin": "B0DW9GM74Z",
+      "nombre": "Sparkle Intel Arc B570 Guardian Luna OC 10 GB",
+      "ficha": "intel-arc-b570"
+    },
+    {
+      "asin": "B0FTMLVKLZ",
+      "nombre": "ASUS Turbo Radeon AI PRO R9700 32 GB",
+      "ficha": "amd-radeon-ai-pro-r9700"
+    },
+    {
+      "asin": "B0DT6SN14V",
+      "nombre": "MSI GeForce RTX 5090 32G SUPRIM SOC",
+      "ficha": "nvidia-rtx-5090"
+    },
+    {
+      "asin": "B0GF9LX5ZK",
+      "nombre": "GIGABYTE AORUS RTX 5060 Ti AI Box 16 GB",
+      "ficha": "gigabyte-aorus-rtx-5060-ti-ai-box"
+    }
+  ]
+}

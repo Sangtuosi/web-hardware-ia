@@ -28,7 +28,78 @@
       "Ojo: existe una versión de 8 GB con el mismo nombre; compra la de 16 GB"
     ],
     "paraQuien": "Para probar IA local con poco presupuesto sin renunciar a modelos de 14B.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-11-11",
+    "versiones": [
+      {
+        "asin": "B0F4NHSHSQ",
+        "nombre": "GIGABYTE GeForce RTX 5060 Ti WINDFORCE OC 16G",
+        "nota": "Triple ventilador WINDFORCE"
+      },
+      {
+        "asin": "B0FFTV8J6G",
+        "nombre": "GIGABYTE GeForce RTX 5060 Ti Eagle MAX OC 16G",
+        "nota": "Triple ventilador, vendida por Amazon"
+      }
+    ]
+  },
+  {
+    "slug": "nvidia-rtx-5060-ti-8gb",
+    "nombre": "NVIDIA GeForce RTX 5060 Ti 8 GB",
+    "marca": "NVIDIA",
+    "tipo": "grafica",
+    "categorias": [],
+    "asin": "B0F4DWKRBQ",
+    "vram": 8,
+    "memoria": "GDDR7",
+    "anchoBanda": 448,
+    "consumo": 180,
+    "fuente": 600,
+    "ecosistema": "CUDA",
+    "lanzamiento": 2025,
+    "gama": "entrada",
+    "resumen": "Una de las tarjetas gráficas más vendidas de Amazon, pero para IA es la versión que no conviene: el mismo chip que la de 16 GB con la mitad de memoria.",
+    "pros": [
+      "Mismo chip y mismo ancho de banda (448 GB/s) que la versión de 16 GB",
+      "CUDA: Ollama, LM Studio y ComfyUI funcionan a la primera",
+      "Bajo consumo: una fuente de 600 W va sobrada"
+    ],
+    "loQueNo": [
+      "8 GB de VRAM: el techo son los modelos de 8B en Q4, y con poco contexto",
+      "Flux no cabe y SDXL va justo",
+      "La de 16 GB cuesta poco más y carga modelos el doble de grandes"
+    ],
+    "paraQuien": "Para quien sobre todo juega y quiere trastear con IA local de vez en cuando. Si la compras pensando en IA, coge la RTX 5060 Ti de 16 GB.",
+    "revisado": "2026-12-20"
+  },
+  {
+    "slug": "gigabyte-aorus-rtx-5060-ti-ai-box",
+    "nombre": "GIGABYTE AORUS RTX 5060 Ti AI Box (externa)",
+    "marca": "GIGABYTE",
+    "tipo": "grafica",
+    "categorias": [],
+    "asin": "B0GF9LX5ZK",
+    "vram": 16,
+    "memoria": "GDDR7",
+    "anchoBanda": 448,
+    "consumo": 180,
+    "fuente": 0,
+    "fuenteIncluida": true,
+    "ecosistema": "CUDA",
+    "lanzamiento": null,
+    "gama": "entrada",
+    "resumen": "Una RTX 5060 Ti de 16 GB metida en una caja externa con su propia fuente: se conecta por cable a un portátil o a un mini PC y les da CUDA para IA.",
+    "pros": [
+      "16 GB de VRAM con CUDA para un equipo que no admite tarjeta gráfica interna",
+      "Fuente de alimentación incluida en la caja: no hay que montar nada",
+      "Se desconecta y te la llevas a otro equipo"
+    ],
+    "loQueNo": [
+      "Cuesta bastante más que la misma RTX 5060 Ti en formato normal",
+      "Tu portátil o mini PC necesita un puerto USB4 o Thunderbolt compatible: compruébalo antes",
+      "Si tienes un PC de sobremesa, una 5060 Ti de 16 GB interna sale mucho más barata"
+    ],
+    "paraQuien": "Para quien trabaja con portátil o mini PC y quiere IA local con CUDA sin cambiar de equipo.",
+    "revisado": "2026-12-20"
   },
   {
     "slug": "amd-radeon-rx-9070-xt",
@@ -58,7 +129,14 @@
       "Stable Diffusion y entrenamiento dan más guerra que en NVIDIA"
     ],
     "paraQuien": "Para quien usa Linux o solo quiere LLM con Ollama y LM Studio.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-11-11",
+    "versiones": [
+      {
+        "asin": "B0DSG52H7D",
+        "nombre": "ASUS Prime Radeon RX 9070 XT OC 16 GB",
+        "nota": "2,5 ranuras y doble BIOS"
+      }
+    ]
   },
   {
     "slug": "amd-radeon-rx-9060-xt-16gb",
@@ -68,7 +146,7 @@
     "categorias": [
       "gpu-baratas-para-ia"
     ],
-    "asin": "B0F7LTBFZF",
+    "asin": "B0G2YHW2LT",
     "vram": 16,
     "memoria": "GDDR6",
     "anchoBanda": 320,
@@ -89,7 +167,14 @@
       "Asegúrate de que es la de 16 GB: existe una versión de 8 GB"
     ],
     "paraQuien": "Para quien quiere 16 GB gastando lo mínimo y va a usar sobre todo modelos de texto.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20",
+    "versiones": [
+      {
+        "asin": "B0FH2B479M",
+        "nombre": "XFX Swift Radeon RX 9060 XT OC 16 GB",
+        "nota": "En blanco"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-5070-ti",
@@ -100,7 +185,7 @@
       "gpu-para-stable-diffusion",
       "gpu-baratas-para-ia"
     ],
-    "asin": "B0DVGVZZYY",
+    "asin": "B0F1NJF1K4",
     "vram": 16,
     "memoria": "GDDR7",
     "anchoBanda": 896,
@@ -120,7 +205,29 @@
       "Para entrenar o ajustar modelos grandes se queda corta"
     ],
     "paraQuien": "Para empezar en serio con IA local: LLM de 8 a 14B, SDXL y Flux en FP8.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20",
+    "versiones": [
+      {
+        "asin": "B0DV9GC9SR",
+        "nombre": "MSI GeForce RTX 5070 Ti 16G Ventus 3X OC",
+        "nota": "Triple ventilador"
+      },
+      {
+        "asin": "B0DXL8NFLF",
+        "nombre": "PNY GeForce RTX 5070 Ti 16 GB ARGB OC Triple Fan",
+        "nota": "Con iluminación ARGB"
+      },
+      {
+        "asin": "B0DTGNB9Q5",
+        "nombre": "GIGABYTE GeForce RTX 5070 Ti WINDFORCE OC SFF 16G",
+        "nota": "Formato compacto SFF"
+      },
+      {
+        "asin": "B0G6ZGLZWM",
+        "nombre": "PNY GeForce RTX 5070 Ti OC 16 GB",
+        "nota": "Triple ventilador"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-5080",
@@ -130,7 +237,7 @@
     "categorias": [
       "gpu-para-stable-diffusion"
     ],
-    "asin": "B0GWRN4Q36",
+    "asin": "B0DTJFZ4YS",
     "vram": 16,
     "memoria": "GDDR7",
     "anchoBanda": 960,
@@ -151,7 +258,24 @@
       "Para IA pura, una 4090 o 3090 de segunda mano da más memoria"
     ],
     "paraQuien": "Para quien juega y además quiere generar imágenes o usar LLM de hasta 14B con soltura.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20",
+    "versiones": [
+      {
+        "asin": "B0DSQ1RCZV",
+        "nombre": "GIGABYTE GeForce RTX 5080 Gaming OC 16G",
+        "nota": "Triple ventilador, vendida por Amazon"
+      },
+      {
+        "asin": "B0DS65KD1C",
+        "nombre": "ASUS TUF Gaming GeForce RTX 5080 16 GB OC",
+        "nota": "Gama TUF, muy robusta"
+      },
+      {
+        "asin": "B0GWRN4Q36",
+        "nombre": "MSI GeForce RTX 5080 16G Inspire 3X OC",
+        "nota": "Preparada para cajas SFF"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-5070",
@@ -182,7 +306,29 @@
       "Por un precio parecido, la RTX 5060 Ti de 16 GB carga modelos más grandes"
     ],
     "paraQuien": "Para quien juega y además quiere IA local con modelos de hasta 14B o imagen con SDXL. Si la IA es lo principal, mejor 16 GB.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-11-11",
+    "versiones": [
+      {
+        "asin": "B0DX7GSX7B",
+        "nombre": "MSI GeForce RTX 5070 12G Gaming Trio OC",
+        "nota": "Triple ventilador, de las más vendidas"
+      },
+      {
+        "asin": "B0F2J46135",
+        "nombre": "Palit GeForce RTX 5070 Infinity 3 12 GB",
+        "nota": "Triple ventilador"
+      },
+      {
+        "asin": "B0DTGM4QSD",
+        "nombre": "GIGABYTE GeForce RTX 5070 Eagle OC Ice SFF 12G",
+        "nota": "Formato compacto SFF, en blanco"
+      },
+      {
+        "asin": "B0DZCYPFVT",
+        "nombre": "MSI GeForce RTX 5070 12G Shadow 2X OC",
+        "nota": "Doble ventilador, para cajas pequeñas"
+      }
+    ]
   },
   {
     "slug": "amd-radeon-rx-9070",
@@ -190,7 +336,7 @@
     "marca": "AMD",
     "tipo": "grafica",
     "categorias": [],
-    "asin": "B0DT78YM6P",
+    "asin": "B0FMS9XQF7",
     "vram": 16,
     "memoria": "GDDR6",
     "anchoBanda": 640,
@@ -211,7 +357,14 @@
       "16 GB no llegan para modelos de 32B"
     ],
     "paraQuien": "Para quien quiere 16 GB rápidos de AMD en una caja pequeña o con fuente justa.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20",
+    "versiones": [
+      {
+        "asin": "B0DXLBTL4B",
+        "nombre": "XFX Swift Radeon RX 9070 OC 16 GB",
+        "nota": "Triple ventilador"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-3060-12gb",
@@ -246,6 +399,35 @@
     "revisado": "2026-11-11"
   },
   {
+    "slug": "intel-arc-b570",
+    "nombre": "Intel Arc B570 10 GB",
+    "marca": "Intel",
+    "tipo": "grafica",
+    "categorias": [],
+    "asin": "B0DW9GM74Z",
+    "vram": 10,
+    "memoria": "GDDR6",
+    "anchoBanda": 380,
+    "consumo": 150,
+    "fuente": 0,
+    "ecosistema": "oneAPI",
+    "lanzamiento": 2025,
+    "gama": "entrada",
+    "resumen": "La tarjeta gráfica más barata con 10 GB entre las más vendidas: más memoria que una RTX 5060, aunque sin CUDA.",
+    "pros": [
+      "10 GB de VRAM por muy poco dinero: más que cualquier gráfica de 8 GB",
+      "Funciona con Ollama y LM Studio a través de Vulkan y del software de Intel",
+      "150 W: no pide una fuente grande"
+    ],
+    "loQueNo": [
+      "Sin CUDA: ComfyUI, Stable Diffusion y entrenamiento dan más guerra",
+      "Menos tutoriales y menos soporte que NVIDIA",
+      "Por poco más, la RTX 3060 tiene 12 GB y CUDA"
+    ],
+    "paraQuien": "Para gastar lo mínimo y tener algo más de 8 GB para modelos de texto, aceptando pelearte un poco con el software.",
+    "revisado": "2026-12-20"
+  },
+  {
     "slug": "nvidia-rtx-5060",
     "nombre": "NVIDIA GeForce RTX 5060 8 GB",
     "marca": "NVIDIA",
@@ -274,7 +456,19 @@
       "La RTX 3060 de 12 GB cuesta parecido y carga modelos más grandes"
     ],
     "paraQuien": "Para probar la IA local con poco dinero sabiendo que el techo son los modelos de 8B.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-11-11",
+    "versiones": [
+      {
+        "asin": "B0972BP9YR",
+        "nombre": "MSI GeForce RTX 5060 8G Ventus 2X OC",
+        "nota": "Doble ventilador y tamaño compacto"
+      },
+      {
+        "asin": "B0972D2R41",
+        "nombre": "MSI GeForce RTX 5060 8G Ventus 2X OC White",
+        "nota": "La misma, en blanco"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-3050-6gb",
@@ -282,7 +476,7 @@
     "marca": "NVIDIA",
     "tipo": "grafica",
     "categorias": [],
-    "asin": "B0DQD4K81X",
+    "asin": "B09T9H1YNV",
     "vram": 6,
     "memoria": "GDDR6",
     "anchoBanda": 168,
@@ -303,7 +497,7 @@
       "Ancho de banda de 168 GB/s: lenta incluso con lo poco que carga"
     ],
     "paraQuien": "Solo para dar vida a un PC de oficina sin cambiar la fuente y trastear con modelos de 3 o 4B. Para IA en serio, sube a 12 GB.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20"
   },
   {
     "slug": "nvidia-rtx-5090",
@@ -314,7 +508,7 @@
       "gpu-para-stable-diffusion",
       "gpu-profesionales-para-ia"
     ],
-    "asin": "B0DTHWSR1X",
+    "asin": "B0DT6SN14V",
     "vram": 32,
     "memoria": "GDDR7",
     "anchoBanda": 1792,
@@ -335,7 +529,14 @@
       "Muy grande: comprueba que cabe en tu caja antes de comprar"
     ],
     "paraQuien": "Para quien quiere la máxima velocidad en local con LLM de hasta 32B, Flux o vídeo, y tiene caja y fuente para ella.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20",
+    "versiones": [
+      {
+        "asin": "B0DVCBDJBJ",
+        "nombre": "GIGABYTE GeForce RTX 5090 WINDFORCE OC 32G",
+        "nota": "Triple ventilador WINDFORCE"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-pro-6000-blackwell",
@@ -366,7 +567,14 @@
       "Para jugar no rinde más que una RTX 5090, que vale mucho menos"
     ],
     "paraQuien": "Para estudios, investigadores y profesionales de IA o 3D que necesitan modelos de 70B o entrenar en local sin alquilar servidores.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-11-11",
+    "versiones": [
+      {
+        "asin": "B0FW4XQD4Z",
+        "nombre": "PNY NVIDIA RTX PRO 6000 Blackwell Max-Q",
+        "nota": "Versión Max-Q: 96 GB con turbina y 300 W, para montar varias"
+      }
+    ]
   },
   {
     "slug": "nvidia-rtx-pro-5000-blackwell",
@@ -556,7 +764,7 @@
     "marca": "Apple",
     "tipo": "mac",
     "categorias": [],
-    "asin": "B0HGRR77MB",
+    "asin": "B0HGS3C159",
     "vram": 36,
     "memoria": "Unificada",
     "anchoBanda": 460,
@@ -577,7 +785,7 @@
       "Sin CUDA: parte del software de imagen, vídeo y entrenamiento no funciona o va peor"
     ],
     "paraQuien": "Para quien quiere un equipo silencioso y sin montaje para modelos de texto de hasta 32B, programación asistida y uso profesional diario.",
-    "revisado": "2026-11-11"
+    "revisado": "2026-12-20"
   },
   {
     "slug": "minisforum-ai-x1-pro-470",
