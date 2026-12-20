@@ -6544,5 +6544,661 @@
       "mejor-tarjeta-grafica-calidad-precio-ia",
       "mejores-modelos-ollama-segun-tu-tarjeta-grafica"
     ]
+  },
+  {
+    "slug": "como-saber-que-tarjeta-grafica-tengo-y-si-sirve-para-ia",
+    "tipo": "informativa",
+    "titulo": "Cómo saber qué tarjeta gráfica tengo y si sirve para IA",
+    "seoTitulo": "Cómo saber qué tarjeta gráfica tengo y si sirve para IA",
+    "descripcion": "Cómo saber qué tarjeta gráfica tienes en Windows, Mac o Linux, cómo ver su VRAM y qué modelos de inteligencia artificial puedes usar con la memoria que tiene tu equipo.",
+    "keyword": "saber qué tarjeta gráfica tengo",
+    "publico": "Persona que quiere probar IA local en su ordenador y no sabe qué tarjeta gráfica tiene ni cuánta memoria le sirve",
+    "fecha": "2026-12-21",
+    "publicar": "2026-12-21 09:00",
+    "entradilla": "Antes de descargar ningún modelo de inteligencia artificial conviene saber qué tarjeta gráfica tienes y, sobre todo, cuánta memoria tiene. Es un dato que se mira en medio minuto y que decide qué puedes usar. Te explicamos cómo saber qué tarjeta gráfica tienes en Windows, Mac y Linux, cómo leer el dato que importa y qué modelos de IA te caben con él.",
+    "resumen": [
+      "En Windows, el Administrador de tareas te dice en dos clics qué tarjeta gráfica tienes y cuánta memoria dedicada tiene.",
+      "Para IA, el dato que importa es la VRAM (la memoria de la tarjeta), no el nombre ni la potencia en juegos.",
+      "Con 8 GB ya puedes usar modelos de 8B; con 16 GB, modelos de 14B con holgura.",
+      "Si tu ordenador tiene dos gráficas (integrada y dedicada), mira que el programa de IA use la dedicada."
+    ],
+    "secciones": [
+      {
+        "h2": "Por qué importa saber qué tarjeta gráfica tienes",
+        "bloques": [
+          {
+            "p": "Si quieres probar la inteligencia artificial en tu propio ordenador, lo primero es saber **qué tarjeta gráfica tienes** y cuánta memoria lleva. Un modelo de IA tiene que cargarse entero en la memoria de la tarjeta, la **VRAM**, para ir rápido. Si cabe, responde en un instante; si no cabe, se reparte con la RAM y la velocidad cae en picado."
+          },
+          {
+            "p": "Por eso el nombre de la tarjeta dice menos de lo que parece. Dos tarjetas con nombres parecidos pueden tener memorias muy distintas, y una de las dos servirte para IA y la otra no. Lo que hay que mirar es la VRAM. Si quieres entender bien ese dato, lo explicamos en [qué es la VRAM y cuánta necesitas](/guias/que-es-la-vram-cuanta-necesitas-ia/)."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo saber qué tarjeta gráfica tienes en Windows",
+        "bloques": [
+          {
+            "p": "Hay tres formas, de la más rápida a la más completa:"
+          },
+          {
+            "ol": [
+              "**Administrador de tareas.** Pulsa Control, Mayús y Escape a la vez, entra en la pestaña Rendimiento y busca «GPU» en la lista de la izquierda. Arriba a la derecha verás el nombre de la tarjeta y, abajo, el dato «Memoria de GPU dedicada». Esa es tu VRAM.",
+              "**Configuración de Windows.** Entra en Sistema, Pantalla, Pantalla avanzada. Verás el nombre de la tarjeta que mueve cada pantalla.",
+              "**Herramienta de diagnóstico DirectX.** Pulsa la tecla Windows y R, escribe dxdiag y acepta. En la pestaña Pantalla aparece el nombre, el fabricante y la memoria. Si tienes dos pestañas de pantalla, tu ordenador tiene dos gráficas."
+            ]
+          },
+          {
+            "aviso": "En el Administrador de tareas puede aparecer más de una GPU. Casi siempre una es la integrada del procesador y otra la dedicada. Para IA importa la dedicada: es la que tiene VRAM propia.",
+            "titulo": "Dos gráficas en un mismo equipo"
+          }
+        ]
+      },
+      {
+        "h2": "En Mac y en Linux",
+        "bloques": [
+          {
+            "p": "**En un Mac con chip Apple**, pulsa el menú de la manzana y entra en «Acerca de este Mac». Verás el chip y la memoria. En estos equipos la memoria es **unificada**: el procesador y la gráfica la comparten, así que la cifra de memoria total es la que cuenta para la IA. Un Mac con 24 GB puede cargar modelos que no caben en una tarjeta de 16 GB. Lo explicamos en [mejor Mac para IA local](/guias/mejor-mac-para-ia-local/)."
+          },
+          {
+            "p": "**En Linux**, abre una terminal y escribe lspci y busca la línea de VGA para ver el nombre. Si tienes una NVIDIA con sus controladores instalados, el comando nvidia-smi te muestra el modelo y la memoria total y usada."
+          }
+        ]
+      },
+      {
+        "h2": "Cómo leer el dato que importa: la VRAM",
+        "bloques": [
+          {
+            "p": "Cuando ya sabes el nombre y la memoria, la tabla es sencilla. Esta es nuestra orientación con modelos en cuantización Q4, la habitual en Ollama y LM Studio:"
+          },
+          {
+            "tabla": {
+              "cab": [
+                "VRAM de tu tarjeta",
+                "Qué puedes hacer",
+                "Ejemplo de modelo"
+              ],
+              "filas": [
+                [
+                  "Menos de 6 GB",
+                  "Probar modelos muy pequeños, despacio",
+                  "Modelos de 1B a 4B"
+                ],
+                [
+                  "6 a 8 GB",
+                  "Chatear, resumir y redactar con modelos de 7B a 8B",
+                  "qwen3:8b, llama3.1:8b"
+                ],
+                [
+                  "12 GB",
+                  "Modelos de 12B a 14B con contexto moderado e imágenes con SDXL",
+                  "gemma3:12b, qwen3:14b"
+                ],
+                [
+                  "16 GB",
+                  "Modelos de 14B con holgura, programación y Flux.1 dev en FP8",
+                  "qwen2.5-coder:14b"
+                ],
+                [
+                  "24 GB o más",
+                  "Modelos de 24B a 32B",
+                  "qwen3:32b"
+                ]
+              ],
+              "nota": "Orientación de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto."
+            }
+          },
+          {
+            "p": "Si tu cifra queda entre dos filas, quédate con la inferior y prueba. Para calcular el modelo exacto que te cabe, tienes la [calculadora de VRAM](/calculadora-vram/), y para elegir qué descargar, [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Ya sé lo que tengo: ¿y ahora qué?",
+        "bloques": [
+          {
+            "h3": "Si tu tarjeta es NVIDIA"
+          },
+          {
+            "p": "Vas bien. NVIDIA tiene **CUDA**, la plataforma con la que funciona a la primera casi todo el software de IA. Instala Ollama o LM Studio, descarga un modelo de 8B y pruébalo. Tienes los pasos en [qué es Ollama y cómo instalarlo](/guias/que-es-ollama-como-instalarlo-requisitos/)."
+          },
+          {
+            "h3": "Si tu tarjeta es AMD"
+          },
+          {
+            "p": "También sirve, sobre todo para modelos de texto. Con imágenes hay más trabajo de instalación. Lo comparamos en [NVIDIA o AMD para IA](/guias/nvidia-o-amd-para-ia-cuda-rocm/)."
+          },
+          {
+            "h3": "Si no tienes tarjeta dedicada"
+          },
+          {
+            "p": "Puedes probar modelos pequeños con el procesador y la RAM. Irán despacio, pero te harán ver si la IA local te interesa. Si te engancha, la mejora más eficaz es una tarjeta con más VRAM, o conectar una [tarjeta gráfica externa](/guias/tarjeta-grafica-externa-egpu-portatil/) si tienes un portátil."
+          },
+          {
+            "h3": "Si se te queda corta"
+          },
+          {
+            "p": "Antes de comprar nada, revisa la fuente de alimentación y la caja de tu PC. Lo explicamos en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/). La opción más sensata para ampliar es una de 16 GB, como la RTX 5060 Ti 16 GB."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "La mejora más sensata",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB con CUDA y solo {w:nvidia-rtx-5060-ti-16gb} W de consumo."
+          }
+        ]
+      },
+      {
+        "h2": "Un fallo común: el programa no usa tu tarjeta",
+        "bloques": [
+          {
+            "p": "A veces la IA va lentísima aunque tengas una buena tarjeta. Casi siempre es porque el programa está usando el procesador o la gráfica integrada. Para comprobarlo, abre el Administrador de tareas mientras el modelo genera texto y mira la pestaña Rendimiento: la GPU dedicada debería llenar su memoria y marcar actividad. Si no lo hace, actualiza los controladores de la tarjeta y comprueba que estás usando una versión reciente de Ollama o LM Studio."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver las tarjetas gráficas para IA?",
+              "boton": "Ver tarjetas gráficas (GPU) para IA",
+              "url": "/tarjetas-graficas/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Cómo saber qué tarjeta gráfica tengo en Windows?",
+        "Abre el Administrador de tareas con Control, Mayús y Escape, entra en Rendimiento y pulsa GPU. Arriba aparece el nombre y abajo, la memoria de GPU dedicada."
+      ],
+      [
+        "¿Cómo saber cuánta VRAM tiene mi tarjeta gráfica?",
+        "En el Administrador de tareas, pestaña Rendimiento, GPU, el dato «Memoria de GPU dedicada». También aparece en dxdiag."
+      ],
+      [
+        "¿Sirve mi tarjeta gráfica para IA?",
+        "Si tiene 8 GB de VRAM o más, sí: sirve para modelos de 8B. Con 16 GB mueves modelos de 14B con holgura."
+      ],
+      [
+        "¿Qué hago si tengo dos tarjetas gráficas?",
+        "Casi siempre una es la integrada del procesador y otra la dedicada. Para IA importa la dedicada, y conviene comprobar que el programa la usa."
+      ],
+      [
+        "¿Cómo saber qué tarjeta gráfica tiene un Mac?",
+        "En el menú de la manzana, «Acerca de este Mac». Los Mac con chip Apple usan memoria unificada, y esa memoria total es la que cuenta para la IA."
+      ],
+      [
+        "¿Puedo usar IA sin tarjeta gráfica dedicada?",
+        "Sí, con modelos pequeños y el procesador, aunque irá despacio. Sirve para probar."
+      ]
+    ],
+    "relacionadas": [
+      "que-es-la-vram-cuanta-necesitas-ia",
+      "que-es-la-ia-local-que-ordenador-necesitas",
+      "mejores-modelos-ollama-segun-tu-tarjeta-grafica"
+    ]
+  },
+  {
+    "slug": "rtx-5080-para-ia",
+    "tipo": "informativa",
+    "titulo": "RTX 5080 para IA: ¿compensa frente a la RTX 5070 Ti?",
+    "seoTitulo": "RTX 5080 para IA: qué modelos mueve y si compensa",
+    "descripcion": "La RTX 5080 para inteligencia artificial: qué modelos de Ollama y LM Studio caben en sus 16 GB, a qué velocidad van, cómo rinde con Flux y Stable Diffusion y por qué muchas veces compensa más una RTX 5070 Ti.",
+    "keyword": "rtx 5080",
+    "publico": "Persona que duda entre la RTX 5080, la RTX 5070 Ti o la RTX 5090 para usar IA local",
+    "fecha": "2026-12-23",
+    "publicar": "2026-12-23 09:00",
+    "entradilla": "La **RTX 5080** es una de las tarjetas gráficas más deseadas de NVIDIA, y con razón: es rápida, tiene CUDA y consume menos de lo que parece. Pero para IA hay un detalle que cambia las cuentas: tiene los mismos 16 GB que otras tarjetas bastante más baratas. Te contamos qué modelos mueve, a qué velocidad y en qué casos compensa de verdad.",
+    "resumen": [
+      "La RTX 5080 tiene 16 GB de VRAM GDDR7: carga los mismos modelos que una RTX 5070 Ti o una RTX 5060 Ti.",
+      "Su ancho de banda de 960 GB/s la hace la más rápida de las tarjetas de 16 GB de NVIDIA.",
+      "Para IA, la diferencia con la RTX 5070 Ti es pequeña. Compensa sobre todo si además juegas a lo más alto.",
+      "Para modelos de 32B hay que subir a 32 GB, es decir, a una RTX 5090."
+    ],
+    "secciones": [
+      {
+        "h2": "Qué ofrece la RTX 5080 para IA",
+        "bloques": [
+          {
+            "p": "Para usar inteligencia artificial en local, dos datos de la tarjeta mandan: la **VRAM**, que decide qué modelos caben, y el **ancho de banda**, que decide a qué velocidad se generan las respuestas. La **RTX 5080** tiene 16 GB de VRAM GDDR7 y uno de los anchos de banda más altos de su gama. Y al ser NVIDIA, trae **CUDA**: Ollama, LM Studio, ComfyUI y casi cualquier programa de IA funcionan a la primera."
+          },
+          {
+            "p": "El matiz está en la memoria. Tiene los mismos 16 GB que la RTX 5070 Ti y la RTX 5060 Ti. Eso significa que **carga exactamente los mismos modelos**. Lo que cambia es lo rápido que los mueve."
+          },
+          {
+            "stats": [
+              [
+                "{vram:nvidia-rtx-5080} GB",
+                "de VRAM GDDR7"
+              ],
+              [
+                "{bw:nvidia-rtx-5080} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:nvidia-rtx-5080}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:nvidia-rtx-5080} W",
+                "de consumo máximo"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA mueve la RTX 5080",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe en 16 GB?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con mucho margen",
+                  "unos {tps:nvidia-rtx-5080} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí, con holgura",
+                  "unos 100 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto amplio",
+                  "unos 85 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "Muy justo: solo con poco contexto",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No entero",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "Son velocidades altísimas: a partir de unos 15 tokens por segundo el texto sale más rápido de lo que se lee, así que aquí vas muy por encima de lo necesario. En la práctica, para chatear, resumir o programar con un modelo de 14B notarás casi lo mismo que con una tarjeta más modesta."
+          },
+          {
+            "p": "Su límite es el de cualquier tarjeta de 16 GB: los modelos de 24B van muy justos y los de 32B no caben enteros. Si los necesitas, mira [RTX 5090 para IA](/guias/rtx-5090-para-ia/). Para elegir modelo, tienes [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Generar imágenes con la RTX 5080",
+        "bloques": [
+          {
+            "p": "Aquí la RTX 5080 se luce más que con el texto. Sus 16 GB cargan **Flux.1 dev en FP8** sin recortes, con margen para LoRA y ControlNet, y su potencia de cálculo genera cada imagen en poco tiempo. La serie 50 además acelera los formatos comprimidos FP8 y FP4, que son los que permiten meter estos modelos en 16 GB."
+          },
+          {
+            "p": "Si generas imágenes en tandas y cada segundo cuenta, es una tarjeta muy agradecida. Tienes los requisitos de cada modelo en [Stable Diffusion y Flux: qué tarjeta gráfica necesitas](/guias/stable-diffusion-flux-que-tarjeta-grafica-necesitas/) y más opciones en [GPU para Stable Diffusion](/gpu-para-stable-diffusion/)."
+          }
+        ]
+      },
+      {
+        "h2": "RTX 5080 o RTX 5070 Ti: la cuenta que importa",
+        "bloques": [
+          {
+            "p": "Esta es la comparación que más nos piden. Las dos tienen 16 GB y CUDA, y la diferencia de velocidad con texto es pequeña:"
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ],
+                [
+                  "RTX 5080",
+                  "{tps:nvidia-rtx-5080}",
+                  "{tps:nvidia-rtx-5080}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo). Las tres tienen 16 GB y cargan los mismos modelos."
+            }
+          },
+          {
+            "ul": [
+              "**Frente a la RTX 5070 Ti.** Mismos 16 GB y solo algo más de ancho de banda ({bw:nvidia-rtx-5080} GB/s frente a {bw:nvidia-rtx-5070-ti} GB/s), con más consumo y una fuente más grande. Para IA, la diferencia rara vez compensa. La comparamos en [RTX 5070 Ti vs RTX 5080](/comparador/rtx-5070-ti-vs-rtx-5080/) y la analizamos en [RTX 5070 Ti para IA](/guias/rtx-5070-ti-para-ia/).",
+              "**Frente a la RTX 5060 Ti 16 GB.** Misma memoria, pero la RTX 5080 genera texto unas dos veces más rápido y bastante más imágenes. Si tu presupuesto es ajustado, la 5060 Ti es la entrada. Lo vemos en [RTX 5060 Ti 16 GB para IA](/guias/rtx-5060-ti-16gb-para-ia/).",
+              "**Frente a la RTX 5090.** Con 32 GB, abre los modelos de 32B y el vídeo. Es otra liga, tanto de memoria como de consumo. Lo comparamos en [RTX 5080 vs RTX 5090](/comparador/rtx-5080-vs-rtx-5090/)."
+            ]
+          },
+          {
+            "pick": "nvidia-rtx-5080",
+            "rol": "Rapidez máxima con 16 GB",
+            "texto": "{bw:nvidia-rtx-5080} GB/s de ancho de banda y CUDA."
+          },
+          {
+            "pick": "nvidia-rtx-5070-ti",
+            "rol": "Casi lo mismo, con menos consumo",
+            "texto": "{vram:nvidia-rtx-5070-ti} GB y {bw:nvidia-rtx-5070-ti} GB/s con {w:nvidia-rtx-5070-ti} W."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ol": [
+              "**Una fuente de 850 W de calidad.** La tarjeta consume hasta {w:nvidia-rtx-5080} W. Lo ideal es una fuente ATX 3.0 o 3.1 con conector de 16 pines nativo. Lo explicamos en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/).",
+              "**32 GB de RAM** para acompañar a los 16 GB de VRAM. Opciones en [memoria RAM DDR5](/componentes/memoria-ram-ddr5/).",
+              "**Una caja amplia con buen flujo de aire.** Es una tarjeta grande que ocupa varias ranuras.",
+              "**Un SSD NVMe de 2 TB** para los modelos de texto e imagen. Opciones en [SSD NVMe](/componentes/ssd-nvme/)."
+            ]
+          },
+          {
+            "p": "Si montas un equipo desde cero, en [PC para IA: qué componentes necesitas](/guias/pc-para-ia-componentes/) tienes cómo repartir el presupuesto."
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RTX 5080 para IA?",
+        "bloques": [
+          {
+            "p": "Solo en dos casos: si además juegas a lo más alto y quieres una tarjeta que lo haga todo, o si generas imágenes a diario y cada segundo cuenta. Para el resto, la RTX 5070 Ti ofrece prácticamente lo mismo en IA con menos consumo, y la RTX 5060 Ti 16 GB es la forma más barata de tener esos 16 GB."
+          },
+          {
+            "p": "Si lo que necesitas es memoria, no velocidad, la respuesta es subir a 32 GB. Tienes todas las opciones ordenadas en [mejor tarjeta gráfica NVIDIA para IA](/guias/mejor-tarjeta-grafica-nvidia-para-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todas las tarjetas para IA?",
+              "boton": "Ver tarjetas gráficas para IA",
+              "url": "/tarjetas-graficas/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Es buena la RTX 5080 para IA?",
+        "Sí: tiene 16 GB, CUDA y mucho ancho de banda. Pero carga los mismos modelos que una RTX 5070 Ti, que va casi igual de rápido."
+      ],
+      [
+        "¿RTX 5080 o RTX 5070 Ti para IA?",
+        "Para IA, normalmente la RTX 5070 Ti: misma memoria, velocidad parecida y menos consumo. La 5080 compensa si también juegas a lo más alto."
+      ],
+      [
+        "¿Qué modelos de IA caben en la RTX 5080?",
+        "Modelos de hasta 14B en Q4 con contexto amplio. Los de 24B van muy justos y los de 32B no caben."
+      ],
+      [
+        "¿Cuánta VRAM tiene la RTX 5080?",
+        "16 GB de GDDR7, la misma cantidad que la RTX 5070 Ti y la RTX 5060 Ti 16 GB."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 5080?",
+        "Una de 850 W de calidad, a ser posible ATX 3.0 o 3.1 con conector de 16 pines nativo."
+      ],
+      [
+        "¿Sirve la RTX 5080 para Stable Diffusion y Flux?",
+        "Sí. Carga Flux.1 dev en FP8 sin recortes y genera cada imagen en poco tiempo."
+      ]
+    ],
+    "relacionadas": [
+      "rtx-5070-ti-para-ia",
+      "mejor-tarjeta-grafica-nvidia-para-ia",
+      "tarjeta-grafica-16gb-para-ia"
+    ]
+  },
+  {
+    "slug": "rtx-5070-12gb-para-ia",
+    "tipo": "informativa",
+    "titulo": "RTX 5070 de 12 GB para IA: lo que mueve y dónde se queda corta",
+    "seoTitulo": "RTX 5070 para IA: qué modelos mueve con sus 12 GB y si compensa",
+    "descripcion": "La RTX 5070 de 12 GB para inteligencia artificial: qué modelos de Ollama y LM Studio caben, a qué velocidad van, cómo rinde con Stable Diffusion y Flux y cuándo te conviene más una tarjeta de 16 GB.",
+    "keyword": "rtx 5070",
+    "publico": "Persona que tiene o va a comprar una RTX 5070, sobre todo para jugar, y quiere saber si le sirve para IA local",
+    "fecha": "2026-12-25",
+    "publicar": "2026-12-25 09:00",
+    "entradilla": "La **RTX 5070** es una de las tarjetas gráficas más vendidas de NVIDIA, y para jugar es una gran compra. Para inteligencia artificial la historia tiene matices: es muy rápida, pero tiene 12 GB de memoria, y en IA la memoria manda. Te explicamos qué modelos mueve, dónde se queda corta y cuándo te compensa más una tarjeta de 16 GB.",
+    "resumen": [
+      "La RTX 5070 tiene 12 GB de VRAM GDDR7: carga modelos de 8B con mucho margen y de 12B a 14B con contexto moderado.",
+      "Es muy rápida con los modelos que caben, gracias a sus 672 GB/s de ancho de banda.",
+      "Se queda corta en dos cosas: modelos de 24B o más y Flux.1 dev, que pide 16 GB en FP8.",
+      "Si la IA es lo principal, una RTX 5060 Ti de 16 GB carga modelos más grandes por un precio parecido."
+    ],
+    "secciones": [
+      {
+        "h2": "La RTX 5070 y la IA: rápida, pero con 12 GB",
+        "bloques": [
+          {
+            "p": "Para usar inteligencia artificial en local, la **VRAM** es el dato más importante: el modelo tiene que caber entero en la memoria de la tarjeta para ir rápido. La **RTX 5070** tiene 12 GB de GDDR7, una cifra que da para mucho, pero no para todo. Lo bueno es su velocidad: con 672 GB/s de ancho de banda mueve los modelos que caben a un ritmo muy alto."
+          },
+          {
+            "p": "Y al ser NVIDIA, tiene **CUDA**: Ollama, LM Studio, ComfyUI y casi cualquier programa de IA funcionan a la primera. Es una tarjeta excelente para jugar que, además, sirve para IA si sabes dónde están sus límites."
+          },
+          {
+            "stats": [
+              [
+                "{vram:nvidia-rtx-5070} GB",
+                "de VRAM GDDR7"
+              ],
+              [
+                "{bw:nvidia-rtx-5070} GB/s",
+                "de ancho de banda"
+              ],
+              [
+                "{tps:nvidia-rtx-5070}",
+                "tokens/s estimados con un modelo de 8B"
+              ],
+              [
+                "{w:nvidia-rtx-5070} W",
+                "de consumo máximo"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "Qué modelos de IA mueve la RTX 5070",
+        "bloques": [
+          {
+            "tabla": {
+              "cab": [
+                "Modelo (Q4)",
+                "Memoria aproximada",
+                "¿Cabe en 12 GB?",
+                "Velocidad estimada"
+              ],
+              "filas": [
+                [
+                  "Llama 3.1 8B / Qwen3 8B",
+                  "unos 5,4 GB",
+                  "Sí, con mucho margen",
+                  "unos {tps:nvidia-rtx-5070} tokens/s"
+                ],
+                [
+                  "Gemma 3 12B",
+                  "unos 8 GB",
+                  "Sí, con holgura",
+                  "unos 70 tokens/s"
+                ],
+                [
+                  "Qwen3 14B / Qwen2.5 Coder 14B",
+                  "unos 9,5 GB",
+                  "Sí, con contexto moderado",
+                  "unos 60 tokens/s"
+                ],
+                [
+                  "Mistral Small 24B",
+                  "unos 16 GB",
+                  "No entero",
+                  ""
+                ],
+                [
+                  "Qwen3 32B",
+                  "unos 21,6 GB",
+                  "No",
+                  ""
+                ]
+              ],
+              "nota": "Cálculo de Inferium: parámetros × 4,5 bits ÷ 8, más un 20 % para el contexto. Velocidad: estimación propia (ancho de banda × 0,7 ÷ tamaño de los pesos), no una prueba medida."
+            }
+          },
+          {
+            "p": "Son velocidades muy cómodas: a partir de unos 15 tokens por segundo el texto aparece más rápido de lo que se lee. Con modelos de 8B a 14B la RTX 5070 es una delicia para chatear, resumir documentos o programar con un asistente local."
+          },
+          {
+            "p": "El límite está en el contexto y en el tamaño. Con un modelo de 14B te queda poca memoria libre, así que las conversaciones muy largas o los documentos enormes obligan a reducirlo. Y los modelos de 24B en adelante quedan fuera. Si quieres elegir bien qué descargar, mira [mejores modelos de Ollama según tu tarjeta gráfica](/guias/mejores-modelos-ollama-segun-tu-tarjeta-grafica/)."
+          }
+        ]
+      },
+      {
+        "h2": "Generar imágenes con la RTX 5070",
+        "bloques": [
+          {
+            "p": "Con CUDA y mucha potencia, la RTX 5070 mueve **SDXL** con fluidez, y Stable Diffusion 1.5 vuela. El problema es **Flux.1 dev**: en su versión FP8 pide unos 16 GB para ir sin recortes. Con 12 GB toca usar versiones más comprimidas, con algo menos de calidad, o sacrificar los extras como LoRA y ControlNet."
+          },
+          {
+            "p": "Si la imagen es tu uso principal, los 16 GB pesan más que la velocidad extra. Lo explicamos en [Stable Diffusion y Flux: qué tarjeta gráfica necesitas](/guias/stable-diffusion-flux-que-tarjeta-grafica-necesitas/), y tienes más opciones en [GPU para Stable Diffusion](/gpu-para-stable-diffusion/)."
+          }
+        ]
+      },
+      {
+        "h2": "RTX 5070 frente a otras opciones",
+        "bloques": [
+          {
+            "p": "Esta es la velocidad con modelos de texto frente a tarjetas de 16 GB:"
+          },
+          {
+            "barras": {
+              "titulo": "Tokens por segundo estimados con un modelo de 8B",
+              "datos": [
+                [
+                  "RX 9070 XT",
+                  "{tps:amd-radeon-rx-9070-xt}",
+                  "{tps:amd-radeon-rx-9070-xt}"
+                ],
+                [
+                  "RTX 5060 Ti 16 GB",
+                  "{tps:nvidia-rtx-5060-ti-16gb}",
+                  "{tps:nvidia-rtx-5060-ti-16gb}"
+                ],
+                [
+                  "RTX 5070",
+                  "{tps:nvidia-rtx-5070}",
+                  "{tps:nvidia-rtx-5070}"
+                ],
+                [
+                  "RTX 5070 Ti",
+                  "{tps:nvidia-rtx-5070-ti}",
+                  "{tps:nvidia-rtx-5070-ti}"
+                ]
+              ],
+              "unidad": "",
+              "nota": "Estimación propia de Inferium (ancho de banda × 0,7 ÷ tamaño del modelo). Todas menos la RTX 5070 tienen 16 GB."
+            }
+          },
+          {
+            "ul": [
+              "**Frente a la RTX 5060 Ti 16 GB.** La 5070 es más rápida, pero tiene 4 GB menos. Para IA, esa memoria extra permite modelos más grandes y Flux.1 dev sin recortes. Por eso preferimos la 5060 Ti si la IA es lo principal. Lo comparamos en [RTX 5060 Ti vs RTX 5070](/comparador/rtx-5060-ti-vs-rtx-5070/).",
+              "**Frente a la RX 9070 XT.** La AMD tiene 16 GB y una velocidad parecida, pero sin CUDA. Para texto es una alternativa muy buena; para imagen, da más trabajo. Lo vemos en [RX 9070 XT vs RTX 5070](/comparador/rx-9070-xt-vs-rtx-5070/).",
+              "**Frente a la RTX 5070 Ti.** Mismo diseño, pero con 16 GB y casi un tercio más de velocidad. Es la subida natural si usas la IA a diario. Está analizada en [RTX 5070 Ti para IA](/guias/rtx-5070-ti-para-ia/)."
+            ]
+          },
+          {
+            "pick": "nvidia-rtx-5070",
+            "rol": "Rápida con modelos de hasta 14B",
+            "texto": "{bw:nvidia-rtx-5070} GB/s y CUDA con solo {w:nvidia-rtx-5070} W."
+          },
+          {
+            "pick": "nvidia-rtx-5060-ti-16gb",
+            "rol": "Si la IA es lo principal",
+            "texto": "{vram:nvidia-rtx-5060-ti-16gb} GB para modelos más grandes y Flux sin recortes."
+          }
+        ]
+      },
+      {
+        "h2": "Si ya tienes una RTX 5070",
+        "bloques": [
+          {
+            "p": "No necesitas cambiarla para empezar. Instala Ollama o LM Studio, descarga un modelo de 8B y, cuando te manejes, prueba uno de 12B o 14B. Tienes los pasos en [qué es Ollama y cómo instalarlo](/guias/que-es-ollama-como-instalarlo-requisitos/). Plantéate dar el salto a 16 GB cuando notes que quieres modelos de 24B o más, conversaciones muy largas o Flux sin trucos."
+          }
+        ]
+      },
+      {
+        "h2": "Lo que necesita tu PC",
+        "bloques": [
+          {
+            "ul": [
+              "**Fuente de 650 W de calidad.** La tarjeta consume hasta {w:nvidia-rtx-5070} W. Lo explicamos en [qué fuente de alimentación necesita tu tarjeta gráfica](/guias/que-fuente-de-alimentacion-necesita-mi-tarjeta-grafica/).",
+              "**32 GB de RAM** para acompañar a los 12 GB de VRAM y cargar los modelos con soltura.",
+              "**Espacio en la caja y buen flujo de aire.** Revisa la longitud del modelo concreto antes de comprar.",
+              "**Un SSD NVMe con espacio.** Cada modelo ocupa de 5 a 10 GB en estos tamaños."
+            ]
+          }
+        ]
+      },
+      {
+        "h2": "¿Merece la pena la RTX 5070 para IA?",
+        "bloques": [
+          {
+            "p": "Si ya la tienes o la compras sobre todo para jugar, sí: te regala IA local con modelos de hasta 14B a gran velocidad. Si la compras principalmente para IA, no es lo que recomendamos: por un precio parecido, la RTX 5060 Ti de 16 GB carga modelos más grandes. Tienes todas las opciones en [tarjeta gráfica de 16 GB para IA](/guias/tarjeta-grafica-16gb-para-ia/) y en [mejor tarjeta gráfica calidad precio para IA](/guias/mejor-tarjeta-grafica-calidad-precio-ia/)."
+          },
+          {
+            "cta": {
+              "texto": "¿Quieres ver todas las tarjetas para IA?",
+              "boton": "Ver tarjetas gráficas para IA",
+              "url": "/tarjetas-graficas/"
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "¿Sirve la RTX 5070 para IA?",
+        "Sí. Con 12 GB carga modelos de 8B con margen y de 12B a 14B con contexto moderado, y es muy rápida con ellos."
+      ],
+      [
+        "¿Cuánta VRAM tiene la RTX 5070?",
+        "12 GB de GDDR7. Es suficiente para modelos de hasta 14B, pero no para los de 24B o más."
+      ],
+      [
+        "¿RTX 5070 o RTX 5060 Ti 16 GB para IA?",
+        "Para IA, la RTX 5060 Ti de 16 GB: carga modelos más grandes y Flux.1 dev sin recortes. La 5070 es más rápida con lo que le cabe."
+      ],
+      [
+        "¿Sirve la RTX 5070 para Stable Diffusion y Flux?",
+        "SDXL va con mucha fluidez. Flux.1 dev pide 16 GB en FP8, así que con 12 GB hay que usar versiones comprimidas."
+      ],
+      [
+        "¿Qué fuente necesita la RTX 5070?",
+        "Una de 650 W de calidad es suficiente con un procesador de gama media. La tarjeta consume hasta 250 W."
+      ],
+      [
+        "¿Qué modelos de IA caben en la RTX 5070?",
+        "Modelos de 8B con mucho margen y de 12B a 14B en Q4 con contexto moderado, como Gemma 3 12B o Qwen3 14B."
+      ]
+    ],
+    "relacionadas": [
+      "tarjeta-grafica-16gb-para-ia",
+      "rtx-5060-ti-16gb-para-ia",
+      "mejor-tarjeta-grafica-calidad-precio-ia"
+    ]
   }
 ]

@@ -7,7 +7,7 @@ import importlib, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
-MODULOS = ['g01_vram', 'g02_ollama', 'g03_lmstudio', 'g04_gpu', 'g05_egpu', 'g06_nvidia_amd', 'g07_calidad_precio', 'g08_minipc', 'g09_mac', 'g10_modelos_ollama', 'g11_mac_mini_m6', 'g12_rtx_5090', 'g13_rx_9070_xt', 'g14_rtx_5060_ti', 'g15_mac_mini_m5_pro', 'g16_minipc_gaming_ia', 'g17_mejor_nvidia', 'g18_tarjeta_16gb', 'g19_ia_local', 'g20_pc_para_ia', 'g21_fuente', 'g22_stable_diffusion', 'g23_rtx_5070_ti', 'g24_rtx_3060']
+MODULOS = ['g01_vram', 'g02_ollama', 'g03_lmstudio', 'g04_gpu', 'g05_egpu', 'g06_nvidia_amd', 'g07_calidad_precio', 'g08_minipc', 'g09_mac', 'g10_modelos_ollama', 'g11_mac_mini_m6', 'g12_rtx_5090', 'g13_rx_9070_xt', 'g14_rtx_5060_ti', 'g15_mac_mini_m5_pro', 'g16_minipc_gaming_ia', 'g17_mejor_nvidia', 'g18_tarjeta_16gb', 'g19_ia_local', 'g20_pc_para_ia', 'g21_fuente', 'g22_stable_diffusion', 'g23_rtx_5070_ti', 'g24_rtx_3060', 'g25_que_tarjeta_tengo', 'g26_rtx_5080', 'g27_rtx_5070']
 
 
 def p(t): return {"p": t}

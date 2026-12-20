@@ -515,5 +515,38 @@
   "archivo": "mejor-tarjeta-grafica-calidad-precio-ia-f2.webp",
   "w": 1200,
   "h": 798
+ },
+ {
+  "clave": "como-saber-que-tarjeta-grafica-tengo-y-si-sirve-para-ia",
+  "uso": "hero",
+  "autor": "Rafael Minguet Delgado",
+  "alt": "Pantalla de portátil con texto verde de terminal sobre fondo negro",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/37755432/",
+  "archivo": "que-es-ollama-como-instalarlo-requisitos-f2.webp",
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "clave": "rtx-5080-para-ia",
+  "uso": "hero",
+  "autor": "Nana Dua",
+  "alt": "Dos tarjetas gráficas con ventiladores sobre fondo oscuro",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/4581902/",
+  "archivo": "tarjetas-graficas-hero.webp",
+  "w": 1800,
+  "h": 1200
+ },
+ {
+  "clave": "rtx-5070-12gb-para-ia",
+  "uso": "hero",
+  "autor": "Nana Dua",
+  "alt": "Tarjeta gráfica plateada y negra con ventiladores sobre una superficie oscura",
+  "sitio": "Pexels",
+  "pagina": "https://www.pexels.com/es-es/foto/8622911/",
+  "archivo": "que-es-una-tarjeta-grafica-gpu-ia-f1.webp",
+  "w": 1200,
+  "h": 800
  }
 ]
